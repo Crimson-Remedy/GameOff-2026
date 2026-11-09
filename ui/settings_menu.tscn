@@ -27,6 +27,7 @@ text = "Full Window"
 layout_mode = 2
 
 [node name="HBoxContainer4" type="HBoxContainer" parent="VBoxContainer" unique_id=1298904821]
+visible = false
 layout_mode = 2
 
 [node name="Label" type="Label" parent="VBoxContainer/HBoxContainer4" unique_id=1517148982]
@@ -35,6 +36,8 @@ text = "Screen Resolution"
 
 [node name="OptionButton" type="OptionButton" parent="VBoxContainer/HBoxContainer4" unique_id=1437217910]
 layout_mode = 2
+item_count = 1
+popup/item_0/id = 0
 
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=2136387646]
 layout_mode = 2
@@ -45,9 +48,9 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=2086867874]
 layout_mode = 2
-text = "Master Volume"
+text = "General"
 
-[node name="HSlider" type="HSlider" parent="VBoxContainer/HBoxContainer" unique_id=732151062]
+[node name="GeneralSlider" type="HSlider" parent="VBoxContainer/HBoxContainer" unique_id=732151062]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -58,10 +61,28 @@ layout_mode = 2
 
 [node name="Label2" type="Label" parent="VBoxContainer/HBoxContainer2" unique_id=1715885730]
 layout_mode = 2
-text = "BG Volume"
+text = "Music"
 
-[node name="HSlider2" type="HSlider" parent="VBoxContainer/HBoxContainer2" unique_id=1645475267]
+[node name="MusicSlider" type="HSlider" parent="VBoxContainer/HBoxContainer2" unique_id=1645475267]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
 value = 50.0
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="VBoxContainer" unique_id=988540964]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="VBoxContainer/HBoxContainer5" unique_id=1675906327]
+layout_mode = 2
+text = "Effects"
+
+[node name="EffectsSlider" type="HSlider" parent="VBoxContainer/HBoxContainer5" unique_id=1721645958]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+value = 50.0
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer3/CheckBox" to="." method="_on_check_box_pressed"]
+[connection signal="value_changed" from="VBoxContainer/HBoxContainer/GeneralSlider" to="." method="_on_general_slider_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/HBoxContainer2/MusicSlider" to="." method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/HBoxContainer5/EffectsSlider" to="." method="_on_effects_slider_value_changed"]

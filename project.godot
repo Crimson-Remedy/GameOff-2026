@@ -14,6 +14,10 @@ config/name="TheHole"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+SceneManager="*uid://dl4e6oqg6go6p"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
