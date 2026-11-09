@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://crdn6go0aa0db"]
+
+[ext_resource type="Script" uid="uid://vnpu6u6r8yvr" path="res://UI/pause_menu.gd" id="1_ltd3m"]
+
+[node name="PauseMenu" type="Control" unique_id=1869938602]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ltd3m")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1653278468]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -50.5
+offset_right = 48.0
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ResumeButton" type="Button" parent="VBoxContainer" unique_id=1630023737]
+layout_mode = 2
+text = "Resume"
+
+[node name="SettingsButton" type="Button" parent="VBoxContainer" unique_id=1184574093]
+layout_mode = 2
+text = "Settings
+"
+
+[node name="MainMenuButton" type="Button" parent="VBoxContainer" unique_id=858018906]
+layout_mode = 2
+text = "Main Menu"
+
+[node name="ExitButton" type="Button" parent="VBoxContainer" unique_id=1155662895]
+visible = false
+layout_mode = 2
+text = "Exit"
+
+[connection signal="pressed" from="VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

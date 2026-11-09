@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://bqxwo0mca3tb0"]
+
+[ext_resource type="Script" uid="uid://wipy0vd42rio" path="res://ui/settings_menu.gd" id="1_h6jc8"]
+
+[node name="SettingsMenu" type="Control" unique_id=1502858381]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_h6jc8")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1988750038]
+layout_mode = 0
+offset_right = 510.0
+offset_bottom = 77.0
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer" unique_id=1459532154]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer3" unique_id=1461328888]
+layout_mode = 2
+text = "Full Window"
+
+[node name="CheckBox" type="CheckBox" parent="VBoxContainer/HBoxContainer3" unique_id=56369817]
+layout_mode = 2
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="VBoxContainer" unique_id=1298904821]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer4" unique_id=1517148982]
+layout_mode = 2
+text = "Screen Resolution"
+
+[node name="OptionButton" type="OptionButton" parent="VBoxContainer/HBoxContainer4" unique_id=1437217910]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=2136387646]
+layout_mode = 2
+text = "Volume"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=24335204]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=2086867874]
+layout_mode = 2
+text = "Master Volume"
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/HBoxContainer" unique_id=732151062]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+value = 50.0
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1482987887]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/HBoxContainer2" unique_id=1715885730]
+layout_mode = 2
+text = "BG Volume"
+
+[node name="HSlider2" type="HSlider" parent="VBoxContainer/HBoxContainer2" unique_id=1645475267]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+value = 50.0
