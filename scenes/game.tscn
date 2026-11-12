@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dww2y4sn8rllm"]
+
+[ext_resource type="Script" uid="uid://f04grwe8j1ew" path="res://scripts/testing_script.gd" id="1_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://1pij631c02q0" path="res://scenes/ui.tscn" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://bota1sjampko8" path="res://scripts/hole.gd" id="1_yqjtg"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_8cj0n"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yqjtg"]
+albedo_color = Color(0.16565639, 0.16565642, 0.16565639, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lnu2h"]
+material = SubResource("StandardMaterial3D_yqjtg")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8cj0n"]
+size = Vector3(0.12835693, 0.23675537, 0.14129639)
+
+[node name="Game" type="Node3D" unique_id=1672047099]
+script = ExtResource("1_lnu2h")
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=768496277]
+transform = Transform3D(5, 0, 0, 0, 0.031197598, 0, 0, 0, 5, 0, 0, 0)
+mesh = SubResource("BoxMesh_8cj0n")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1356479296]
+transform = Transform3D(57.287, 0, 0, 0, 25.665, 0, 0, 0, 50, 0, 0.09824896, 0)
+script = ExtResource("1_yqjtg")
+
+[node name="Hole" type="MeshInstance3D" parent="Area3D" unique_id=1780591811]
+transform = Transform3D(0.008960161, 0, 0, 0, 0.020000001, 0, 0, 0, 0.010266128, 0, -0.02025978, 0)
+mesh = SubResource("CylinderMesh_lnu2h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1066884537]
+transform = Transform3D(0.10000001, 0, 0, 0, 0.100003555, 0, 0, 0, 0.100000024, -0.00027770843, -0.0075592333, 0.0002114963)
+shape = SubResource("BoxShape3D_8cj0n")
+
+[node name="ui" parent="." unique_id=1180765626 instance=ExtResource("1_uwrxv")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=657039326]
+transform = Transform3D(1, 0, 0, 0, 0.89841884, 0.43913963, 0, -0.43913963, 0.89841884, 0, 0.81678617, 1.6949574)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=726391092]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=366322911]
+transform = Transform3D(1, 0, 0, 0, 0.5721602, 0.8201419, 0, -0.8201419, 0.5721602, 0, 2.4027028, 0)

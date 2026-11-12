@@ -17,6 +17,13 @@ config/icon="res://icon.svg"
 [autoload]
 
 SceneManager="*uid://dl4e6oqg6go6p"
+Currency="*uid://bxfxn1u13lm75"
+Stats="*uid://c7ed257raeos5"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1024
 
 [physics]
 
