@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://rdkk5hsq4gue"]
+
+[ext_resource type="Script" uid="uid://dxxuqkpjgcwyu" path="res://scripts/food.gd" id="1_af40f"]
+[ext_resource type="Texture2D" uid="uid://bjynfdceov4dk" path="res://icon.svg" id="1_xven1"]
+
+[node name="Food" type="Node2D" unique_id=1098559341]
+script = ExtResource("1_af40f")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1444150840]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_xven1")

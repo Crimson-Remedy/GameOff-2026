@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://bpoe2abicev8o"]
+
+[ext_resource type="Script" uid="uid://dkb6c307ts3ri" path="res://scripts/upgradeEffect.gd" id="1_nqlbk"]
+[ext_resource type="Script" uid="uid://bq5ed6wj05522" path="res://scripts/upgradeData.gd" id="2_7t11q"]
+
+[sub_resource type="Resource" id="Resource_nqlbk"]
+script = ExtResource("1_nqlbk")
+stat = &"coin_per_item"
+value_per_level = 2.0
+metadata/_custom_type_script = "uid://dkb6c307ts3ri"
+
+[resource]
+script = ExtResource("2_7t11q")
+id = &"object_value_x2"
+display_name = "Objetos x2"
+cost_growth = 1.0
+max_level = 1000
+effects = Array[ExtResource("1_nqlbk")]([SubResource("Resource_nqlbk")])
+metadata/_custom_type_script = "uid://bq5ed6wj05522"

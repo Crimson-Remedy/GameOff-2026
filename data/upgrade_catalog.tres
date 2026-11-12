@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="UpgradeCatalog" format=3 uid="uid://cmx5qyegiw70e"]
+
+[ext_resource type="Script" uid="uid://bq5ed6wj05522" path="res://scripts/upgradeData.gd" id="1_0xcyu"]
+[ext_resource type="Script" uid="uid://spa3q20ph1fc" path="res://scripts/upgrade_catalog.gd" id="2_63or2"]
+[ext_resource type="Resource" uid="uid://bx5bd4ihes6a4" path="res://upgrades/hole_size_x2.tres" id="2_p1hj7"]
+[ext_resource type="Resource" uid="uid://bpoe2abicev8o" path="res://upgrades/item_value_x2.tres" id="3_0d61a"]
+
+[resource]
+script = ExtResource("2_63or2")
+items = Array[ExtResource("1_0xcyu")]([ExtResource("2_p1hj7"), ExtResource("3_0d61a")])
+metadata/_custom_type_script = "uid://spa3q20ph1fc"
