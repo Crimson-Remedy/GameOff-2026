@@ -1,8 +1,9 @@
-extends Control
+extends Node2D
 
 @onready var nodos: Array[NodoMejora] = []
 
 func _ready() -> void:
+	await get_tree().process_frame
 	_recoger_nodos(self)
 	for nodo in nodos:
 		nodo.comprado_mejora.connect(_on_nodo_comprado)
