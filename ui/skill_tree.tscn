@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://pkurui3sbyob"]
+
+[ext_resource type="Script" uid="uid://ccxv1e4sm721t" path="res://ui/nodo_mejora.gd" id="1_3lm3h"]
+[ext_resource type="Script" uid="uid://bskhi5mxxfdwm" path="res://ui/arbol.gd" id="1_anxt5"]
+[ext_resource type="Script" uid="uid://sjbmcb1sfbbg" path="res://ui/lineas.gd" id="2_okadg"]
+
+[node name="SkillTree" type="Control" unique_id=134819626]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_anxt5")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=480594769]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Arbol" type="Control" parent="ScrollContainer" unique_id=1150658015]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Lineas" type="Node2D" parent="ScrollContainer/Arbol" unique_id=392624621]
+unique_name_in_owner = true
+script = ExtResource("2_okadg")
+
+[node name="NodoMejora" type="Button" parent="ScrollContainer/Arbol" unique_id=381799825]
+layout_mode = 0
+offset_left = 147.0
+offset_top = 100.0
+offset_right = 155.0
+offset_bottom = 108.0
+script = ExtResource("1_3lm3h")
+id = &"1"
+oculto = false
+
+[node name="NodoMejora2" type="Button" parent="ScrollContainer/Arbol" unique_id=1227562946 node_paths=PackedStringArray("requisitos")]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 67.0
+offset_right = 168.0
+offset_bottom = 75.0
+script = ExtResource("1_3lm3h")
+id = &"2"
+requisitos = [NodePath("../NodoMejora")]
+
+[node name="NodoMejora3" type="Button" parent="ScrollContainer/Arbol" unique_id=1691994415 node_paths=PackedStringArray("requisitos")]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 72.0
+offset_right = 126.0
+offset_bottom = 80.0
+script = ExtResource("1_3lm3h")
+id = &"3"
+requisitos = [NodePath("../NodoMejora")]
+
+[node name="NodoMejora4" type="Button" parent="ScrollContainer/Arbol" unique_id=1757414721 node_paths=PackedStringArray("requisitos")]
+layout_mode = 0
+offset_left = 135.0
+offset_top = 44.0
+offset_right = 143.0
+offset_bottom = 52.0
+script = ExtResource("1_3lm3h")
+id = &"4"
+requisitos = [NodePath("../NodoMejora2"), NodePath("../NodoMejora3")]
+
+[node name="NodoMejora5" type="Button" parent="ScrollContainer/Arbol" unique_id=823777740 node_paths=PackedStringArray("requisitos")]
+layout_mode = 0
+offset_left = 92.0
+offset_top = 42.0
+offset_right = 100.0
+offset_bottom = 50.0
+script = ExtResource("1_3lm3h")
+id = &"5"
+requisitos = [NodePath("../NodoMejora3"), NodePath("../NodoMejora")]
