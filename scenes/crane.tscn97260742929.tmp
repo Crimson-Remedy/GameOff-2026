@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://c4a6hk2lxp42d"]
+
+[ext_resource type="Script" uid="uid://rm22a7roonns" path="res://scripts/test_shift_claw/testing_claw.gd" id="1_004te"]
+[ext_resource type="Texture2D" uid="uid://8x641vedm87b" path="res://icon.svg" id="1_w5fhp"]
+[ext_resource type="Script" uid="uid://btpmfd62cnnvn" path="res://scripts/spawner.gd" id="2_jvixv"]
+[ext_resource type="Script" uid="uid://c5cpm0v1v00et" path="res://scripts/test_shift_claw/crane_shift_controller.gd" id="4_5rm6m"]
+[ext_resource type="Script" uid="uid://cc00rppxl8561" path="res://scripts/test_shift_claw/lever_view.gd" id="5_5rm6m"]
+[ext_resource type="Script" uid="uid://dhswmc0307yig" path="res://scripts/test_shift_claw/hole2D.gd" id="5_nevy5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_amhki"]
+size = Vector2(80, 48)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_amhki"]
+
+[node name="Crane" type="Control" unique_id=816351758]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_004te")
+
+[node name="Crane" type="Node2D" parent="." unique_id=1600674766]
+script = ExtResource("2_jvixv")
+
+[node name="Sprite2D" type="Sprite2D" parent="Crane" unique_id=1446355159]
+texture = ExtResource("1_w5fhp")
+
+[node name="Hook" type="Marker2D" parent="Crane" unique_id=184863815]
+gizmo_extents = 25.0
+
+[node name="Food" type="Sprite2D" parent="Crane/Hook" unique_id=1635711205]
+
+[node name="HLever" type="Node2D" parent="Crane" unique_id=2062316250]
+script = ExtResource("4_5rm6m")
+
+[node name="VLever" type="Node2D" parent="Crane" unique_id=41594283]
+script = ExtResource("4_5rm6m")
+
+[node name="Cable" type="Line2D" parent="Crane" unique_id=1886014628]
+width = 5.0
+
+[node name="Claw" type="Node2D" parent="Crane" unique_id=1783471499]
+
+[node name="Sprite2D" type="Sprite2D" parent="Crane/Claw" unique_id=2108050952]
+
+[node name="GrabArea" type="Area2D" parent="Crane/Claw" unique_id=926584106]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Crane/Claw/GrabArea" unique_id=872068361]
+shape = SubResource("RectangleShape2D_amhki")
+
+[node name="Hold" type="Marker2D" parent="Crane/Claw" unique_id=626783484]
+position = Vector2(0, 36)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=160562407]
+
+[node name="GrabButton" type="Button" parent="UI" unique_id=1697300263]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -128.0
+offset_right = 64.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="FoodLabel" type="Label" parent="UI" unique_id=2011109275]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="HLeverView" type="Node2D" parent="UI" unique_id=911000725 node_paths=PackedStringArray("lever")]
+script = ExtResource("5_5rm6m")
+lever = NodePath("../../Crane/HLever")
+
+[node name="Knob" type="Sprite2D" parent="UI/HLeverView" unique_id=1133580129]
+texture = ExtResource("1_w5fhp")
+
+[node name="VLeverView" type="Node2D" parent="UI" unique_id=72817209 node_paths=PackedStringArray("lever")]
+script = ExtResource("5_5rm6m")
+lever = NodePath("../../Crane/VLever")
+
+[node name="Knob" type="Sprite2D" parent="UI/VLeverView" unique_id=381987636]
+texture = ExtResource("1_w5fhp")
+
+[node name="Floor" type="ColorRect" parent="." unique_id=601305534]
+layout_mode = 0
+offset_top = 516.0
+offset_right = 40.0
+offset_bottom = 556.0
+scale = Vector2(1152, 20)
+color = Color(0.8699339, 0, 0.040256754, 1)
+
+[node name="Hole" type="Area2D" parent="." unique_id=918348865]
+script = ExtResource("5_nevy5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hole" unique_id=1246308625]
+shape = SubResource("CircleShape2D_amhki")
+
+[node name="ColorRect" type="ColorRect" parent="Hole" unique_id=803735935]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.17641911, 0.17641908, 0.17641908, 1)
+
+[node name="Timer" type="Timer" parent="." unique_id=786968350]

@@ -1,0 +1,30 @@
+extends Control
+
+@export var food_scene: PackedScene
+@export var max_food := 12
+
+@onready var crane: Crane = $Crane
+@onready var grab_button: Button = $UI/GrabButton
+@onready var food_n_label: Label = $UI/FoodLabel
+@onready var spawn_timer: Timer = $Timer
+
+func _ready() -> void:
+	grab_button.pressed.connect(crane.toggle_grab)
+	crane.held_changed.connect(_on_held_changed)
+	spawn_timer.timeout.connect(_spawn_food)
+	_on_held_changed(0)
+
+func _on_held_changed(n: int) -> void:
+	food_n_label.text = "Carga: %d" % n
+	grab_button.text = "Soltar" if n > 0 else "Agarrar"
+
+func _spawn_food() -> void:
+	if food_scene == null:
+		push_error("Main: 'food_scene' sin asignar en el inspector")
+		return
+	if get_tree().get_nodes_in_group(&"food").size() >= max_food:
+		return
+	var f: Food = food_scene.instantiate()
+	add_child(f)
+	f.global_position = Vector2(randf_range(220.0, 1050.0), -20.0)
+	f.falling = true
