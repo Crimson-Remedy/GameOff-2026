@@ -124,16 +124,6 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "                 "
 
-[node name="GeneralSlider" type="HSlider" parent="VBoxContainer/Spacer" unique_id=732151062]
-layout_mode = 0
-offset_left = 206.0
-offset_top = 100.0
-offset_right = 510.0
-offset_bottom = 139.0
-size_flags_horizontal = 3
-size_flags_vertical = 1
-value = 50.0
-
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=2136387646]
 layout_mode = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
@@ -162,6 +152,12 @@ text = "General"
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "             "
+
+[node name="GeneralSlider" type="HSlider" parent="VBoxContainer/HBoxContainer" unique_id=732151062]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+value = 50.0
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1482987887]
 layout_mode = 2
@@ -213,6 +209,7 @@ value = 50.0
 
 [connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer3/CheckBox" to="." method="_on_check_box_pressed"]
-[connection signal="value_changed" from="VBoxContainer/Spacer/GeneralSlider" to="." method="_on_general_slider_value_changed"]
+[connection signal="toggled" from="VBoxContainer/HBoxContainer3/CheckBox" to="." method="_on_check_box_toggled"]
+[connection signal="value_changed" from="VBoxContainer/HBoxContainer/GeneralSlider" to="." method="_on_general_slider_value_changed"]
 [connection signal="value_changed" from="VBoxContainer/HBoxContainer2/MusicSlider" to="." method="_on_music_slider_value_changed"]
 [connection signal="value_changed" from="VBoxContainer/HBoxContainer5/EffectsSlider" to="." method="_on_effects_slider_value_changed"]

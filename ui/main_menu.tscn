@@ -32,19 +32,19 @@ game_scene = "res://scenes/crane.tscn"
 settings_menu = "res://ui/settings_menu.tscn"
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1545726137]
-layout_mode = 0
-offset_top = -28.0
-offset_right = 1920.0
-offset_bottom = 1052.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_wk0pr")
 
 [node name="TextureRect2" type="TextureRect" parent="." unique_id=1216010352]
-layout_mode = 0
-offset_top = -28.0
-offset_right = 1920.0
-offset_bottom = 1052.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_rmr83")
