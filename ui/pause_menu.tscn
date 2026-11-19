@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://crdn6go0aa0db"]
 
-[ext_resource type="Script" uid="uid://vnpu6u6r8yvr" path="res://UI/pause_menu.gd" id="1_ltd3m"]
+[ext_resource type="Script" uid="uid://vnpu6u6r8yvr" path="res://ui/pause_menu.gd" id="1_ltd3m"]
 
 [node name="PauseMenu" type="Control" unique_id=1869938602]
 layout_mode = 3

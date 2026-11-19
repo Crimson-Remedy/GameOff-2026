@@ -27,3 +27,9 @@ func _on_music_slider_value_changed(value: float) -> void:
 func _on_effects_slider_value_changed(value: float) -> void:
 	#TODO: Cuando esté el bus de Audio
 	pass # Replace with function body.
+
+
+func _on_back_button_pressed() -> void:
+	SceneManager.back_scene()
+		
+	

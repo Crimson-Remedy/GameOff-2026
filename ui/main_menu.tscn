@@ -1,6 +1,24 @@
 [gd_scene format=3 uid="uid://bm1c6gorx3v26"]
 
 [ext_resource type="Script" uid="uid://8twxmhh7uxhh" path="res://ui/main_menu.gd" id="1_t7e0r"]
+[ext_resource type="Texture2D" uid="uid://diummvqkwh72v" path="res://assets/titulo/puertaizq1.png" id="2_wk0pr"]
+[ext_resource type="Texture2D" uid="uid://douhlea0m8vki" path="res://assets/titulo/puertader1.png" id="3_rmr83"]
+[ext_resource type="Texture2D" uid="uid://x2gqqisdy3r0" path="res://assets/botones/base.png" id="4_8uxxo"]
+[ext_resource type="Texture2D" uid="uid://brhuvqco2ibqo" path="res://assests/menú pausa/ajustes.png" id="4_ei257"]
+[ext_resource type="Texture2D" uid="uid://xqbcapqydphw" path="res://assets/botones/mejora 1/boton.png" id="5_ei257"]
+[ext_resource type="Texture2D" uid="uid://cnw064vb6i75m" path="res://assets/itch-io-s0idok7g1o42koboo9irb.webp" id="7_p8ri8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ei257"]
+atlas = ExtResource("4_ei257")
+region = Rect2(784, 368, 296, 304)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8ri8"]
+atlas = ExtResource("4_8uxxo")
+region = Rect2(90.987305, 200.34677, 630.7648, 651.6511)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ubpvv"]
+atlas = ExtResource("5_ei257")
+region = Rect2(776.20135, 191.19968, 618.233, 680.89185)
 
 [node name="MainMenu" type="Control" unique_id=604994368]
 layout_mode = 3
@@ -13,35 +31,103 @@ script = ExtResource("1_t7e0r")
 game_scene = "res://scenes/crane.tscn"
 settings_menu = "res://ui/settings_menu.tscn"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1915582719]
-custom_minimum_size = Vector2(200, 200)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1545726137]
+layout_mode = 0
+offset_top = -28.0
+offset_right = 1920.0
+offset_bottom = 1052.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("2_wk0pr")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1216010352]
+layout_mode = 0
+offset_top = -28.0
+offset_right = 1920.0
+offset_bottom = 1052.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_rmr83")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=215892534]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.38039216)
+
+[node name="OptionsButton" type="TextureButton" parent="." unique_id=699595779]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_top = 39.0
+offset_right = 96.0
+offset_bottom = 343.0
+grow_horizontal = 0
+scale = Vector2(0.45, 0.45)
+size_flags_horizontal = 8
+size_flags_vertical = 0
+texture_normal = SubResource("AtlasTexture_ei257")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1915582719]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 472.0
+offset_top = 516.0
+offset_right = 472.0
+offset_bottom = 516.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+size_flags_horizontal = 4
+size_flags_vertical = 4
 alignment = 1
 
-[node name="StartButton" type="Button" parent="VBoxContainer" unique_id=413114104]
+[node name="StartButton" type="TextureButton" parent="VBoxContainer" unique_id=1948373782]
 layout_mode = 2
-text = "Start"
-
-[node name="OptionsButton" type="Button" parent="VBoxContainer" unique_id=142387649]
-layout_mode = 2
-text = "Options"
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture_normal = SubResource("AtlasTexture_p8ri8")
+texture_pressed = SubResource("AtlasTexture_ubpvv")
 
 [node name="ExitButton" type="Button" parent="VBoxContainer" unique_id=1121996285]
 visible = false
 layout_mode = 2
 text = "Exit"
 
+[node name="ItchioButton" type="TextureButton" parent="." unique_id=1405292825]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -191.0
+offset_top = 228.0
+offset_right = 109.0
+offset_bottom = 528.0
+grow_horizontal = 0
+scale = Vector2(0.4, 0.4)
+texture_normal = ExtResource("7_p8ri8")
+
+[node name="Label" type="Label" parent="." unique_id=1846544082]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 185
+text = "The Hole"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="OptionsButton" to="." method="_on_options_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
-[connection signal="pressed" from="VBoxContainer/OptionsButton" to="." method="_on_options_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
