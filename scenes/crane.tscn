@@ -9,6 +9,16 @@
 [ext_resource type="PackedScene" uid="uid://bgm3eps47aykh" path="res://scenes/shift_lever.tscn" id="5_j8i85"]
 [ext_resource type="Script" uid="uid://dhswmc0307yig" path="res://scripts/test_shift_claw/hole2D.gd" id="5_nevy5"]
 [ext_resource type="Texture2D" uid="uid://dj8uywvnxlrrh" path="res://assets/ganchos/gancho abierto.png" id="6_j8i85"]
+[ext_resource type="Script" uid="uid://cwj1fy2jy6jwu" path="res://shaders/button_shader.gd" id="9_2npy7"]
+[ext_resource type="Texture2D" uid="uid://cjpd1pbtf1dqg" path="res://assets/botones/mejora 2/boton.png" id="9_ru0cv"]
+[ext_resource type="Texture2D" uid="uid://c7altgrr63f0i" path="res://assets/fondo oficina.png" id="10_fpfwu"]
+[ext_resource type="Shader" uid="uid://m878dkh2mo08" path="res://shaders/squash.gdshader" id="10_x0lpy"]
+[ext_resource type="Texture2D" uid="uid://xdut4mqecvca" path="res://assets/pc.png" id="11_w33df"]
+[ext_resource type="Texture2D" uid="uid://ixofp5mybrxx" path="res://assets/tele apagada.png" id="12_e3dnq"]
+[ext_resource type="Texture2D" uid="uid://c2athp11qt36q" path="res://assets/reloj.png" id="13_n1y0y"]
+[ext_resource type="Texture2D" uid="uid://b3p3ty7e8vesi" path="res://assests/fondos/estatua normal.png" id="14_83a8y"]
+[ext_resource type="Texture2D" uid="uid://lw0ea2i8048k" path="res://assests/oficina/calendario.png" id="15_2d5fb"]
+[ext_resource type="Texture2D" uid="uid://b52quyoe1wl54" path="res://assets/papeles.png" id="16_ru0cv"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_amhki"]
 radius = 61.03359
@@ -16,8 +26,31 @@ radius = 61.03359
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_amhki"]
 size = Vector2(80, 48)
 
-[node name="Crane" type="Control" unique_id=816351758]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x0lpy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w8667"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2erqv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yilsj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pe2le"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w8667"]
+shader = ExtResource("10_x0lpy")
+shader_parameter/deformation = Vector2(0, 0)
+shader_parameter/sideWaysDeformationFactor = 5.0
+shader_parameter/knockbackFactor = 0.4
+shader_parameter/pivot_y = 0.0
+
+[node name="Main" type="Control" unique_id=1283446616]
 layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Crane" type="Control" parent="." unique_id=816351758]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -26,7 +59,8 @@ grow_vertical = 2
 script = ExtResource("1_004te")
 food_scene = ExtResource("4_amhki")
 
-[node name="Floor" type="ColorRect" parent="." unique_id=601305534]
+[node name="Floor" type="ColorRect" parent="Crane" unique_id=601305534]
+visible = false
 layout_mode = 0
 offset_top = 516.0
 offset_right = 40.0
@@ -34,80 +68,142 @@ offset_bottom = 556.0
 scale = Vector2(1152, 20)
 color = Color(0.8699339, 0, 0.040256754, 1)
 
-[node name="Hole" type="Area2D" parent="." unique_id=918348865]
+[node name="Hole" type="Area2D" parent="Crane" unique_id=918348865]
 top_level = true
 position = Vector2(950, 260)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("5_nevy5")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hole" unique_id=1246308625]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Crane/Hole" unique_id=1246308625]
 z_index = 1
 position = Vector2(24, 225)
 scale = Vector2(2.7558563, 0.67253274)
 shape = SubResource("CircleShape2D_amhki")
 
-[node name="Sprite2D" type="Sprite2D" parent="Hole" unique_id=2142521437]
+[node name="Sprite2D" type="Sprite2D" parent="Crane/Hole" unique_id=2142521437]
 texture = ExtResource("4_wn22d")
 
-[node name="Crane" type="Node2D" parent="." unique_id=1600674766]
+[node name="Crane" type="Node2D" parent="Crane" unique_id=1600674766]
 script = ExtResource("2_jvixv")
 
-[node name="HLever" type="Node2D" parent="Crane" unique_id=2062316250]
+[node name="HLever" type="Node2D" parent="Crane/Crane" unique_id=2062316250]
 script = ExtResource("4_5rm6m")
 action_negative = &"shift_left"
 action_positive = &"shift_right"
 
-[node name="VLever" type="Node2D" parent="Crane" unique_id=41594283]
+[node name="VLever" type="Node2D" parent="Crane/Crane" unique_id=41594283]
 script = ExtResource("4_5rm6m")
 action_negative = &"shift_up"
 action_positive = &"shift_down"
 
-[node name="Cable" type="Line2D" parent="Crane" unique_id=1886014628]
+[node name="Cable" type="Line2D" parent="Crane/Crane" unique_id=1886014628]
 width = 5.0
 
-[node name="Claw" type="Node2D" parent="Crane" unique_id=1783471499]
+[node name="Claw" type="Node2D" parent="Crane/Crane" unique_id=1783471499]
 
-[node name="Sprite2D" type="Sprite2D" parent="Crane/Claw" unique_id=2108050952]
+[node name="Sprite2D" type="Sprite2D" parent="Crane/Crane/Claw" unique_id=2108050952]
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("6_j8i85")
 
-[node name="GrabArea" type="Area2D" parent="Crane/Claw" unique_id=926584106]
+[node name="GrabArea" type="Area2D" parent="Crane/Crane/Claw" unique_id=926584106]
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Crane/Claw/GrabArea" unique_id=872068361]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Crane/Crane/Claw/GrabArea" unique_id=872068361]
 shape = SubResource("RectangleShape2D_amhki")
 
-[node name="Hold" type="Marker2D" parent="Crane/Claw" unique_id=626783484]
+[node name="Hold" type="Marker2D" parent="Crane/Crane/Claw" unique_id=626783484]
 position = Vector2(0, 36)
 
-[node name="Sprite2D" type="Sprite2D" parent="Crane" unique_id=1446355159]
+[node name="Sprite2D" type="Sprite2D" parent="Crane/Crane" unique_id=1446355159]
 visible = false
 texture = ExtResource("1_w5fhp")
 
-[node name="Timer" type="Timer" parent="." unique_id=786968350]
+[node name="Timer" type="Timer" parent="Crane" unique_id=786968350]
 autostart = true
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=160562407]
+[node name="UI" type="CanvasLayer" parent="Crane" unique_id=160562407]
 
-[node name="FoodLabel" type="Label" parent="UI" unique_id=2011109275]
+[node name="FoodLabel" type="Label" parent="Crane/UI" unique_id=2011109275]
 offset_right = 40.0
 offset_bottom = 23.0
 
-[node name="GrabButton" type="Button" parent="UI" unique_id=1697300263]
+[node name="GrabButton" type="Button" parent="Crane/UI" unique_id=1697300263 node_paths=PackedStringArray("target")]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -64.0
-offset_top = -128.0
-offset_right = 64.0
+offset_left = -62.0
+offset_top = -179.0
+offset_right = 14.0
+offset_bottom = -91.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_x0lpy")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_w8667")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_2erqv")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_yilsj")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_pe2le")
+script = ExtResource("9_2npy7")
+target = NodePath("Sprite2D")
+squash = Vector2(0, 0.1)
 
-[node name="Shift lever" parent="UI" unique_id=1904921227 instance=ExtResource("5_j8i85")]
-position = Vector2(651, 830)
+[node name="Sprite2D" type="Sprite2D" parent="Crane/UI/GrabButton" unique_id=232563131]
+material = SubResource("ShaderMaterial_w8667")
+position = Vector2(169, 44)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("9_ru0cv")
+
+[node name="Shift lever" parent="Crane/UI" unique_id=1904921227 instance=ExtResource("5_j8i85")]
+position = Vector2(695, 892)
 scale = Vector2(0.25, 0.25)
 
-[editable path="UI/Shift lever"]
+[node name="Office" type="Control" parent="." unique_id=1905673408]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="OfficeFrame" type="TextureRect" parent="Office" unique_id=970304983]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("10_fpfwu")
+
+[node name="Pc" type="TextureRect" parent="Office" unique_id=599804340]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("11_w33df")
+
+[node name="Monitor" type="TextureRect" parent="Office" unique_id=259579574]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("12_e3dnq")
+
+[node name="Clock" type="TextureRect" parent="Office" unique_id=337251712]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("13_n1y0y")
+
+[node name="FoodContainer" type="TextureRect" parent="Office" unique_id=1181943968]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("14_83a8y")
+
+[node name="Calendar" type="TextureRect" parent="Office" unique_id=502759738]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("15_2d5fb")
+
+[node name="TextureRect" type="TextureRect" parent="Office" unique_id=1469306019]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("16_ru0cv")
+
+[editable path="Crane/UI/Shift lever"]
