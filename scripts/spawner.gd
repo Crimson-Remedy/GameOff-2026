@@ -19,6 +19,11 @@ signal held_changed(n: int)
 @onready var grab_area: Area2D = $Claw/GrabArea
 @onready var hold: Marker2D = $Claw/Hold
 @onready var cable: Line2D = $Cable   # Esto desaparecerá o será sustituido por sprite cuando lo cambie por Anyi
+
+#Testing hook change
+@onready var claw_sprite: Sprite2D = $Claw/Sprite2D
+var claw_open: Texture2D = preload("res://assets/ganchos/gancho abierto.png")
+var claw_closed: Texture2D = preload("res://assets/ganchos/gancho cerrado.png")
 #
 #@export var item_drop: PackedScene
 @export var sway_degrees := 4.0
@@ -51,8 +56,12 @@ func _unhandled_input(event: InputEvent) -> void:
 func toggle_grab() -> void:
 	if _held.is_empty():
 		_grab()
+		claw_sprite.texture = claw_closed
+		claw_sprite.offset.x = 605   # Las imágenes no comparten eje así que la he ajustado sorry por el número mágico 
 	else:
 		_release()
+		claw_sprite.texture = claw_open
+		claw_sprite.offset.x = 0
 
 func _grab() -> void:
 	for area in grab_area.get_overlapping_areas():

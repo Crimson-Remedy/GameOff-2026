@@ -1,15 +1,18 @@
-extends Node
+class_name LeverView extends Node2D
 
-@export var lever: CraneLever
-@export var axis := Vector2.RIGHT
-@export var travel := 14.0
+@onready var _poses: Dictionary = {
+	-1: $Negative,
+	0: $Neutral,
+	1: $Positive,
+}
 
-@onready var knob: Sprite2D = $Knob
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	lever.value_changed.connect(_on_value_changed)
+	show_pose(0)
 
+func bind(lever: CraneLever) -> void:
+	lever.value_changed.connect(show_pose)
+	show_pose(lever.value)
 
-func _on_value_changed(v: int) -> void:
-	create_tween().tween_property(knob, "position", axis * v * travel, 0.08)
+func show_pose(v: int) -> void:
+	for key in _poses:
+		_poses[key].visible = (key == v)

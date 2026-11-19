@@ -7,12 +7,15 @@ extends Control
 @onready var grab_button: Button = $UI/GrabButton
 @onready var food_n_label: Label = $UI/FoodLabel
 @onready var spawn_timer: Timer = $Timer
+#Testing error
+@onready var Shift_lever_panel: LeverPanel = $"UI/Shift lever"
 
 func _ready() -> void:
 	grab_button.pressed.connect(crane.toggle_grab)
 	crane.held_changed.connect(_on_held_changed)
 	spawn_timer.timeout.connect(_spawn_food)
 	_on_held_changed(0)
+	Shift_lever_panel.bind(crane.h_lever, crane.v_lever)
 
 func _on_held_changed(n: int) -> void:
 	food_n_label.text = "Carga: %d" % n
