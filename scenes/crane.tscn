@@ -158,6 +158,7 @@ default_color = Color(0.35655394, 0.32083493, 0.41575262, 1)
 [node name="Claw" type="Node2D" parent="Crane/Crane" unique_id=1989080925]
 
 [node name="Sprite2D" type="Sprite2D" parent="Crane/Crane/Claw" unique_id=434359981]
+z_index = 1
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("6_j8i85")
 
@@ -181,12 +182,14 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="OfficeFrame" type="TextureRect" parent="OfficeUI" unique_id=970304983]
+z_index = 1
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 texture = ExtResource("10_fpfwu")
 
 [node name="Pc" type="TextureRect" parent="OfficeUI" unique_id=599804340]
+z_index = 1
 layout_mode = 0
 offset_top = 233.0
 offset_right = 1920.0
@@ -195,12 +198,14 @@ scale = Vector2(0.75, 0.75)
 texture = ExtResource("11_w33df")
 
 [node name="Monitor" type="TextureRect" parent="OfficeUI" unique_id=259579574]
+z_index = 1
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("12_e3dnq")
 
 [node name="Clock" type="TextureRect" parent="OfficeUI" unique_id=337251712]
+z_index = 1
 layout_mode = 0
 offset_top = 233.0
 offset_right = 1920.0
@@ -209,18 +214,21 @@ scale = Vector2(0.75, 0.75)
 texture = ExtResource("13_n1y0y")
 
 [node name="FoodContainer" type="TextureRect" parent="OfficeUI" unique_id=1181943968]
+z_index = 1
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("14_83a8y")
 
 [node name="Calendar" type="TextureRect" parent="OfficeUI" unique_id=502759738]
+z_index = 1
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("15_2d5fb")
 
 [node name="Papers" type="TextureRect" parent="OfficeUI" unique_id=1469306019]
+z_index = 1
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -228,13 +236,13 @@ texture = ExtResource("16_ru0cv")
 
 [node name="FoodPipe" type="TextureRect" parent="OfficeUI" unique_id=1670739829]
 visible = false
+z_index = 1
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("20_2erqv")
 
 [node name="PassiveFoodPipe" type="TextureRect" parent="OfficeUI" unique_id=163758506]
-visible = false
 z_index = -1
 layout_mode = 0
 offset_left = 576.0
