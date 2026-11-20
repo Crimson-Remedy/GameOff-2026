@@ -5,7 +5,7 @@ extends Control
 @export var settings_menu: String
 
 func _on_start_button_pressed() -> void:
-	$VBoxContainer/StartButton.disabled = true
+	$StartButton.disabled = true
 	SceneManager.change_scene_with_doors(game_scene)
 
 func _on_options_button_pressed() -> void:

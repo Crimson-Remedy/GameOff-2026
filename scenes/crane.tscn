@@ -8,9 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://b8foamj44k8oa" path="res://assets/bujero/1.png" id="4_wn22d"]
 [ext_resource type="PackedScene" uid="uid://bgm3eps47aykh" path="res://scenes/shift_lever.tscn" id="5_j8i85"]
 [ext_resource type="Script" uid="uid://dhswmc0307yig" path="res://scripts/test_shift_claw/hole2D.gd" id="5_nevy5"]
+[ext_resource type="Texture2D" uid="uid://x2gqqisdy3r0" path="res://assets/botones/base.png" id="5_pe2le"]
 [ext_resource type="Texture2D" uid="uid://dj8uywvnxlrrh" path="res://assets/ganchos/gancho abierto.png" id="6_j8i85"]
 [ext_resource type="Script" uid="uid://cwj1fy2jy6jwu" path="res://shaders/button_shader.gd" id="9_2npy7"]
-[ext_resource type="Texture2D" uid="uid://cjpd1pbtf1dqg" path="res://assets/botones/mejora 2/boton.png" id="9_ru0cv"]
 [ext_resource type="Texture2D" uid="uid://c7altgrr63f0i" path="res://assets/fondo oficina.png" id="10_fpfwu"]
 [ext_resource type="Shader" uid="uid://m878dkh2mo08" path="res://shaders/squash.gdshader" id="10_x0lpy"]
 [ext_resource type="Texture2D" uid="uid://xdut4mqecvca" path="res://assets/pc.png" id="11_w33df"]
@@ -40,6 +40,10 @@ shader_parameter/deformation = Vector2(0, 0)
 shader_parameter/sideWaysDeformationFactor = 5.0
 shader_parameter/knockbackFactor = 0.4
 shader_parameter/pivot_y = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dwgap"]
+atlas = ExtResource("5_pe2le")
+region = Rect2(0, 0, 811.8973, 1080)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_x0lpy"]
 radius = 61.03359
@@ -91,13 +95,14 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_yilsj")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_pe2le")
 script = ExtResource("9_2npy7")
 target = NodePath("Sprite2D")
-squash = Vector2(0, 0.1)
+squash = Vector2(0, 0.05)
+down_time = 0.01
 
 [node name="Sprite2D" type="Sprite2D" parent="Crane/UI/GrabButton" unique_id=232563131]
 material = SubResource("ShaderMaterial_w8667")
-position = Vector2(169, 44)
+position = Vector2(30, 44)
 scale = Vector2(0.3, 0.3)
-texture = ExtResource("9_ru0cv")
+texture = SubResource("AtlasTexture_dwgap")
 
 [node name="Shift lever" parent="Crane/UI" unique_id=1904921227 instance=ExtResource("5_j8i85")]
 position = Vector2(695, 892)
@@ -152,8 +157,9 @@ action_negative = &"shift_up"
 action_positive = &"shift_down"
 
 [node name="Cable" type="Line2D" parent="Crane/Crane" unique_id=61997257]
-width = 5.0
+width = 8.0
 default_color = Color(0.35655394, 0.32083493, 0.41575262, 1)
+antialiased = true
 
 [node name="Claw" type="Node2D" parent="Crane/Crane" unique_id=1989080925]
 

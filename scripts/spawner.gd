@@ -37,6 +37,7 @@ var claw_closed: Texture2D = preload("res://assets/ganchos/gancho cerrado.png")
 #var food_n := 0
 var time := 0.0
 var _held: Array[Food] = []
+var is_held: bool = false
 
 func _ready() -> void:
 	position = Vector2(get_viewport_rect().size.x / 2.0, 50.0)
@@ -72,15 +73,18 @@ func _grab() -> void:
 			continue
 		food.pick_up(hold)
 		_held.append(food)
+		is_held = true
 	if not _held.is_empty():
 		held_changed.emit(_held.size())
 		
 
 func _release() -> void:
-	for food in _held:
-		food.drop(get_parent())
-	_held.clear()
-	held_changed.emit(0)
+	if is_held:
+		for food in _held:
+			food.drop(get_parent())
+		_held.clear()
+		is_held = false
+		held_changed.emit(0)
 
 #func on_button_pressed() -> void:
 	#if food_n == 0:
