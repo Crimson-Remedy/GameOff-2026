@@ -7,20 +7,25 @@
 
 [node name="ui" type="CanvasLayer" unique_id=1180765626]
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1173425511]
-offset_right = 8.0
-offset_bottom = 47.0
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=877913255]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
 
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=311095973]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1173425511]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=311095973]
 layout_mode = 2
 script = ExtResource("1_x4jx1")
 
-[node name="Button" type="Button" parent="VBoxContainer" unique_id=1103887566]
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1103887566]
 layout_mode = 2
 script = ExtResource("2_yev5y")
 upgrade = ExtResource("3_gdt2y")
 
-[node name="Button2" type="Button" parent="VBoxContainer" unique_id=1005358151]
+[node name="Button2" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1005358151]
 layout_mode = 2
 script = ExtResource("2_yev5y")
 upgrade = ExtResource("4_wm3ai")

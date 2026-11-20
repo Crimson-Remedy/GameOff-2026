@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b1ucla1twswov"]
+
+[ext_resource type="Script" uid="uid://yryju5y2qqfk" path="res://scripts/test_shift_claw/food.gd" id="1_6pfes"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r3vm2"]
+size = Vector2(35, 20)
+
+[node name="Alt_food" type="Area2D" unique_id=1277121928]
+script = ExtResource("1_6pfes")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=267567664]
+scale = Vector2(0.05, 0.05)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2115137769]
+position = Vector2(18.5, 0)
+shape = SubResource("RectangleShape2D_r3vm2")

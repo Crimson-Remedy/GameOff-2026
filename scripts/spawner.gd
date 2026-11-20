@@ -65,7 +65,6 @@ func toggle_grab() -> void:
 
 func _grab() -> void:
 	for area in grab_area.get_overlapping_areas():
-		print("holap")
 		if _held.size() >= capacity:
 			break
 		var food := area as Food

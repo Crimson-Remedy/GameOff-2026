@@ -3,7 +3,7 @@ extends Node
 signal stats_changed
 
 const CATALOG := preload("res://data/upgrade_catalog.tres")
-const BASE := { &"coin_per_item": 5.0, &"hole_scale": 5.0 }
+const BASE := { &"coin_per_item": 5.0, &"hole_scale": 5.0, &"pipe_rate": 0.5 }
 
 var levels: Dictionary = {}
 var _final: Dictionary = BASE.duplicate()

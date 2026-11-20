@@ -30,6 +30,9 @@ func _ready() -> void:
 	button_down.connect(_press)
 	button_up.connect(_release)
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("grab"):
+		play()
 
 func _base_y() -> float:
 	if target is Sprite2D:
