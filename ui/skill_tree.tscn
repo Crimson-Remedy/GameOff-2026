@@ -4,11 +4,22 @@
 [ext_resource type="Script" uid="uid://bskhi5mxxfdwm" path="res://ui/arbol.gd" id="1_anxt5"]
 [ext_resource type="Script" uid="uid://djaex5mbwlf73" path="res://ui/camera_2d.gd" id="2_gj3xx"]
 [ext_resource type="Script" uid="uid://sjbmcb1sfbbg" path="res://ui/lineas.gd" id="2_okadg"]
+[ext_resource type="Texture2D" uid="uid://3a2pbhn38f75" path="res://assests/mejoras/Turno/tiempo_up.png" id="4_e6dul"]
+[ext_resource type="Texture2D" uid="uid://d1mng2wts3jk3" path="res://assests/mejoras/Turno/turno_complete.png" id="6_bqso3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e6dul"]
+atlas = ExtResource("4_e6dul")
+region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bqso3"]
+atlas = ExtResource("6_bqso3")
+region = Rect2(648, 216, 512, 512)
 
 [node name="SkillTree" type="Node2D" unique_id=533663820]
 script = ExtResource("1_anxt5")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=463395530]
+anchor_mode = 0
 script = ExtResource("2_gj3xx")
 
 [node name="Arbol" type="Node2D" parent="." unique_id=1955142793]
@@ -17,47 +28,15 @@ script = ExtResource("2_gj3xx")
 unique_name_in_owner = true
 script = ExtResource("2_okadg")
 
-[node name="NodoMejora" type="Button" parent="Arbol" unique_id=381799825]
-offset_left = 147.0
-offset_top = 100.0
-offset_right = 155.0
-offset_bottom = 108.0
+[node name="NodoMejora" type="TextureButton" parent="Arbol" unique_id=501316302]
+clip_contents = true
+offset_left = 141.0
+offset_top = 58.0
+offset_right = 649.0
+offset_bottom = 556.0
+texture_normal = SubResource("AtlasTexture_e6dul")
 script = ExtResource("1_3lm3h")
 id = &"1"
 oculto = false
-
-[node name="NodoMejora2" type="Button" parent="Arbol" unique_id=1227562946 node_paths=PackedStringArray("requisitos")]
-offset_left = 160.0
-offset_top = 67.0
-offset_right = 168.0
-offset_bottom = 75.0
-script = ExtResource("1_3lm3h")
-id = &"2"
-requisitos = [NodePath("../NodoMejora")]
-
-[node name="NodoMejora3" type="Button" parent="Arbol" unique_id=1691994415 node_paths=PackedStringArray("requisitos")]
-offset_left = 118.0
-offset_top = 72.0
-offset_right = 126.0
-offset_bottom = 80.0
-script = ExtResource("1_3lm3h")
-id = &"3"
-requisitos = [NodePath("../NodoMejora")]
-
-[node name="NodoMejora4" type="Button" parent="Arbol" unique_id=1757414721 node_paths=PackedStringArray("requisitos")]
-offset_left = 135.0
-offset_top = 44.0
-offset_right = 143.0
-offset_bottom = 52.0
-script = ExtResource("1_3lm3h")
-id = &"4"
-requisitos = [NodePath("../NodoMejora2"), NodePath("../NodoMejora3")]
-
-[node name="NodoMejora5" type="Button" parent="Arbol" unique_id=823777740 node_paths=PackedStringArray("requisitos")]
-offset_left = 92.0
-offset_top = 42.0
-offset_right = 100.0
-offset_bottom = 50.0
-script = ExtResource("1_3lm3h")
-id = &"5"
-requisitos = [NodePath("../NodoMejora3"), NodePath("../NodoMejora")]
+cost = 10
+texture_buy = SubResource("AtlasTexture_bqso3")
