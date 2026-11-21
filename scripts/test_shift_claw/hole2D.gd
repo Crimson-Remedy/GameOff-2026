@@ -14,5 +14,5 @@ func _process(delta: float) -> void:
 		if food == null or crane.is_held == true:
 			continue
 		food.falling = false                
-		Currency.add(Stats.get_stat(&"coin_per_item"))
+		Shift.register_delivery()
 		food.queue_free()

@@ -20,6 +20,8 @@ config/icon="res://icon.svg"
 SceneManager="*uid://dl4e6oqg6go6p"
 Currency="*uid://bxfxn1u13lm75"
 Stats="*uid://c7ed257raeos5"
+Quota="*uid://bi27e51cju3ex"
+Shift="*uid://1immdf2gyglu"
 
 [display]
 

@@ -1,0 +1,78 @@
+extends Node
+
+enum Phase { START, DAY, UPGRADES, NIGHT }
+
+signal phase_changed(new_phase: Phase)
+signal day_started(d: int)
+signal day_ended(d: int, quota_met: bool)
+signal time_changed(time_left: float)
+
+const DAY_DURATION := 60.0
+
+var phase: Phase = Phase.START
+var day := 0
+var time_left := 0.0
+var minigame_active := false
+
+func start_new_game() -> void:
+	day = 0
+	_start_day()
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if phase != Phase.DAY:
+		return
+	time_left = maxf(time_left - delta, 0.0)
+	time_changed.emit(time_left)
+	if time_left <= 0.0:
+		_end_day()
+
+
+func register_delivery() -> void:
+	if not minigame_active:
+		return
+	Quota.add_delivery()
+	Currency.add(Stats.get_stat(&"coin_per_item"))
+
+func _set_phase(p: Phase) -> void:
+	phase = p
+	minigame_active = (p == Phase.DAY or p == Phase.NIGHT)
+	phase_changed.emit()
+
+# --- Día --- 
+
+func _start_day() -> void:
+	day += 1
+	Quota.start(day)
+	time_left = DAY_DURATION
+	_set_phase(Phase.DAY)
+	day_started.emit(day)
+
+func _end_day() -> void:
+	_set_phase(Phase.UPGRADES)
+	day_ended.emit(day, Quota.is_met())
+	go_to_upgrades()
+
+# --- Upgrades ---
+
+func go_to_upgrades() -> void: # ------> CONECTAR CON LARA
+	pass
+
+func upgrades_closed() -> void:
+	if Quota.is_met():
+		_start_day()
+	else:
+		_start_night()
+
+# --- Noche / Turno extra ---
+
+func _start_night() -> void:
+	_set_phase(Phase.NIGHT)
+	_on_night_started()
+
+func _on_night_started() -> void:
+	pass
+
+func finish_night() -> void:
+	_start_day()

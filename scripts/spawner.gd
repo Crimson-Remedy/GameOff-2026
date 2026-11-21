@@ -45,8 +45,9 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	time += delta
-	position.x = clampf(position.x + h_lever.value * speed_x * delta, min_x, max_x)
-	claw.position.y = clampf(claw.position.y + v_lever.value * speed_y * delta, min_cable, max_cable)
+	if Shift.minigame_active:
+		position.x = clampf(position.x + h_lever.value * speed_x * delta, min_x, max_x)
+		claw.position.y = clampf(claw.position.y + v_lever.value * speed_y * delta, min_cable, max_cable)
 	rotation_degrees = sin(time * sway_speed) * sway_degrees
 	cable.points = PackedVector2Array([Vector2.ZERO, claw.position])
 
@@ -55,6 +56,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		toggle_grab()
 
 func toggle_grab() -> void:
+	if not Shift.minigame_active:
+		return
 	if _held.is_empty():
 		_grab()
 		claw_sprite.texture = claw_closed

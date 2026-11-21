@@ -16,6 +16,7 @@ func _ready() -> void:
 	spawn_timer.timeout.connect(_spawn_food)
 	_on_held_changed(0)
 	Shift_lever_panel.bind(crane.h_lever, crane.v_lever)
+	Shift.start_new_game()
 
 func _on_held_changed(n: int) -> void:
 	food_n_label.text = "Carga: %d" % n

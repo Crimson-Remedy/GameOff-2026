@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://d4gv7yt32lv4m" path="res://assests/pasiva.png" id="21_yilsj"]
 [ext_resource type="Script" uid="uid://cq84wcoc3eyvf" path="res://scripts/passive_food_pipe.gd" id="22_pe2le"]
 [ext_resource type="Texture2D" uid="uid://b6jhan1ti5q0o" path="res://assests/fondos/fondo inicial.png" id="22_yilsj"]
+[ext_resource type="Script" uid="uid://b15vidjmfohm0" path="res://scripts/test_UI_shift.gd" id="23_dwgap"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x0lpy"]
 
@@ -68,6 +69,7 @@ script = ExtResource("1_004te")
 food_scene = ExtResource("4_amhki")
 
 [node name="Timer" type="Timer" parent="Crane" unique_id=786968350]
+wait_time = 3.0
 autostart = true
 
 [node name="UI" type="CanvasLayer" parent="Crane" unique_id=160562407]
@@ -264,6 +266,14 @@ enabled = false
 
 [node name="FoodCannon" type="Marker2D" parent="OfficeUI/PassiveFoodPipe" unique_id=758053562]
 position = Vector2(960, 666.6666)
+
+[node name="Label" type="Label" parent="OfficeUI" unique_id=610493721]
+layout_mode = 0
+offset_left = 287.0
+offset_top = 148.0
+offset_right = 327.0
+offset_bottom = 171.0
+script = ExtResource("23_dwgap")
 
 [node name="Background" type="TextureRect" parent="." unique_id=481289867]
 z_index = -5
