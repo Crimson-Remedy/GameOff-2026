@@ -5,10 +5,19 @@ class_name PauseMenu extends Control
 @export var main_menu: String
 
 func _ready():
+	visible = false
 	SceneManager.game_paused.connect(set_paused)
 
 func set_paused():
 	self.visible = true
+
+func _unhandled_input(event):
+	if event.is_action_pressed("pause"):
+		if get_tree().paused:
+			_on_resume_button_pressed()
+		else:
+			SceneManager.pause_game(true)
+		get_viewport().set_input_as_handled()
 
 func _on_resume_button_pressed() -> void:
 	self.visible = false

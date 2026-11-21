@@ -1,8 +1,12 @@
 extends Node2D
 
 @onready var nodos: Array[NodoMejora] = []
+@onready var label: Label = $CanvasLayer3/TextureRect/HBoxContainer/Label
+
 
 func _ready() -> void:
+	Currency.money = 80 # Pruebas
+	label.text = str(Currency.money)
 	await get_tree().process_frame
 	_recoger_nodos(self)
 	for nodo in nodos:
@@ -19,3 +23,4 @@ func _on_nodo_comprado(_nodo: NodoMejora) -> void:
 	for nodo in nodos:
 		nodo.actualizar_visibilidad()
 	%Lineas.queue_redraw()
+	label.text = str(Currency.money)

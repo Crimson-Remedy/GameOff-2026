@@ -28,17 +28,18 @@ func _ready() -> void:
 
 func pause_game(pause: bool):
 	get_tree().paused = pause
-	
 	if pause:
 		game_paused.emit()
 
 func change_scene(scene: String):
+	get_tree().paused = false
 	var current = get_tree().current_scene.scene_file_path
 	if current != "":
 		scenes.append(current)
 	get_tree().change_scene_to_file(scene)
 	
 func change_scene_with_doors(scene: String) -> void:
+	get_tree().paused = false
 	var tween1 := create_tween()
 	tween1.tween_property(color_rect2, "modulate:a", 0.0, 1)
 	door.visible = true
@@ -57,6 +58,7 @@ func change_scene_with_doors(scene: String) -> void:
 
 
 func back_scene():
+	get_tree().paused = false
 	if scenes.size() > 0:
 		var escena_anterior = scenes.pop_back()
 		get_tree().change_scene_to_file(escena_anterior)
