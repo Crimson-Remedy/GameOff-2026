@@ -3,12 +3,13 @@ class_name NodoMejora extends TextureButton
 @export var id: StringName
 @export var requisitos: Array[NodoMejora] = []
 @export var oculto := true
-@export var cost := 0
+@export var rec : UpgradeData
 
 @export var comprado := false
 @export var texture_buy : Texture2D
 
 var texture_base: Texture2D
+var current_nivel := 0
 
 signal comprado_mejora(nodo: NodoMejora)
 
@@ -22,11 +23,15 @@ func _ready() -> void:
 func _on_pressed() -> void:
 	if comprado:
 		return
-	if not Currency.spend(cost):
+	if not Currency.spend(rec.base_cost):
 		return
-	comprado = true
-	print(Currency.money)
+	if current_nivel < rec.max_level:
+		current_nivel += 1
+	else:
+		comprado = true
+		print(Currency.money)
 	comprado_mejora.emit(self)
+	print(current_nivel)
 	
 func requisitos_cumplidos() -> bool:
 	for requisito in requisitos:

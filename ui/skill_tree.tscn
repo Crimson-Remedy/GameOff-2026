@@ -13,6 +13,15 @@
 [ext_resource type="Texture2D" uid="uid://drtwk030w0h3s" path="res://assests/menú pausa/box container.png" id="6_smh0o"]
 [ext_resource type="Texture2D" uid="uid://jtwc32jt8uc1" path="res://assests/moneda.png" id="7_0ryam"]
 [ext_resource type="PackedScene" uid="uid://crdn6go0aa0db" path="res://ui/pause_menu.tscn" id="10_vbsni"]
+[ext_resource type="Resource" uid="uid://bx5bd4ihes6a4" path="res://upgrades/hole_size_x2.tres" id="12_vxlmh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rwceb"]
+atlas = ExtResource("2_txsq5")
+region = Rect2(0, 203.92056, 1920, 721.5259)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vbsni"]
+atlas = ExtResource("2_bqso3")
+region = Rect2(0, 241.10556, 1920, 668.36084)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vxlmh"]
 shader = ExtResource("3_0ryam")
@@ -44,14 +53,6 @@ shader_parameter/smoke_persistance = 1.81200008607
 shader_parameter/smoke_amplitude = 0.4130000196175
 shader_parameter/smoke_starting_offset = 0.08800000418
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_rwceb"]
-atlas = ExtResource("2_txsq5")
-region = Rect2(0, 203.92056, 1920, 721.5259)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vbsni"]
-atlas = ExtResource("2_bqso3")
-region = Rect2(0, 241.10556, 1920, 668.36084)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_e6dul"]
 atlas = ExtResource("4_e6dul")
 region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
@@ -64,9 +65,44 @@ region = Rect2(648, 216, 512, 512)
 script = ExtResource("1_anxt5")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=463395530]
-position = Vector2(956, 515)
+position = Vector2(965, 520)
 limit_smoothed = true
 script = ExtResource("2_gj3xx")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1113005097]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1978.0
+offset_top = 12.0
+offset_right = 3898.0
+offset_bottom = 3421.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 1.5707964
+scale = Vector2(0.585, 0.585)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TextureRect5" type="TextureRect" parent="VBoxContainer" unique_id=85012213]
+layout_mode = 2
+texture = SubResource("AtlasTexture_rwceb")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=1201798235]
+layout_mode = 2
+texture = SubResource("AtlasTexture_vbsni")
+
+[node name="TextureRect2" type="TextureRect" parent="VBoxContainer" unique_id=1323644326]
+layout_mode = 2
+texture = SubResource("AtlasTexture_vbsni")
+
+[node name="TextureRect3" type="TextureRect" parent="VBoxContainer" unique_id=1988482308]
+layout_mode = 2
+texture = SubResource("AtlasTexture_vbsni")
+
+[node name="TextureRect4" type="TextureRect" parent="VBoxContainer" unique_id=692221134]
+layout_mode = 2
+texture = SubResource("AtlasTexture_vbsni")
 
 [node name="CanvasLayer3" type="CanvasLayer" parent="." unique_id=794592139]
 
@@ -105,41 +141,6 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.14117648, 0.16078432, 0.15686275, 0.6313726)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1113005097]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 1978.0
-offset_top = 12.0
-offset_right = 1978.0
-offset_bottom = 2397.0
-grow_horizontal = 2
-grow_vertical = 2
-rotation = 1.5707964
-scale = Vector2(0.585, 0.585)
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="TextureRect5" type="TextureRect" parent="CanvasLayer/VBoxContainer" unique_id=85012213]
-layout_mode = 2
-texture = SubResource("AtlasTexture_rwceb")
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/VBoxContainer" unique_id=1201798235]
-layout_mode = 2
-texture = SubResource("AtlasTexture_vbsni")
-
-[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/VBoxContainer" unique_id=1323644326]
-layout_mode = 2
-texture = SubResource("AtlasTexture_vbsni")
-
-[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/VBoxContainer" unique_id=1988482308]
-layout_mode = 2
-texture = SubResource("AtlasTexture_vbsni")
-
-[node name="TextureRect4" type="TextureRect" parent="CanvasLayer/VBoxContainer" unique_id=692221134]
-layout_mode = 2
-texture = SubResource("AtlasTexture_vbsni")
-
 [node name="Arbol" type="Node2D" parent="." unique_id=1955142793]
 
 [node name="Lineas" type="Node2D" parent="Arbol" unique_id=392624621]
@@ -148,54 +149,16 @@ script = ExtResource("2_okadg")
 
 [node name="NodoMejora" type="TextureButton" parent="Arbol" unique_id=501316302]
 clip_contents = true
-offset_left = 748.0
-offset_top = 366.0
-offset_right = 1256.0
-offset_bottom = 864.0
-scale = Vector2(0.3, 0.3)
+offset_left = 259.0
+offset_top = 920.0
+offset_right = 767.0
+offset_bottom = 1418.0
+scale = Vector2(0.2, 0.2)
+tooltip_text = "Tiempo + 2 minutod"
 texture_normal = SubResource("AtlasTexture_e6dul")
 script = ExtResource("1_3lm3h")
 oculto = false
-cost = 10
-texture_buy = SubResource("AtlasTexture_bqso3")
-
-[node name="NodoMejora2" type="TextureButton" parent="Arbol" unique_id=1067845413 node_paths=PackedStringArray("requisitos")]
-clip_contents = true
-offset_left = 501.0
-offset_top = 556.0
-offset_right = 1009.0
-offset_bottom = 1054.0
-scale = Vector2(0.3, 0.3)
-texture_normal = SubResource("AtlasTexture_e6dul")
-script = ExtResource("1_3lm3h")
-requisitos = [NodePath("../NodoMejora")]
-cost = 10
-texture_buy = SubResource("AtlasTexture_bqso3")
-
-[node name="NodoMejora3" type="TextureButton" parent="Arbol" unique_id=574812903 node_paths=PackedStringArray("requisitos")]
-clip_contents = true
-offset_left = 956.0
-offset_top = 636.0
-offset_right = 1464.0
-offset_bottom = 1134.0
-scale = Vector2(0.3, 0.3)
-texture_normal = SubResource("AtlasTexture_e6dul")
-script = ExtResource("1_3lm3h")
-requisitos = [NodePath("../NodoMejora")]
-cost = 10
-texture_buy = SubResource("AtlasTexture_bqso3")
-
-[node name="NodoMejora4" type="TextureButton" parent="Arbol" unique_id=1432248875 node_paths=PackedStringArray("requisitos")]
-clip_contents = true
-offset_left = 686.0
-offset_top = 799.0
-offset_right = 1194.0
-offset_bottom = 1297.0
-scale = Vector2(0.3, 0.3)
-texture_normal = SubResource("AtlasTexture_e6dul")
-script = ExtResource("1_3lm3h")
-requisitos = [NodePath("../NodoMejora2"), NodePath("../NodoMejora3")]
-cost = 10
+rec = ExtResource("12_vxlmh")
 texture_buy = SubResource("AtlasTexture_bqso3")
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=438117559]
