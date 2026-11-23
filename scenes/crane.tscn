@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://dhswmc0307yig" path="res://scripts/test_shift_claw/hole2D.gd" id="5_nevy5"]
 [ext_resource type="Texture2D" uid="uid://x2gqqisdy3r0" path="res://assets/botones/base.png" id="5_pe2le"]
 [ext_resource type="Texture2D" uid="uid://dj8uywvnxlrrh" path="res://assets/ganchos/gancho abierto.png" id="6_j8i85"]
+[ext_resource type="PackedScene" uid="uid://1pij631c02q0" path="res://scenes/ui.tscn" id="7_gtaxq"]
 [ext_resource type="Script" uid="uid://cwj1fy2jy6jwu" path="res://shaders/button_shader.gd" id="9_2npy7"]
 [ext_resource type="Texture2D" uid="uid://c7altgrr63f0i" path="res://assets/fondo oficina.png" id="10_fpfwu"]
 [ext_resource type="Shader" uid="uid://m878dkh2mo08" path="res://shaders/squash.gdshader" id="10_x0lpy"]
@@ -48,7 +49,11 @@ atlas = ExtResource("5_pe2le")
 region = Rect2(0, 0, 811.8973, 1080)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_x0lpy"]
-radius = 61.03359
+radius = 65.73722
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nk0st"]
+atlas = ExtResource("4_wn22d")
+region = Rect2(792, 712, 392, 120)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w8667"]
 size = Vector2(80, 48)
@@ -111,6 +116,8 @@ texture = SubResource("AtlasTexture_dwgap")
 position = Vector2(695, 892)
 scale = Vector2(0.25, 0.25)
 
+[node name="ui" parent="Crane/UI" unique_id=1180765626 instance=ExtResource("7_gtaxq")]
+
 [node name="Floor" type="ColorRect" parent="Crane" unique_id=911077778]
 visible = false
 layout_mode = 0
@@ -122,7 +129,7 @@ color = Color(0.09667138, 0.07805785, 0.047287837, 1)
 
 [node name="Hole" type="Area2D" parent="Crane" unique_id=1537156361]
 top_level = true
-position = Vector2(867, 613)
+position = Vector2(867, 706)
 scale = Vector2(0.4, 0.4)
 collision_layer = 0
 collision_mask = 2
@@ -130,12 +137,11 @@ script = ExtResource("5_nevy5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Crane/Hole" unique_id=1145605368]
 z_index = 1
-position = Vector2(24, 225)
 scale = Vector2(2.7558563, 0.67253274)
 shape = SubResource("CircleShape2D_x0lpy")
 
 [node name="Sprite2D" type="Sprite2D" parent="Crane/Hole" unique_id=1381128996]
-texture = ExtResource("4_wn22d")
+texture = SubResource("AtlasTexture_nk0st")
 
 [node name="Crane" type="Node2D" parent="Crane" unique_id=1881955604]
 scale = Vector2(0.5, 0.5)

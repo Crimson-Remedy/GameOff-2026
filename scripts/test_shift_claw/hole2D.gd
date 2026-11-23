@@ -4,7 +4,8 @@ extends Area2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	Stats.stats_changed.connect(_apply_size)
+	#_apply_size()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -16,3 +17,7 @@ func _process(delta: float) -> void:
 		food.falling = false                
 		Shift.register_delivery()
 		food.queue_free()
+
+# PRUEBA SIZE
+func _apply_size() -> void:
+	scale = Vector2.ONE * Stats.get_stat(&"hole_scale")

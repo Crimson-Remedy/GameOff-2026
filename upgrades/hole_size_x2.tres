@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_gq3t3"]
 script = ExtResource("1_gq3t3")
 stat = &"hole_scale"
-value_per_level = 2.0
+value_per_level = 0.05
 metadata/_custom_type_script = "uid://dkb6c307ts3ri"
 
 [resource]
