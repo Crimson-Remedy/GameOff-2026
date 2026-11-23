@@ -19,11 +19,12 @@
 [ext_resource type="Texture2D" uid="uid://b3p3ty7e8vesi" path="res://assests/fondos/estatua normal.png" id="14_83a8y"]
 [ext_resource type="Texture2D" uid="uid://lw0ea2i8048k" path="res://assests/oficina/calendario.png" id="15_2d5fb"]
 [ext_resource type="Texture2D" uid="uid://b52quyoe1wl54" path="res://assets/papeles.png" id="16_ru0cv"]
+[ext_resource type="Texture2D" uid="uid://dds5ap10tdet0" path="res://assests/fondoscorregidos/mano_estatua.png" id="18_nk0st"]
 [ext_resource type="Texture2D" uid="uid://beq5eivdk6fpu" path="res://assests/tubo comida.png" id="20_2erqv"]
 [ext_resource type="Texture2D" uid="uid://d4gv7yt32lv4m" path="res://assests/pasiva.png" id="21_yilsj"]
 [ext_resource type="Script" uid="uid://cq84wcoc3eyvf" path="res://scripts/passive_food_pipe.gd" id="22_pe2le"]
-[ext_resource type="Texture2D" uid="uid://b6jhan1ti5q0o" path="res://assests/fondos/fondo inicial.png" id="22_yilsj"]
 [ext_resource type="Script" uid="uid://b15vidjmfohm0" path="res://scripts/test_UI_shift.gd" id="23_dwgap"]
+[ext_resource type="Texture2D" uid="uid://vmlqjkhsgpi5" path="res://assests/fondoscorregidos/fondo1/Ilustración_sin_título-50.png" id="25_gtaxq"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x0lpy"]
 
@@ -159,6 +160,7 @@ action_negative = &"shift_up"
 action_positive = &"shift_down"
 
 [node name="Cable" type="Line2D" parent="Crane/Crane" unique_id=61997257]
+z_index = 2
 width = 8.0
 default_color = Color(0.35655394, 0.32083493, 0.41575262, 1)
 antialiased = true
@@ -166,7 +168,7 @@ antialiased = true
 [node name="Claw" type="Node2D" parent="Crane/Crane" unique_id=1989080925]
 
 [node name="Sprite2D" type="Sprite2D" parent="Crane/Crane/Claw" unique_id=434359981]
-z_index = 1
+z_index = 2
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("6_j8i85")
 
@@ -185,6 +187,7 @@ visible = false
 texture = ExtResource("1_w5fhp")
 
 [node name="OfficeUI" type="Control" parent="." unique_id=1905673408]
+z_index = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -221,12 +224,11 @@ offset_bottom = 1313.0
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("13_n1y0y")
 
-[node name="FoodContainer" type="TextureRect" parent="OfficeUI" unique_id=1181943968]
-z_index = 1
+[node name="ManoContainer" type="TextureRect" parent="OfficeUI" unique_id=288725817]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
-texture = ExtResource("14_83a8y")
+texture = ExtResource("18_nk0st")
 
 [node name="Calendar" type="TextureRect" parent="OfficeUI" unique_id=502759738]
 z_index = 1
@@ -262,7 +264,6 @@ texture = ExtResource("21_yilsj")
 flip_h = true
 script = ExtResource("22_pe2le")
 food_scene = ExtResource("4_amhki")
-enabled = false
 
 [node name="FoodCannon" type="Marker2D" parent="OfficeUI/PassiveFoodPipe" unique_id=758053562]
 position = Vector2(960, 666.6666)
@@ -281,6 +282,13 @@ layout_mode = 0
 offset_left = -45.0
 offset_right = 1875.0
 offset_bottom = 1080.0
-texture = ExtResource("22_yilsj")
+texture = ExtResource("25_gtaxq")
+
+[node name="FoodContainer" type="TextureRect" parent="." unique_id=1181943968]
+z_index = 1
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("14_83a8y")
 
 [editable path="Crane/UI/Shift lever"]
