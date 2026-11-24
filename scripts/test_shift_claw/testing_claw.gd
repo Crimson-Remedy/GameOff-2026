@@ -2,6 +2,8 @@ extends Control
 
 @export var food_scene: PackedScene
 @export var max_food := 12
+@export var food_spawn_start_x := 220
+@export var food_spawn_ending_x := 1060
 
 @onready var crane: Crane = $Crane
 @onready var grab_button: Button = $UI/GrabButton
@@ -38,5 +40,5 @@ func _spawn_food() -> void:
 		return
 	var f: Food = food_scene.instantiate()
 	add_child(f)
-	f.global_position = Vector2(randf_range(220.0, 1050.0), -20.0)
+	f.global_position = Vector2(randf_range(food_spawn_start_x, food_spawn_ending_x), -20.0)
 	f.falling = true

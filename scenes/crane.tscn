@@ -73,6 +73,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_004te")
 food_scene = ExtResource("4_amhki")
+food_spawn_start_x = 300
+food_spawn_ending_x = 1250
 
 [node name="Timer" type="Timer" parent="Crane" unique_id=786968350]
 wait_time = 3.0
