@@ -13,7 +13,22 @@
 [ext_resource type="Texture2D" uid="uid://drtwk030w0h3s" path="res://assests/menú pausa/box container.png" id="6_smh0o"]
 [ext_resource type="Texture2D" uid="uid://jtwc32jt8uc1" path="res://assests/moneda.png" id="7_0ryam"]
 [ext_resource type="PackedScene" uid="uid://crdn6go0aa0db" path="res://ui/pause_menu.tscn" id="10_vbsni"]
+[ext_resource type="Resource" uid="uid://fthcof2mxllk" path="res://upgrades/crane_grab.tres" id="11_krtb4"]
+[ext_resource type="Texture2D" uid="uid://dr52s7beqli2h" path="res://assests/mejoras/gancho/gancho_complete.png" id="12_q7uj5"]
 [ext_resource type="Resource" uid="uid://bx5bd4ihes6a4" path="res://upgrades/hole_size_x2.tres" id="12_vxlmh"]
+[ext_resource type="Texture2D" uid="uid://bbu3ll723evxr" path="res://assests/mejoras/gancho/gancho_offset.png" id="13_evw1p"]
+[ext_resource type="Texture2D" uid="uid://1gnf5et8lptc" path="res://assests/mejoras/gancho/gancho_speed.png" id="14_26o4t"]
+[ext_resource type="Resource" uid="uid://ldqp52i6nfbq" path="res://upgrades/crane_offset.tres" id="14_cdul5"]
+[ext_resource type="Texture2D" uid="uid://effavo4vdt24" path="res://assests/mejoras/gancho/ganch_oscilacion.png" id="15_fdp46"]
+[ext_resource type="Texture2D" uid="uid://fe2q5cr2frme" path="res://assests/mejoras/comida/comida_calidad.png" id="16_i2v4f"]
+[ext_resource type="Resource" uid="uid://i5f30tloeum8" path="res://upgrades/crane_speed_y.tres" id="16_rh58b"]
+[ext_resource type="Resource" uid="uid://jxxxts8wenth" path="res://upgrades/crane_x_speed.tres" id="17_31dxn"]
+[ext_resource type="Texture2D" uid="uid://4nuhlfvlk1nv" path="res://assests/mejoras/comida/complete_comida.png" id="17_tfu5g"]
+[ext_resource type="Texture2D" uid="uid://didgdut207j2j" path="res://assests/mejoras/comida/comida_cantidad.png" id="18_u26vr"]
+[ext_resource type="Resource" uid="uid://ctsnldattdfdy" path="res://upgrades/more_food.tres" id="22_rh58b"]
+[ext_resource type="Resource" uid="uid://dgvn60x5s1w8k" path="res://upgrades/shift_duration.tres" id="23_fp5tb"]
+[ext_resource type="Texture2D" uid="uid://cgd173hqxhhph" path="res://assests/mejoras/bujero/basebujero.png" id="25_cu1yt"]
+[ext_resource type="Texture2D" uid="uid://i4jmo6ivh1ee" path="res://assests/mejoras/bujero/b_complete.png" id="27_4ismu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rwceb"]
 atlas = ExtResource("2_txsq5")
@@ -53,12 +68,72 @@ shader_parameter/smoke_persistance = 1.81200008607
 shader_parameter/smoke_amplitude = 0.4130000196175
 shader_parameter/smoke_starting_offset = 0.08800000418
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_e6dul"]
-atlas = ExtResource("4_e6dul")
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_y5wtx"]
+load_path = "res://.godot/imported/gancho_cantidad.png-fcd6e2d02187e8ea43d8340957d9a728.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cdul5"]
+resource_local_to_scene = true
+atlas = SubResource("CompressedTexture2D_y5wtx")
 region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bqso3"]
+atlas = ExtResource("12_q7uj5")
+region = Rect2(648, 216, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rh58b"]
+resource_local_to_scene = true
+atlas = ExtResource("13_evw1p")
+region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31dxn"]
+resource_local_to_scene = true
+atlas = ExtResource("14_26o4t")
+region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fp5tb"]
+resource_local_to_scene = true
+atlas = ExtResource("14_26o4t")
+region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cu1yt"]
+resource_local_to_scene = true
+atlas = ExtResource("15_fdp46")
+region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ismu"]
+resource_local_to_scene = true
+atlas = ExtResource("16_i2v4f")
+region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5xoxe"]
+atlas = ExtResource("17_tfu5g")
+region = Rect2(648, 216, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eu1k3"]
+resource_local_to_scene = true
+atlas = ExtResource("18_u26vr")
+region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s6456"]
+atlas = ExtResource("17_tfu5g")
+region = Rect2(648, 216, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_in8pk"]
+resource_local_to_scene = true
+atlas = ExtResource("4_e6dul")
+region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uavqh"]
 atlas = ExtResource("6_bqso3")
+region = Rect2(648, 216, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8koo"]
+resource_local_to_scene = true
+atlas = ExtResource("25_cu1yt")
+region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r5f7u"]
+atlas = ExtResource("27_4ismu")
 region = Rect2(648, 216, 512, 512)
 
 [node name="SkillTree" type="Node2D" unique_id=533663820]
@@ -147,23 +222,151 @@ color = Color(0.14117648, 0.16078432, 0.15686275, 0.6313726)
 unique_name_in_owner = true
 script = ExtResource("2_okadg")
 
-[node name="NodoMejora" type="TextureButton" parent="Arbol" unique_id=501316302]
+[node name="MejorasGancho" type="Node" parent="Arbol" unique_id=220087059]
+
+[node name="crane_grab" type="TextureButton" parent="Arbol/MejorasGancho" unique_id=1686928838]
 clip_contents = true
-offset_left = 259.0
-offset_top = 920.0
-offset_right = 767.0
-offset_bottom = 1418.0
+offset_left = 127.000015
+offset_top = 879.0
+offset_right = 635.0
+offset_bottom = 1377.0
 scale = Vector2(0.2, 0.2)
 tooltip_text = "Tiempo + 2 minutod"
-texture_normal = SubResource("AtlasTexture_e6dul")
+texture_normal = SubResource("AtlasTexture_cdul5")
 script = ExtResource("1_3lm3h")
+id = &"crane_grab"
+oculto = false
+rec = ExtResource("11_krtb4")
+texture_buy = SubResource("AtlasTexture_bqso3")
+
+[node name="crane_offset" type="TextureButton" parent="Arbol/MejorasGancho" unique_id=1562107629]
+clip_contents = true
+offset_left = 59.000008
+offset_top = 705.0
+offset_right = 567.0
+offset_bottom = 1203.0
+scale = Vector2(0.2, 0.2)
+tooltip_text = "Tiempo + 2 minutod"
+texture_normal = SubResource("AtlasTexture_rh58b")
+script = ExtResource("1_3lm3h")
+id = &"crane_offset"
+oculto = false
+rec = ExtResource("14_cdul5")
+texture_buy = SubResource("AtlasTexture_bqso3")
+
+[node name="crane_y_speed" type="TextureButton" parent="Arbol/MejorasGancho" unique_id=1890178273]
+clip_contents = true
+offset_left = 148.0
+offset_top = 565.0
+offset_right = 656.0
+offset_bottom = 1063.0
+scale = Vector2(0.2, 0.2)
+tooltip_text = "Tiempo + 2 minutod"
+texture_normal = SubResource("AtlasTexture_31dxn")
+script = ExtResource("1_3lm3h")
+id = &"crane_speed_y"
+oculto = false
+rec = ExtResource("16_rh58b")
+texture_buy = SubResource("AtlasTexture_bqso3")
+
+[node name="crane_x_speed2" type="TextureButton" parent="Arbol/MejorasGancho" unique_id=352549600]
+clip_contents = true
+offset_left = 241.00002
+offset_top = 739.0
+offset_right = 749.0
+offset_bottom = 1237.0
+scale = Vector2(0.2, 0.2)
+tooltip_text = "Tiempo + 2 minutod"
+texture_normal = SubResource("AtlasTexture_fp5tb")
+script = ExtResource("1_3lm3h")
+id = &"crane_speed_x"
+oculto = false
+rec = ExtResource("17_31dxn")
+texture_buy = SubResource("AtlasTexture_bqso3")
+
+[node name="crane_oscilacion" type="TextureButton" parent="Arbol/MejorasGancho" unique_id=1558293514]
+clip_contents = true
+offset_left = 153.0
+offset_top = 389.0
+offset_right = 661.0
+offset_bottom = 887.0
+scale = Vector2(0.2, 0.2)
+tooltip_text = "Tiempo + 2 minutod"
+texture_normal = SubResource("AtlasTexture_cu1yt")
+script = ExtResource("1_3lm3h")
+id = &"crane_grab"
+oculto = false
+texture_buy = SubResource("AtlasTexture_bqso3")
+
+[node name="MejorasFood" type="Node" parent="Arbol" unique_id=1552474759]
+
+[node name="food_quality" type="TextureButton" parent="Arbol/MejorasFood" unique_id=1923338858]
+clip_contents = true
+offset_left = 528.99994
+offset_top = 897.0
+offset_right = 1037.0
+offset_bottom = 1395.0
+scale = Vector2(0.2, 0.2)
+tooltip_text = "Tiempo + 2 minutod"
+texture_normal = SubResource("AtlasTexture_4ismu")
+script = ExtResource("1_3lm3h")
+id = &"food_quality"
+oculto = false
+texture_buy = SubResource("AtlasTexture_5xoxe")
+
+[node name="food_quantity" type="TextureButton" parent="Arbol/MejorasFood" unique_id=250173377]
+clip_contents = true
+offset_left = 478.99997
+offset_top = 708.0
+offset_right = 987.0
+offset_bottom = 1206.0
+scale = Vector2(0.2, 0.2)
+tooltip_text = "Tiempo + 2 minutod"
+texture_normal = SubResource("AtlasTexture_eu1k3")
+script = ExtResource("1_3lm3h")
+id = &"food_quantity"
+oculto = false
+rec = ExtResource("22_rh58b")
+texture_buy = SubResource("AtlasTexture_s6456")
+
+[node name="MejorasShift" type="Node" parent="Arbol" unique_id=577528604]
+
+[node name="food_quality" type="TextureButton" parent="Arbol/MejorasShift" unique_id=1235003833]
+clip_contents = true
+offset_left = 887.0
+offset_top = 884.0
+offset_right = 1395.0
+offset_bottom = 1382.0
+scale = Vector2(0.2, 0.2)
+tooltip_text = "Tiempo + 2 minutod"
+texture_normal = SubResource("AtlasTexture_in8pk")
+script = ExtResource("1_3lm3h")
+id = &"crane_grab"
+oculto = false
+rec = ExtResource("23_fp5tb")
+texture_buy = SubResource("AtlasTexture_uavqh")
+
+[node name="MejorasHole" type="Node" parent="Arbol" unique_id=2105024628]
+
+[node name="food_quality" type="TextureButton" parent="Arbol/MejorasHole" unique_id=1116573684]
+clip_contents = true
+offset_left = 1696.0
+offset_top = 874.0
+offset_right = 2204.0
+offset_bottom = 1372.0
+scale = Vector2(0.2, 0.2)
+tooltip_text = "Tiempo + 2 minutod"
+texture_normal = SubResource("AtlasTexture_p8koo")
+script = ExtResource("1_3lm3h")
+id = &"crane_grab"
 oculto = false
 rec = ExtResource("12_vxlmh")
-texture_buy = SubResource("AtlasTexture_bqso3")
+texture_buy = SubResource("AtlasTexture_r5f7u")
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=438117559]
 process_mode = 3
 
 [node name="PauseMenu" parent="CanvasLayer2" unique_id=1869938602 instance=ExtResource("10_vbsni")]
+visible = false
 settings_menu = "res://ui/settings_menu.tscn"
 main_menu = "res://ui/main_menu.tscn"
