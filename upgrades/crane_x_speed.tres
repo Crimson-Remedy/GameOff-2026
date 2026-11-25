@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://jxxxts8wenth"]
+
+[ext_resource type="Script" uid="uid://dkb6c307ts3ri" path="res://scripts/upgradeEffect.gd" id="1_5jo7p"]
+[ext_resource type="Script" uid="uid://bq5ed6wj05522" path="res://scripts/upgradeData.gd" id="2_fbil0"]
+
+[sub_resource type="Resource" id="Resource_5jo7p"]
+script = ExtResource("1_5jo7p")
+metadata/_custom_type_script = "uid://dkb6c307ts3ri"
+
+[resource]
+script = ExtResource("2_fbil0")
+id = &"crane_x_speed"
+display_name = "Crane moves faster sideways"
+base_cost = 25.0
+cost_growth = 1.5
+max_level = 3
+effects = Array[ExtResource("1_5jo7p")]([SubResource("Resource_5jo7p")])
+metadata/_custom_type_script = "uid://bq5ed6wj05522"

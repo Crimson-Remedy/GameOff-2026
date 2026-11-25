@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://bf7j7rc5f1rdo"]
+
+[ext_resource type="Script" uid="uid://dkb6c307ts3ri" path="res://scripts/upgradeEffect.gd" id="1_3fois"]
+[ext_resource type="Script" uid="uid://bq5ed6wj05522" path="res://scripts/upgradeData.gd" id="2_e3lfv"]
+
+[sub_resource type="Resource" id="Resource_3fois"]
+script = ExtResource("1_3fois")
+stat = &"add_food_container"
+op = 0
+metadata/_custom_type_script = "uid://dkb6c307ts3ri"
+
+[resource]
+script = ExtResource("2_e3lfv")
+id = &"food_container"
+display_name = "Add food container"
+base_cost = 100.0
+cost_growth = 1.0
+effects = Array[ExtResource("1_3fois")]([SubResource("Resource_3fois")])
+metadata/_custom_type_script = "uid://bq5ed6wj05522"

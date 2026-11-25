@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://ldqp52i6nfbq"]
+
+[ext_resource type="Script" uid="uid://dkb6c307ts3ri" path="res://scripts/upgradeEffect.gd" id="1_xt14l"]
+[ext_resource type="Script" uid="uid://bq5ed6wj05522" path="res://scripts/upgradeData.gd" id="2_0q52o"]
+
+[sub_resource type="Resource" id="Resource_xt14l"]
+script = ExtResource("1_xt14l")
+stat = &"crane_offset"
+metadata/_custom_type_script = "uid://dkb6c307ts3ri"
+
+[resource]
+script = ExtResource("2_0q52o")
+id = &"crane_offset"
+display_name = "Crane balances less"
+base_cost = 5.0
+cost_growth = 1.2
+effects = Array[ExtResource("1_xt14l")]([SubResource("Resource_xt14l")])
+metadata/_custom_type_script = "uid://bq5ed6wj05522"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://fthcof2mxllk"]
+
+[ext_resource type="Script" uid="uid://dkb6c307ts3ri" path="res://scripts/upgradeEffect.gd" id="1_pij3n"]
+[ext_resource type="Script" uid="uid://bq5ed6wj05522" path="res://scripts/upgradeData.gd" id="2_5j3fh"]
+
+[sub_resource type="Resource" id="Resource_pij3n"]
+script = ExtResource("1_pij3n")
+metadata/_custom_type_script = "uid://dkb6c307ts3ri"
+
+[resource]
+script = ExtResource("2_5j3fh")
+id = &"crane_grab"
+display_name = "Crane capacity"
+base_cost = 30.0
+cost_growth = 2.0
+max_level = 5
+effects = Array[ExtResource("1_pij3n")]([SubResource("Resource_pij3n")])
+metadata/_custom_type_script = "uid://bq5ed6wj05522"

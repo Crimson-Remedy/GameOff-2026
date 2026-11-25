@@ -1,11 +1,12 @@
 extends Area2D
 
 @onready var crane: Crane = $"../Crane"
+@onready var _base_scale := scale
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Stats.stats_changed.connect(_apply_size)
-	#_apply_size()
+	_apply_size()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -20,4 +21,4 @@ func _process(delta: float) -> void:
 
 # PRUEBA SIZE
 func _apply_size() -> void:
-	scale = Vector2.ONE * Stats.get_stat(&"hole_scale")
+	scale = _base_scale * Stats.get_stat(&"hole_scale")

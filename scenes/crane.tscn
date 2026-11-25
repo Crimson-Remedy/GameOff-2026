@@ -64,7 +64,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Crane" type="Control" parent="." unique_id=816351758]
+[node name="Crane" type="Control" parent="." unique_id=816351758 node_paths=PackedStringArray("mano_container", "food_container")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -72,9 +72,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_004te")
+mano_container = NodePath("../OfficeUI/ManoContainer")
+food_container = NodePath("../FoodContainer")
 food_scene = ExtResource("4_amhki")
-food_spawn_start_x = 300
-food_spawn_ending_x = 1250
+food_spawn_start_x = 500
+food_spawn_ending_x = 1600
 
 [node name="Timer" type="Timer" parent="Crane" unique_id=786968350]
 wait_time = 3.0
@@ -272,6 +274,7 @@ texture = ExtResource("21_yilsj")
 flip_h = true
 script = ExtResource("22_pe2le")
 food_scene = ExtResource("4_amhki")
+enabled = false
 
 [node name="FoodCannon" type="Marker2D" parent="OfficeUI/PassiveFoodPipe" unique_id=758053562]
 position = Vector2(960, 666.6666)

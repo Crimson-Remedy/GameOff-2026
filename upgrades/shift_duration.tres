@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://dgvn60x5s1w8k"]
+
+[ext_resource type="Script" uid="uid://dkb6c307ts3ri" path="res://scripts/upgradeEffect.gd" id="1_4h51g"]
+[ext_resource type="Script" uid="uid://bq5ed6wj05522" path="res://scripts/upgradeData.gd" id="2_hcrvv"]
+
+[sub_resource type="Resource" id="Resource_4h51g"]
+script = ExtResource("1_4h51g")
+metadata/_custom_type_script = "uid://dkb6c307ts3ri"
+
+[resource]
+script = ExtResource("2_hcrvv")
+id = &"shift_duration"
+display_name = "Shift duration"
+base_cost = 35.0
+cost_growth = 2.0
+max_level = 5
+effects = Array[ExtResource("1_4h51g")]([SubResource("Resource_4h51g")])
+metadata/_custom_type_script = "uid://bq5ed6wj05522"

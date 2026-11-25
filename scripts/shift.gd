@@ -38,7 +38,7 @@ func register_delivery() -> void:
 func _set_phase(p: Phase) -> void:
 	phase = p
 	minigame_active = (p == Phase.DAY or p == Phase.NIGHT)
-	phase_changed.emit()
+	phase_changed.emit(minigame_active)
 
 # --- Día --- 
 
