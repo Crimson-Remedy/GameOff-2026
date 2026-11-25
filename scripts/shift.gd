@@ -13,6 +13,7 @@ var phase: Phase = Phase.START
 var day := 0
 var time_left := 0.0
 var minigame_active := false
+var reja: RejaAnimation
 
 func start_new_game() -> void:
 	day = 0
@@ -47,17 +48,21 @@ func _start_day() -> void:
 	Quota.start(day)
 	time_left = DAY_DURATION
 	_set_phase(Phase.DAY)
+	reja.animation_up()
+	await reja.animation_player.animation_finished
 	day_started.emit(day)
 
 func _end_day() -> void:
 	_set_phase(Phase.UPGRADES)
+	reja.animation_down()
+	await reja.animation_player.animation_finished
 	day_ended.emit(day, Quota.is_met())
 	go_to_upgrades()
 
 # --- Upgrades ---
 
 func go_to_upgrades() -> void: # ------> CONECTAR CON LARA
-	pass
+	SceneManager.change_scene("res://ui/skill_tree.tscn")
 
 func upgrades_closed() -> void:
 	if Quota.is_met():

@@ -24,3 +24,7 @@ func _on_nodo_comprado(_nodo: NodoMejora) -> void:
 		nodo.actualizar_visibilidad()
 	%Lineas.queue_redraw()
 	label.text = str(Currency.money)
+
+
+func _on_button_pressed() -> void:
+	SceneManager.back_scene()

@@ -370,3 +370,12 @@ process_mode = 3
 visible = false
 settings_menu = "res://ui/settings_menu.tscn"
 main_menu = "res://ui/main_menu.tscn"
+
+[node name="Button" type="Button" parent="." unique_id=1367114068]
+offset_left = 1764.0
+offset_top = 104.0
+offset_right = 1809.0
+offset_bottom = 135.0
+text = "Back"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

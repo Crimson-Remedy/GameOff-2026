@@ -13,6 +13,7 @@ var color_rect2: ColorRect
 var scenes : Array[String] = []
 var full_screen_check : bool = false
 
+
 func _ready() -> void:
 	var layer := CanvasLayer.new()
 	layer.layer = 100

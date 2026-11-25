@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://rm22a7roonns" path="res://scripts/test_shift_claw/testing_claw.gd" id="1_004te"]
 [ext_resource type="Texture2D" uid="uid://8x641vedm87b" path="res://icon.svg" id="1_w5fhp"]
 [ext_resource type="Script" uid="uid://btpmfd62cnnvn" path="res://scripts/spawner.gd" id="2_jvixv"]
+[ext_resource type="PackedScene" uid="uid://ryvdvfv2e7u2" path="res://ui/reja_control.tscn" id="3_vj4oc"]
 [ext_resource type="Script" uid="uid://c5cpm0v1v00et" path="res://scripts/test_shift_claw/crane_shift_controller.gd" id="4_5rm6m"]
 [ext_resource type="PackedScene" uid="uid://rdkk5hsq4gue" path="res://scenes/food.tscn" id="4_amhki"]
 [ext_resource type="Texture2D" uid="uid://b8foamj44k8oa" path="res://assets/bujero/1.png" id="4_wn22d"]
@@ -63,6 +64,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+metadata/_edit_vertical_guides_ = [-212.0]
 
 [node name="Crane" type="Control" parent="." unique_id=816351758 node_paths=PackedStringArray("mano_container", "food_container")]
 layout_mode = 1
@@ -81,6 +83,14 @@ food_spawn_ending_x = 1600
 [node name="Timer" type="Timer" parent="Crane" unique_id=786968350]
 wait_time = 3.0
 autostart = true
+
+[node name="RejaControl" parent="Crane" unique_id=455613879 instance=ExtResource("3_vj4oc")]
+z_index = 4
+layout_mode = 1
+
+[node name="Reja" parent="Crane/RejaControl" index="0" unique_id=1011599895]
+offset_right = 1880.0
+offset_bottom = 1040.0
 
 [node name="UI" type="CanvasLayer" parent="Crane" unique_id=160562407]
 
@@ -302,4 +312,5 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 texture = ExtResource("14_83a8y")
 
+[editable path="Crane/RejaControl"]
 [editable path="Crane/UI/Shift lever"]
