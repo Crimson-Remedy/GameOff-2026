@@ -3,6 +3,13 @@
 [ext_resource type="Script" uid="uid://dkb6c307ts3ri" path="res://scripts/upgradeEffect.gd" id="1_mkdgl"]
 [ext_resource type="Script" uid="uid://bq5ed6wj05522" path="res://scripts/upgradeData.gd" id="2_qka6o"]
 
+[sub_resource type="Resource" id="Resource_mkdgl"]
+script = ExtResource("1_mkdgl")
+metadata/_custom_type_script = "uid://dkb6c307ts3ri"
+
 [resource]
 script = ExtResource("2_qka6o")
+id = &"even_rarer_food_spawn"
+display_name = "Even rarer food spawn"
+effects = Array[ExtResource("1_mkdgl")]([SubResource("Resource_mkdgl")])
 metadata/_custom_type_script = "uid://bq5ed6wj05522"
