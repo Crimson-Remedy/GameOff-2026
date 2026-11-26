@@ -5,6 +5,7 @@ class_name Food extends Area2D
 
 var velocity := Vector2.ZERO
 var falling := false
+var is_held := false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -23,6 +24,7 @@ func _process(delta: float) -> void:
 		falling = false   # Reagarrable
 
 func pick_up(new_parent: Node2D) -> void:
+	is_held = true
 	falling = false
 	velocity = Vector2.ZERO
 	reparent(new_parent, true)
@@ -31,6 +33,7 @@ func pick_up(new_parent: Node2D) -> void:
 
 func drop(world: Node) -> void:
 	reparent(world, true)
+	is_held = false
 	global_rotation = 0.0
 	velocity = Vector2(randf_range(-40.0, 40.0), 0.0)
 	falling = true
