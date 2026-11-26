@@ -11,6 +11,8 @@ func _ready() -> void:
 	_recoger_nodos(self)
 	for nodo in nodos:
 		nodo.comprado_mejora.connect(_on_nodo_comprado)
+		nodo.actualizar_visibilidad()
+	%Lineas.queue_redraw()
 	
 
 func _recoger_nodos(padre: Node) -> void:

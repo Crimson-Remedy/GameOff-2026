@@ -24,14 +24,21 @@ func _ready() -> void:
 	texture_base = texture_normal
 	_create_click_mask()
 	pressed.connect(_on_pressed)
+	restaurar_estado()
 	actualizar_visibilidad()
 	
+	
+func restaurar_estado() -> void:
+	current_nivel = Upgrades.get_nivel(id)
+	comprado = current_nivel >= rec.max_level
+
 func _on_pressed() -> void:
 	if comprado:
 		return
 	if not Currency.spend(rec.base_cost):
 		return
 	current_nivel += 1
+	Upgrades.set_nivel(id, current_nivel)
 	if current_nivel >= rec.max_level:
 		comprado = true
 	comprado_mejora.emit(self)

@@ -314,6 +314,7 @@ texture_normal = SubResource("AtlasTexture_4ismu")
 script = ExtResource("1_3lm3h")
 id = &"food_quality"
 oculto = false
+rec = ExtResource("12_vxlmh")
 texture_buy = SubResource("AtlasTexture_5xoxe")
 
 [node name="food_quantity" type="TextureButton" parent="Arbol/MejorasFood" unique_id=250173377]
