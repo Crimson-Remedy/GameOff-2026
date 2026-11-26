@@ -164,6 +164,7 @@ speed_x = 200.0
 speed_y = 150.0
 min_x = 200.0
 max_x = 1400.0
+min_cable = 400.0
 max_cable = 1500.0
 capacity = 1
 sway_degrees = 16.0
