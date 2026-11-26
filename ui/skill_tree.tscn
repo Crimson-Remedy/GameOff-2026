@@ -18,6 +18,7 @@
 [ext_resource type="Resource" uid="uid://bx5bd4ihes6a4" path="res://upgrades/hole_size_x2.tres" id="12_vxlmh"]
 [ext_resource type="Texture2D" uid="uid://bbu3ll723evxr" path="res://assests/mejoras/gancho/gancho_offset.png" id="13_evw1p"]
 [ext_resource type="Texture2D" uid="uid://1gnf5et8lptc" path="res://assests/mejoras/gancho/gancho_speed.png" id="14_26o4t"]
+[ext_resource type="Resource" uid="uid://csu84k08csqol" path="res://upgrades/food_drop_offset.tres" id="14_31dxn"]
 [ext_resource type="Resource" uid="uid://ldqp52i6nfbq" path="res://upgrades/crane_offset.tres" id="14_cdul5"]
 [ext_resource type="Texture2D" uid="uid://effavo4vdt24" path="res://assests/mejoras/gancho/ganch_oscilacion.png" id="15_fdp46"]
 [ext_resource type="Texture2D" uid="uid://fe2q5cr2frme" path="res://assests/mejoras/comida/comida_calidad.png" id="16_i2v4f"]
@@ -251,7 +252,7 @@ texture_normal = SubResource("AtlasTexture_rh58b")
 script = ExtResource("1_3lm3h")
 id = &"crane_offset"
 requisitos = [NodePath("../crane_grab")]
-rec = ExtResource("14_cdul5")
+rec = ExtResource("14_31dxn")
 texture_buy = SubResource("AtlasTexture_bqso3")
 
 [node name="crane_y_speed" type="TextureButton" parent="Arbol/MejorasGancho" unique_id=1890178273 node_paths=PackedStringArray("requisitos")]
@@ -296,6 +297,7 @@ texture_normal = SubResource("AtlasTexture_cu1yt")
 script = ExtResource("1_3lm3h")
 id = &"crane_grab"
 requisitos = [NodePath("."), NodePath("../crane_x_speed2")]
+rec = ExtResource("14_cdul5")
 texture_buy = SubResource("AtlasTexture_bqso3")
 
 [node name="MejorasFood" type="Node" parent="Arbol" unique_id=1552474759]
