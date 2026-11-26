@@ -9,5 +9,5 @@ func _draw() -> void:
 		if not nodo.visible:
 			continue
 		for req in nodo.requisitos:
-			var color := Color.WHITE if req.comprado else Color(1, 1, 1, 0.3)
+			var color := Color.WHITE if req.adquirido else Color(1, 1, 1, 0.3)
 			draw_line(_centro(req), _centro(nodo), color, 3.0)

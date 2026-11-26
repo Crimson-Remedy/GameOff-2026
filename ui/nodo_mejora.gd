@@ -8,8 +8,14 @@ class_name NodoMejora extends TextureButton
 @export var comprado := false
 @export var texture_buy : Texture2D
 
+const COLOR_SIN_COMPRAR := Color(0.3, 0.3, 0.3, 1.0)
+const COLOR_COMPRADO := Color.WHITE
+
 var texture_base: Texture2D
 var current_nivel := 0
+
+var adquirido: bool:
+	get: return current_nivel >= 1 or comprado
 
 signal comprado_mejora(nodo: NodoMejora)
 
@@ -25,28 +31,28 @@ func _on_pressed() -> void:
 		return
 	if not Currency.spend(rec.base_cost):
 		return
-	if current_nivel < rec.max_level:
-		current_nivel += 1
-	else:
+	current_nivel += 1
+	if current_nivel >= rec.max_level:
 		comprado = true
-		print(Currency.money)
 	comprado_mejora.emit(self)
-	print(current_nivel)
+	actualizar_visibilidad()
 	
 func requisitos_cumplidos() -> bool:
 	for requisito in requisitos:
-		if not requisito.comprado: 
+		if not requisito.adquirido: 
 			return false
 	return true
 
 func actualizar_visibilidad() -> void:
 	visible = requisitos_cumplidos() or not oculto
 	disabled = comprado
+	self_modulate = COLOR_COMPRADO if adquirido else COLOR_SIN_COMPRAR
 	if comprado and texture_buy:
 		texture_normal = texture_buy
 		texture_disabled = texture_buy
 	else:
 		texture_normal = texture_base
+		texture_disabled = texture_base
 		
 func _create_click_mask() -> void:
 	if texture_normal == null:

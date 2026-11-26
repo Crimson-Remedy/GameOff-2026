@@ -226,10 +226,10 @@ script = ExtResource("2_okadg")
 
 [node name="crane_grab" type="TextureButton" parent="Arbol/MejorasGancho" unique_id=1686928838]
 clip_contents = true
-offset_left = 127.000015
-offset_top = 879.0
-offset_right = 635.0
-offset_bottom = 1377.0
+offset_left = 65.0
+offset_top = 882.0
+offset_right = 573.0
+offset_bottom = 1380.0
 scale = Vector2(0.2, 0.2)
 tooltip_text = "Tiempo + 2 minutod"
 texture_normal = SubResource("AtlasTexture_cdul5")
@@ -239,37 +239,37 @@ oculto = false
 rec = ExtResource("11_krtb4")
 texture_buy = SubResource("AtlasTexture_bqso3")
 
-[node name="crane_offset" type="TextureButton" parent="Arbol/MejorasGancho" unique_id=1562107629]
+[node name="crane_offset" type="TextureButton" parent="Arbol/MejorasGancho" unique_id=1562107629 node_paths=PackedStringArray("requisitos")]
 clip_contents = true
-offset_left = 59.000008
-offset_top = 705.0
-offset_right = 567.0
-offset_bottom = 1203.0
+offset_left = 48.999996
+offset_top = 638.0
+offset_right = 557.0
+offset_bottom = 1136.0
 scale = Vector2(0.2, 0.2)
 tooltip_text = "Tiempo + 2 minutod"
 texture_normal = SubResource("AtlasTexture_rh58b")
 script = ExtResource("1_3lm3h")
 id = &"crane_offset"
-oculto = false
+requisitos = [NodePath("../crane_grab")]
 rec = ExtResource("14_cdul5")
 texture_buy = SubResource("AtlasTexture_bqso3")
 
-[node name="crane_y_speed" type="TextureButton" parent="Arbol/MejorasGancho" unique_id=1890178273]
+[node name="crane_y_speed" type="TextureButton" parent="Arbol/MejorasGancho" unique_id=1890178273 node_paths=PackedStringArray("requisitos")]
 clip_contents = true
-offset_left = 148.0
-offset_top = 565.0
-offset_right = 656.0
-offset_bottom = 1063.0
+offset_left = 210.0
+offset_top = 536.0
+offset_right = 718.0
+offset_bottom = 1034.0
 scale = Vector2(0.2, 0.2)
 tooltip_text = "Tiempo + 2 minutod"
 texture_normal = SubResource("AtlasTexture_31dxn")
 script = ExtResource("1_3lm3h")
 id = &"crane_speed_y"
-oculto = false
+requisitos = [NodePath("../crane_x_speed2")]
 rec = ExtResource("16_rh58b")
 texture_buy = SubResource("AtlasTexture_bqso3")
 
-[node name="crane_x_speed2" type="TextureButton" parent="Arbol/MejorasGancho" unique_id=352549600]
+[node name="crane_x_speed2" type="TextureButton" parent="Arbol/MejorasGancho" unique_id=352549600 node_paths=PackedStringArray("requisitos")]
 clip_contents = true
 offset_left = 241.00002
 offset_top = 739.0
@@ -280,32 +280,32 @@ tooltip_text = "Tiempo + 2 minutod"
 texture_normal = SubResource("AtlasTexture_fp5tb")
 script = ExtResource("1_3lm3h")
 id = &"crane_speed_x"
-oculto = false
+requisitos = [NodePath("../crane_grab")]
 rec = ExtResource("17_31dxn")
 texture_buy = SubResource("AtlasTexture_bqso3")
 
-[node name="crane_oscilacion" type="TextureButton" parent="Arbol/MejorasGancho" unique_id=1558293514]
+[node name="crane_oscilacion" type="TextureButton" parent="Arbol/MejorasGancho" unique_id=1558293514 node_paths=PackedStringArray("requisitos")]
 clip_contents = true
-offset_left = 153.0
-offset_top = 389.0
-offset_right = 661.0
-offset_bottom = 887.0
+offset_left = 57.000008
+offset_top = 368.0
+offset_right = 565.0
+offset_bottom = 866.0
 scale = Vector2(0.2, 0.2)
 tooltip_text = "Tiempo + 2 minutod"
 texture_normal = SubResource("AtlasTexture_cu1yt")
 script = ExtResource("1_3lm3h")
 id = &"crane_grab"
-oculto = false
+requisitos = [NodePath("."), NodePath("../crane_x_speed2")]
 texture_buy = SubResource("AtlasTexture_bqso3")
 
 [node name="MejorasFood" type="Node" parent="Arbol" unique_id=1552474759]
 
 [node name="food_quality" type="TextureButton" parent="Arbol/MejorasFood" unique_id=1923338858]
 clip_contents = true
-offset_left = 528.99994
-offset_top = 897.0
-offset_right = 1037.0
-offset_bottom = 1395.0
+offset_left = 622.00006
+offset_top = 863.0
+offset_right = 1130.0001
+offset_bottom = 1361.0
 scale = Vector2(0.2, 0.2)
 tooltip_text = "Tiempo + 2 minutod"
 texture_normal = SubResource("AtlasTexture_4ismu")
@@ -316,10 +316,10 @@ texture_buy = SubResource("AtlasTexture_5xoxe")
 
 [node name="food_quantity" type="TextureButton" parent="Arbol/MejorasFood" unique_id=250173377]
 clip_contents = true
-offset_left = 478.99997
-offset_top = 708.0
-offset_right = 987.0
-offset_bottom = 1206.0
+offset_left = 429.99997
+offset_top = 760.0
+offset_right = 938.0
+offset_bottom = 1258.0
 scale = Vector2(0.2, 0.2)
 tooltip_text = "Tiempo + 2 minutod"
 texture_normal = SubResource("AtlasTexture_eu1k3")
@@ -331,7 +331,7 @@ texture_buy = SubResource("AtlasTexture_s6456")
 
 [node name="MejorasShift" type="Node" parent="Arbol" unique_id=577528604]
 
-[node name="food_quality" type="TextureButton" parent="Arbol/MejorasShift" unique_id=1235003833]
+[node name="more_time" type="TextureButton" parent="Arbol/MejorasShift" unique_id=1235003833]
 clip_contents = true
 offset_left = 887.0
 offset_top = 884.0
@@ -341,14 +341,14 @@ scale = Vector2(0.2, 0.2)
 tooltip_text = "Tiempo + 2 minutod"
 texture_normal = SubResource("AtlasTexture_in8pk")
 script = ExtResource("1_3lm3h")
-id = &"crane_grab"
+id = &"shift_time"
 oculto = false
 rec = ExtResource("23_fp5tb")
 texture_buy = SubResource("AtlasTexture_uavqh")
 
 [node name="MejorasHole" type="Node" parent="Arbol" unique_id=2105024628]
 
-[node name="food_quality" type="TextureButton" parent="Arbol/MejorasHole" unique_id=1116573684]
+[node name="hole_size" type="TextureButton" parent="Arbol/MejorasHole" unique_id=1116573684]
 clip_contents = true
 offset_left = 1696.0
 offset_top = 874.0
@@ -358,8 +358,7 @@ scale = Vector2(0.2, 0.2)
 tooltip_text = "Tiempo + 2 minutod"
 texture_normal = SubResource("AtlasTexture_p8koo")
 script = ExtResource("1_3lm3h")
-id = &"crane_grab"
-oculto = false
+id = &"hole_size"
 rec = ExtResource("12_vxlmh")
 texture_buy = SubResource("AtlasTexture_r5f7u")
 
