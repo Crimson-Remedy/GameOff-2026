@@ -15,10 +15,6 @@ var time_left := 0.0
 var minigame_active := false
 var reja: RejaAnimation
 
-func start_new_game() -> void:
-	day = 0
-	_start_day()
-
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

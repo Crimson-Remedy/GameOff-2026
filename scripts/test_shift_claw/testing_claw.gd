@@ -26,7 +26,7 @@ func _ready() -> void:
 	_apply_unlocks()
 	_on_held_changed(0)
 	Shift_lever_panel.bind(crane.h_lever, crane.v_lever)
-	Shift.start_new_game()
+	Shift._start_day()
 
 # PRUEBA  
 func _unhandled_input(event: InputEvent) -> void:
