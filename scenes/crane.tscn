@@ -277,15 +277,14 @@ texture = ExtResource("20_2erqv")
 z_index = -1
 layout_mode = 0
 offset_left = 576.0
-offset_top = -67.0
+offset_top = -2.0
 offset_right = 2496.0
-offset_bottom = 1013.0
+offset_bottom = 1078.0
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("21_yilsj")
 flip_h = true
 script = ExtResource("22_pe2le")
 food_scene = ExtResource("4_amhki")
-enabled = false
 
 [node name="FoodCannon" type="Marker2D" parent="OfficeUI/PassiveFoodPipe" unique_id=758053562]
 position = Vector2(960, 666.6666)

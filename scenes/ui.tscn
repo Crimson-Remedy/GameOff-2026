@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://w2psyy561q63" path="res://scripts/coins_label.gd" id="1_x4jx1"]
 [ext_resource type="Script" uid="uid://61315ar0ep6w" path="res://scripts/shop_button.gd" id="2_yev5y"]
 [ext_resource type="Resource" uid="uid://bx5bd4ihes6a4" path="res://upgrades/hole_size_x2.tres" id="3_gdt2y"]
-[ext_resource type="Resource" uid="uid://bpoe2abicev8o" path="res://upgrades/item_value_x2.tres" id="4_wm3ai"]
+[ext_resource type="Resource" uid="uid://bf7j7rc5f1rdo" path="res://upgrades/add_food_container.tres" id="4_gdt2y"]
 
 [node name="ui" type="CanvasLayer" unique_id=1180765626]
 
@@ -28,4 +28,4 @@ upgrade = ExtResource("3_gdt2y")
 [node name="Button2" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1005358151]
 layout_mode = 2
 script = ExtResource("2_yev5y")
-upgrade = ExtResource("4_wm3ai")
+upgrade = ExtResource("4_gdt2y")

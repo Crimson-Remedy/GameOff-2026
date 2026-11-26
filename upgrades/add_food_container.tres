@@ -5,7 +5,7 @@
 
 [sub_resource type="Resource" id="Resource_3fois"]
 script = ExtResource("1_3fois")
-stat = &"add_food_container"
+stat = &"food_container"
 op = 0
 metadata/_custom_type_script = "uid://dkb6c307ts3ri"
 
