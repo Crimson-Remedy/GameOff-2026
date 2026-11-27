@@ -7,6 +7,7 @@
 script = ExtResource("1_4h51g")
 stat = &"shift_duration"
 op = 0
+value_per_level = 5.0
 metadata/_custom_type_script = "uid://dkb6c307ts3ri"
 
 [resource]

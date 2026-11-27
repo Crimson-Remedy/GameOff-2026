@@ -25,6 +25,7 @@ var _final: Dictionary = BASE.duplicate()
 func _ready() -> void:
 	_recalculate()
 
+
 func get_stat(s: StringName) -> float:
 	return _final[s]
 
@@ -50,6 +51,19 @@ func roll_food_tier() -> int:
 		return 2
 	return 1
 
+
+func set_level(id: StringName, level: int) -> void:
+	var upgrade = _find_upgrade(id)
+	if upgrade == null:
+		push_error("No se encuentra" % id)
+	levels[id] = clampi(level, 0, upgrade.max_level)
+	_recalculate()
+
+func _find_upgrade(id: StringName):
+	for u in CATALOG.items:
+		if u.id == id:
+			return u
+	return null
 
 func _recalculate() -> void:
 	_final = BASE.duplicate()

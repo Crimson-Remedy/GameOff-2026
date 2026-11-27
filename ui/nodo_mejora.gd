@@ -20,6 +20,7 @@ var adquirido: bool:
 signal comprado_mejora(nodo: NodoMejora)
 
 func _ready() -> void:
+	id = rec.id
 	add_to_group("nodos_mejora")
 	texture_base = texture_normal
 	_create_click_mask()
