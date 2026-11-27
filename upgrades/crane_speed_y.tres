@@ -5,6 +5,7 @@
 
 [sub_resource type="Resource" id="Resource_kwe4y"]
 script = ExtResource("1_kwe4y")
+stat = &"crane_speed_y"
 metadata/_custom_type_script = "uid://dkb6c307ts3ri"
 
 [resource]

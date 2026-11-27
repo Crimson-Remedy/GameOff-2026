@@ -46,6 +46,7 @@ func _spawn_food() -> void:
 	if get_tree().get_nodes_in_group(&"food").size() >= max_food:
 		return
 	var f: Food = food_scene.instantiate()
+	f.tier = Stats.roll_food_tier()
 	add_child(f)
 	f.global_position = Vector2(randf_range(food_spawn_start_x, food_spawn_ending_x), -20.0)
 	f.falling = true

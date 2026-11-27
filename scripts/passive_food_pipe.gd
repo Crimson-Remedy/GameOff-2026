@@ -19,6 +19,7 @@ func _ready() -> void:
 
 func _spawn() -> void:
 	var f: Food = food_scene.instantiate()
+	f.tier = Stats.roll_food_tier()
 	mouth.add_child(f)
 	f.global_position = mouth.global_position
 	f.global_scale = Vector2(1, 1)

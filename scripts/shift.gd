@@ -7,7 +7,7 @@ signal day_started(d: int)
 signal day_ended(d: int, quota_met: bool)
 signal time_changed(time_left: float)
 
-const DAY_DURATION := 60.0
+#const DAY_DURATION := 60.0
 
 var phase: Phase = Phase.START
 var day := 0
@@ -26,11 +26,11 @@ func _process(delta: float) -> void:
 		_end_day()
 
 
-func register_delivery() -> void:
+func register_delivery(food: Food) -> void:
 	if not minigame_active:
 		return
 	Quota.add_delivery()
-	Currency.add(Stats.get_stat(&"coin_per_item"))
+	Currency.add(Stats.get_stat(&"coin_per_item") * food.value_mult)
 
 func _set_phase(p: Phase) -> void:
 	phase = p
@@ -42,7 +42,7 @@ func _set_phase(p: Phase) -> void:
 func _start_day() -> void:
 	day += 1
 	Quota.start(day)
-	time_left = DAY_DURATION
+	time_left = Stats.get_stat(&"shift_duration") 
 	_set_phase(Phase.DAY)
 	reja.animation_up()
 	await reja.animation_player.animation_finished

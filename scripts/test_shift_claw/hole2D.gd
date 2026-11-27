@@ -15,7 +15,7 @@ func _process(delta: float) -> void:
 		if food == null or food.is_held:
 			continue
 		food.falling = false                
-		Shift.register_delivery()
+		Shift.register_delivery(food)
 		food.queue_free()
 
 # PRUEBA SIZE

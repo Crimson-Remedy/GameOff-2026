@@ -2,8 +2,8 @@ class_name Crane extends Node2D
 
 signal held_changed(n: int)
 # Añadimos los nuevos valores para la garra
-@export var speed_x := 250.0
-@export var speed_y := 200.0
+var speed_x := 250.0
+var speed_y := 200.0
 
 @export var min_x := 80.0   # Cap de movimiento horizontal (WIP)
 @export var max_x := 1072.0
@@ -11,7 +11,7 @@ signal held_changed(n: int)
 @export var min_cable := 60.0   # Cap de movimiento vertical (WIP)
 @export var max_cable := 440.0
 
-@export var capacity:= 10
+#@export var capacity:= 10
 
 @onready var h_lever: CraneLever = $HLever
 @onready var v_lever: CraneLever = $VLever
@@ -26,8 +26,8 @@ var claw_open: Texture2D = preload("res://assets/ganchos/gancho abierto.png")
 var claw_closed: Texture2D = preload("res://assets/ganchos/gancho cerrado.png")
 #
 #@export var item_drop: PackedScene
-@export var sway_degrees := 4.0
-@export var sway_speed := 1.5
+var sway_degrees := 4.0
+var sway_speed := 1.5
 #@export var offset := 12.0
 #@export var drop_interval := 0.08
 
@@ -46,9 +46,11 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	time += delta
 	if Shift.minigame_active:
+		var speed_x := Stats.get_stat(&"crane_speed_x")
+		var speed_y := Stats.get_stat(&"crane_speed_y")
 		position.x = clampf(position.x + h_lever.value * speed_x * delta, min_x, max_x)
 		claw.position.y = clampf(claw.position.y + v_lever.value * speed_y * delta, min_cable, max_cable)
-	rotation_degrees = sin(time * sway_speed) * sway_degrees
+	rotation_degrees = sin(time * sway_speed) * maxf(Stats.get_stat(&"crane_sway"), 0.0)
 	cable.points = PackedVector2Array([Vector2.ZERO, claw.position])
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -68,8 +70,9 @@ func toggle_grab() -> void:
 		claw_sprite.offset.x = 0
 
 func _grab() -> void:
+	var cap := roundi(Stats.get_stat(&"crane_capacity"))
 	for area in grab_area.get_overlapping_areas():
-		if _held.size() >= capacity:
+		if _held.size() >= cap:
 			break
 		var food := area as Food
 		if food == null:

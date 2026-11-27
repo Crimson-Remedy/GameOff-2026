@@ -5,6 +5,7 @@
 
 [sub_resource type="Resource" id="Resource_mj3aq"]
 script = ExtResource("1_mj3aq")
+stat = &"drop_spread"
 metadata/_custom_type_script = "uid://dkb6c307ts3ri"
 
 [resource]

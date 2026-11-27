@@ -160,15 +160,10 @@ texture = SubResource("AtlasTexture_nk0st")
 [node name="Crane" type="Node2D" parent="Crane" unique_id=1881955604]
 scale = Vector2(0.5, 0.5)
 script = ExtResource("2_jvixv")
-speed_x = 200.0
-speed_y = 150.0
 min_x = 200.0
 max_x = 1400.0
 min_cable = 400.0
 max_cable = 1500.0
-capacity = 1
-sway_degrees = 16.0
-sway_speed = 0.75
 
 [node name="HLever" type="Node2D" parent="Crane/Crane" unique_id=744853399]
 script = ExtResource("4_5rm6m")
@@ -300,9 +295,10 @@ script = ExtResource("23_dwgap")
 [node name="Background" type="TextureRect" parent="." unique_id=481289867]
 z_index = -5
 layout_mode = 0
-offset_left = -45.0
-offset_right = 1875.0
+offset_left = -55.0
+offset_right = 1865.0
 offset_bottom = 1080.0
+scale = Vector2(1.03, 1.03)
 texture = ExtResource("25_gtaxq")
 
 [node name="FoodContainer" type="TextureRect" parent="." unique_id=1181943968]
