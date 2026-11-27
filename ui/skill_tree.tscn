@@ -30,6 +30,7 @@
 [ext_resource type="Resource" uid="uid://dgvn60x5s1w8k" path="res://upgrades/shift_duration.tres" id="23_fp5tb"]
 [ext_resource type="Texture2D" uid="uid://cgd173hqxhhph" path="res://assests/mejoras/bujero/basebujero.png" id="25_cu1yt"]
 [ext_resource type="Texture2D" uid="uid://i4jmo6ivh1ee" path="res://assests/mejoras/bujero/b_complete.png" id="27_4ismu"]
+[ext_resource type="Texture2D" uid="uid://dqs057t7n30cj" path="res://assests/cruceta.png" id="31_fp5tb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rwceb"]
 atlas = ExtResource("2_txsq5")
@@ -136,6 +137,10 @@ region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
 [sub_resource type="AtlasTexture" id="AtlasTexture_r5f7u"]
 atlas = ExtResource("27_4ismu")
 region = Rect2(648, 216, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wkwwj"]
+atlas = ExtResource("31_fp5tb")
+region = Rect2(792, 248, 536, 488)
 
 [node name="SkillTree" type="Node2D" unique_id=533663820]
 script = ExtResource("1_anxt5")
@@ -373,11 +378,12 @@ visible = false
 settings_menu = "res://ui/settings_menu.tscn"
 main_menu = "res://ui/main_menu.tscn"
 
-[node name="Button" type="Button" parent="." unique_id=1367114068]
-offset_left = 1764.0
-offset_top = 104.0
-offset_right = 1809.0
-offset_bottom = 135.0
-text = "Back"
+[node name="Button" type="TextureButton" parent="." unique_id=2023387297]
+offset_left = 1725.0
+offset_top = 98.0
+offset_right = 2261.0
+offset_bottom = 586.0
+scale = Vector2(0.2, 0.2)
+texture_normal = SubResource("AtlasTexture_wkwwj")
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

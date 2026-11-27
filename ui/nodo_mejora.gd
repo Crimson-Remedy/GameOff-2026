@@ -39,6 +39,7 @@ func _on_pressed() -> void:
 	if not Currency.spend(rec.base_cost):
 		return
 	current_nivel += 1
+	Stats.buy(rec)
 	Upgrades.set_nivel(id, current_nivel)
 	if current_nivel >= rec.max_level:
 		comprado = true
