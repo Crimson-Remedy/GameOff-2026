@@ -5,7 +5,6 @@ extends Node2D
 
 
 func _ready() -> void:
-	Currency.money = 80 # Pruebas
 	label.text = str(Currency.money)
 	await get_tree().process_frame
 	_recoger_nodos(self)
@@ -29,4 +28,10 @@ func _on_nodo_comprado(_nodo: NodoMejora) -> void:
 
 
 func _on_button_pressed() -> void:
+	var tween = create_tween()
+	tween.tween_property($Button, "scale", Vector2(0.15, 0.15), 0.03)
+	await tween.finished
+	var tween2 = create_tween()
+	tween2.tween_property($Button, "scale", Vector2(0.2, 0.2), 0.03)
+	await tween2.finished
 	SceneManager.back_scene()

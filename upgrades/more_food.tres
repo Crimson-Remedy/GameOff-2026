@@ -10,7 +10,7 @@ metadata/_custom_type_script = "uid://dkb6c307ts3ri"
 
 [resource]
 script = ExtResource("2_fyfmt")
-id = &"more_food"
+id = &"tier_2_chance"
 display_name = "More food!!!"
 cost_growth = 1.5
 max_level = 3
