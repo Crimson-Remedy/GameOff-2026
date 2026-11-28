@@ -29,8 +29,15 @@
 [ext_resource type="Resource" uid="uid://ctsnldattdfdy" path="res://upgrades/more_food.tres" id="22_rh58b"]
 [ext_resource type="Resource" uid="uid://dgvn60x5s1w8k" path="res://upgrades/shift_duration.tres" id="23_fp5tb"]
 [ext_resource type="Texture2D" uid="uid://cgd173hqxhhph" path="res://assests/mejoras/bujero/basebujero.png" id="25_cu1yt"]
+[ext_resource type="Texture2D" uid="uid://xsvartvqop54" path="res://assests/mejoras/pie mejora.png" id="26_4ismu"]
 [ext_resource type="Texture2D" uid="uid://i4jmo6ivh1ee" path="res://assests/mejoras/bujero/b_complete.png" id="27_4ismu"]
+[ext_resource type="Texture2D" uid="uid://cdrpo8tox37c8" path="res://assests/mejoras/chuleton mejora.png" id="27_5xoxe"]
+[ext_resource type="Texture2D" uid="uid://c7u1tu5i6h8f5" path="res://assests/mejoras/comida/shiny.png" id="28_s6456"]
+[ext_resource type="Texture2D" uid="uid://5oqvy873qkws" path="res://assests/mejoras/food container.png" id="29_in8pk"]
+[ext_resource type="Resource" uid="uid://bf7j7rc5f1rdo" path="res://upgrades/add_food_container.tres" id="30_uavqh"]
 [ext_resource type="Texture2D" uid="uid://dqs057t7n30cj" path="res://assests/cruceta.png" id="31_fp5tb"]
+[ext_resource type="Texture2D" uid="uid://ch48pwxcuxcn8" path="res://assests/mejoras/pasiva/mejora pasiva.png" id="34_in8pk"]
+[ext_resource type="Texture2D" uid="uid://b2gwsxicg05lm" path="res://assests/mejoras/pasiva/tuberia_complete.png" id="35_uavqh"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rwceb"]
 atlas = ExtResource("2_txsq5")
@@ -53,6 +60,10 @@ region = Rect2(560, 304, 800, 152)
 atlas = ExtResource("7_0ryam")
 region = Rect2(680, 240, 624, 488)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_wkwwj"]
+atlas = ExtResource("31_fp5tb")
+region = Rect2(792, 248, 536, 488)
+
 [sub_resource type="Gradient" id="Gradient_vbsni"]
 offsets = PackedFloat32Array(0, 0.4489796, 1)
 colors = PackedColorArray(0.03446136, 0.051889338, 0.049492523, 1, 0.12358878, 0.1647808, 0.16027552, 1, 0.34096012, 0.34136668, 0.33132502, 1)
@@ -70,6 +81,15 @@ shader_parameter/smoke_persistance = 1.81200008607
 shader_parameter/smoke_amplitude = 0.4130000196175
 shader_parameter/smoke_starting_offset = 0.08800000418
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_cu1yt"]
+resource_local_to_scene = true
+atlas = ExtResource("15_fdp46")
+region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bqso3"]
+atlas = ExtResource("12_q7uj5")
+region = Rect2(648, 216, 512, 512)
+
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_y5wtx"]
 load_path = "res://.godot/imported/gancho_cantidad.png-fcd6e2d02187e8ea43d8340957d9a728.ctex"
 
@@ -78,7 +98,7 @@ resource_local_to_scene = true
 atlas = SubResource("CompressedTexture2D_y5wtx")
 region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_bqso3"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ky0un"]
 atlas = ExtResource("12_q7uj5")
 region = Rect2(648, 216, 512, 512)
 
@@ -87,20 +107,27 @@ resource_local_to_scene = true
 atlas = ExtResource("13_evw1p")
 region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_oy3hq"]
+atlas = ExtResource("12_q7uj5")
+region = Rect2(648, 216, 512, 512)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_31dxn"]
 resource_local_to_scene = true
 atlas = ExtResource("14_26o4t")
 region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vpu7u"]
+atlas = ExtResource("12_q7uj5")
+region = Rect2(648, 216, 512, 512)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fp5tb"]
 resource_local_to_scene = true
 atlas = ExtResource("14_26o4t")
 region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_cu1yt"]
-resource_local_to_scene = true
-atlas = ExtResource("15_fdp46")
-region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
+[sub_resource type="AtlasTexture" id="AtlasTexture_plh2k"]
+atlas = ExtResource("12_q7uj5")
+region = Rect2(648, 216, 512, 512)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4ismu"]
 resource_local_to_scene = true
@@ -117,6 +144,42 @@ atlas = ExtResource("18_u26vr")
 region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s6456"]
+atlas = ExtResource("17_tfu5g")
+region = Rect2(648, 216, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_trnp5"]
+resource_local_to_scene = true
+atlas = ExtResource("26_4ismu")
+region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e0lab"]
+atlas = ExtResource("17_tfu5g")
+region = Rect2(648, 216, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmqxs"]
+resource_local_to_scene = true
+atlas = ExtResource("27_5xoxe")
+region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d7y6a"]
+atlas = ExtResource("17_tfu5g")
+region = Rect2(648, 216, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vq26l"]
+resource_local_to_scene = true
+atlas = ExtResource("28_s6456")
+region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1a73e"]
+atlas = ExtResource("17_tfu5g")
+region = Rect2(648, 216, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l36wr"]
+resource_local_to_scene = true
+atlas = ExtResource("29_in8pk")
+region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhwrc"]
 atlas = ExtResource("17_tfu5g")
 region = Rect2(648, 216, 512, 512)
 
@@ -138,9 +201,14 @@ region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
 atlas = ExtResource("27_4ismu")
 region = Rect2(648, 216, 512, 512)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_wkwwj"]
-atlas = ExtResource("31_fp5tb")
-region = Rect2(792, 248, 536, 488)
+[sub_resource type="AtlasTexture" id="AtlasTexture_yeoly"]
+resource_local_to_scene = true
+atlas = ExtResource("34_in8pk")
+region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dicpy"]
+atlas = ExtResource("35_uavqh")
+region = Rect2(648, 216, 512, 512)
 
 [node name="SkillTree" type="Node2D" unique_id=533663820]
 script = ExtResource("1_anxt5")
@@ -210,6 +278,14 @@ texture = SubResource("AtlasTexture_ki5ol")
 layout_mode = 2
 theme_override_font_sizes/font_size = 350
 
+[node name="Button" type="TextureButton" parent="CanvasLayer3" unique_id=2023387297]
+offset_left = 1725.0
+offset_top = 98.0
+offset_right = 2261.0
+offset_bottom = 586.0
+scale = Vector2(0.2, 0.2)
+texture_normal = SubResource("AtlasTexture_wkwwj")
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1360037271]
 layer = -9
 
@@ -218,6 +294,10 @@ material = SubResource("ShaderMaterial_smh0o")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 8.0
+offset_bottom = 8.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.14117648, 0.16078432, 0.15686275, 0.6313726)
@@ -228,67 +308,7 @@ color = Color(0.14117648, 0.16078432, 0.15686275, 0.6313726)
 unique_name_in_owner = true
 script = ExtResource("2_okadg")
 
-[node name="MejorasGancho" type="Node" parent="Arbol" unique_id=220087059]
-
-[node name="crane_grab" type="TextureButton" parent="Arbol/MejorasGancho" unique_id=1686928838]
-clip_contents = true
-offset_left = 65.0
-offset_top = 882.0
-offset_right = 573.0
-offset_bottom = 1380.0
-scale = Vector2(0.2, 0.2)
-tooltip_text = "Tiempo + 2 minutod"
-texture_normal = SubResource("AtlasTexture_cdul5")
-script = ExtResource("1_3lm3h")
-id = &"crane_grab"
-oculto = false
-rec = ExtResource("11_krtb4")
-texture_buy = SubResource("AtlasTexture_bqso3")
-
-[node name="crane_offset" type="TextureButton" parent="Arbol/MejorasGancho" unique_id=1562107629 node_paths=PackedStringArray("requisitos")]
-clip_contents = true
-offset_left = 48.999996
-offset_top = 638.0
-offset_right = 557.0
-offset_bottom = 1136.0
-scale = Vector2(0.2, 0.2)
-tooltip_text = "Tiempo + 2 minutod"
-texture_normal = SubResource("AtlasTexture_rh58b")
-script = ExtResource("1_3lm3h")
-id = &"crane_offset"
-requisitos = [NodePath("../crane_grab")]
-rec = ExtResource("14_31dxn")
-texture_buy = SubResource("AtlasTexture_bqso3")
-
-[node name="crane_y_speed" type="TextureButton" parent="Arbol/MejorasGancho" unique_id=1890178273 node_paths=PackedStringArray("requisitos")]
-clip_contents = true
-offset_left = 210.0
-offset_top = 536.0
-offset_right = 718.0
-offset_bottom = 1034.0
-scale = Vector2(0.2, 0.2)
-tooltip_text = "Tiempo + 2 minutod"
-texture_normal = SubResource("AtlasTexture_31dxn")
-script = ExtResource("1_3lm3h")
-id = &"crane_speed_y"
-requisitos = [NodePath("../crane_x_speed2")]
-rec = ExtResource("16_rh58b")
-texture_buy = SubResource("AtlasTexture_bqso3")
-
-[node name="crane_x_speed2" type="TextureButton" parent="Arbol/MejorasGancho" unique_id=352549600 node_paths=PackedStringArray("requisitos")]
-clip_contents = true
-offset_left = 241.00002
-offset_top = 739.0
-offset_right = 749.0
-offset_bottom = 1237.0
-scale = Vector2(0.2, 0.2)
-tooltip_text = "Tiempo + 2 minutod"
-texture_normal = SubResource("AtlasTexture_fp5tb")
-script = ExtResource("1_3lm3h")
-id = &"crane_speed_x"
-requisitos = [NodePath("../crane_grab")]
-rec = ExtResource("17_31dxn")
-texture_buy = SubResource("AtlasTexture_bqso3")
+[node name="MejorasGancho" type="Node2D" parent="Arbol" unique_id=1513027982]
 
 [node name="crane_oscilacion" type="TextureButton" parent="Arbol/MejorasGancho" unique_id=1558293514 node_paths=PackedStringArray("requisitos")]
 clip_contents = true
@@ -305,7 +325,67 @@ requisitos = [NodePath("."), NodePath("../crane_x_speed2")]
 rec = ExtResource("14_cdul5")
 texture_buy = SubResource("AtlasTexture_bqso3")
 
-[node name="MejorasFood" type="Node" parent="Arbol" unique_id=1552474759]
+[node name="crane_grab" type="TextureButton" parent="Arbol/MejorasGancho" unique_id=1686928838]
+clip_contents = true
+offset_left = 65.0
+offset_top = 882.0
+offset_right = 573.0
+offset_bottom = 1380.0
+scale = Vector2(0.2, 0.2)
+tooltip_text = "Tiempo + 2 minutod"
+texture_normal = SubResource("AtlasTexture_cdul5")
+script = ExtResource("1_3lm3h")
+id = &"crane_grab"
+oculto = false
+rec = ExtResource("11_krtb4")
+texture_buy = SubResource("AtlasTexture_ky0un")
+
+[node name="crane_offset" type="TextureButton" parent="Arbol/MejorasGancho" unique_id=1562107629 node_paths=PackedStringArray("requisitos")]
+clip_contents = true
+offset_left = 48.999996
+offset_top = 638.0
+offset_right = 557.0
+offset_bottom = 1136.0
+scale = Vector2(0.2, 0.2)
+tooltip_text = "Tiempo + 2 minutod"
+texture_normal = SubResource("AtlasTexture_rh58b")
+script = ExtResource("1_3lm3h")
+id = &"crane_offset"
+requisitos = [NodePath("../crane_grab")]
+rec = ExtResource("14_31dxn")
+texture_buy = SubResource("AtlasTexture_oy3hq")
+
+[node name="crane_y_speed" type="TextureButton" parent="Arbol/MejorasGancho" unique_id=1890178273 node_paths=PackedStringArray("requisitos")]
+clip_contents = true
+offset_left = 210.0
+offset_top = 536.0
+offset_right = 718.0
+offset_bottom = 1034.0
+scale = Vector2(0.2, 0.2)
+tooltip_text = "Tiempo + 2 minutod"
+texture_normal = SubResource("AtlasTexture_31dxn")
+script = ExtResource("1_3lm3h")
+id = &"crane_speed_y"
+requisitos = [NodePath("../crane_x_speed2")]
+rec = ExtResource("16_rh58b")
+texture_buy = SubResource("AtlasTexture_vpu7u")
+
+[node name="crane_x_speed2" type="TextureButton" parent="Arbol/MejorasGancho" unique_id=352549600 node_paths=PackedStringArray("requisitos")]
+clip_contents = true
+offset_left = 241.00002
+offset_top = 739.0
+offset_right = 749.0
+offset_bottom = 1237.0
+scale = Vector2(0.2, 0.2)
+tooltip_text = "Tiempo + 2 minutod"
+texture_normal = SubResource("AtlasTexture_fp5tb")
+script = ExtResource("1_3lm3h")
+id = &"crane_speed_x"
+requisitos = [NodePath("../crane_grab")]
+rec = ExtResource("17_31dxn")
+texture_buy = SubResource("AtlasTexture_plh2k")
+
+[node name="MejorasFood" type="Node2D" parent="Arbol" unique_id=482312445]
 
 [node name="food_quality" type="TextureButton" parent="Arbol/MejorasFood" unique_id=1923338858]
 clip_contents = true
@@ -337,14 +417,74 @@ oculto = false
 rec = ExtResource("22_rh58b")
 texture_buy = SubResource("AtlasTexture_s6456")
 
-[node name="MejorasShift" type="Node" parent="Arbol" unique_id=577528604]
+[node name="food_foot" type="TextureButton" parent="Arbol/MejorasFood" unique_id=988475052 node_paths=PackedStringArray("requisitos")]
+clip_contents = true
+offset_left = 632.0
+offset_top = 432.0
+offset_right = 1140.0
+offset_bottom = 930.0
+scale = Vector2(0.2, 0.2)
+tooltip_text = "Tiempo + 2 minutod"
+texture_normal = SubResource("AtlasTexture_trnp5")
+script = ExtResource("1_3lm3h")
+id = &"food_foot"
+requisitos = [NodePath("../food_chuleta")]
+rec = ExtResource("22_rh58b")
+texture_buy = SubResource("AtlasTexture_e0lab")
+
+[node name="food_chuleta" type="TextureButton" parent="Arbol/MejorasFood" unique_id=954000933 node_paths=PackedStringArray("requisitos")]
+clip_contents = true
+offset_left = 396.0
+offset_top = 517.0
+offset_right = 904.0
+offset_bottom = 1015.0
+scale = Vector2(0.2, 0.2)
+tooltip_text = "Tiempo + 2 minutod"
+texture_normal = SubResource("AtlasTexture_gmqxs")
+script = ExtResource("1_3lm3h")
+id = &"food_chuleta"
+requisitos = [NodePath("../food_shiny")]
+rec = ExtResource("22_rh58b")
+texture_buy = SubResource("AtlasTexture_d7y6a")
+
+[node name="food_shiny" type="TextureButton" parent="Arbol/MejorasFood" unique_id=1104142520 node_paths=PackedStringArray("requisitos")]
+clip_contents = true
+offset_left = 580.0
+offset_top = 609.0
+offset_right = 1088.0
+offset_bottom = 1107.0
+scale = Vector2(0.2, 0.2)
+tooltip_text = "Tiempo + 2 minutod"
+texture_normal = SubResource("AtlasTexture_vq26l")
+script = ExtResource("1_3lm3h")
+id = &"food_shiny"
+requisitos = [NodePath("../food_quality"), NodePath("../food_quantity")]
+rec = ExtResource("22_rh58b")
+texture_buy = SubResource("AtlasTexture_1a73e")
+
+[node name="add_container" type="TextureButton" parent="Arbol/MejorasFood" unique_id=1512587812 node_paths=PackedStringArray("requisitos")]
+clip_contents = true
+offset_left = 494.0
+offset_top = 304.0
+offset_right = 1002.0
+offset_bottom = 802.0
+scale = Vector2(0.2, 0.2)
+tooltip_text = "Tiempo + 2 minutod"
+texture_normal = SubResource("AtlasTexture_l36wr")
+script = ExtResource("1_3lm3h")
+id = &"add_container"
+requisitos = [NodePath("../food_chuleta")]
+rec = ExtResource("30_uavqh")
+texture_buy = SubResource("AtlasTexture_bhwrc")
+
+[node name="MejorasShift" type="Node2D" parent="Arbol" unique_id=1874572176]
 
 [node name="more_time" type="TextureButton" parent="Arbol/MejorasShift" unique_id=1235003833]
 clip_contents = true
-offset_left = 887.0
-offset_top = 884.0
-offset_right = 1395.0
-offset_bottom = 1382.0
+offset_left = 918.0
+offset_top = 721.0
+offset_right = 1426.0
+offset_bottom = 1219.0
 scale = Vector2(0.2, 0.2)
 tooltip_text = "Tiempo + 2 minutod"
 texture_normal = SubResource("AtlasTexture_in8pk")
@@ -354,14 +494,14 @@ oculto = false
 rec = ExtResource("23_fp5tb")
 texture_buy = SubResource("AtlasTexture_uavqh")
 
-[node name="MejorasHole" type="Node" parent="Arbol" unique_id=2105024628]
+[node name="MejorasHole" type="Node2D" parent="Arbol" unique_id=2029825009]
 
 [node name="hole_size" type="TextureButton" parent="Arbol/MejorasHole" unique_id=1116573684]
 clip_contents = true
-offset_left = 1696.0
-offset_top = 874.0
-offset_right = 2204.0
-offset_bottom = 1372.0
+offset_left = 1661.0
+offset_top = 466.0
+offset_right = 2169.0
+offset_bottom = 964.0
 scale = Vector2(0.2, 0.2)
 tooltip_text = "Tiempo + 2 minutod"
 texture_normal = SubResource("AtlasTexture_p8koo")
@@ -369,6 +509,22 @@ script = ExtResource("1_3lm3h")
 id = &"hole_size"
 rec = ExtResource("12_vxlmh")
 texture_buy = SubResource("AtlasTexture_r5f7u")
+
+[node name="MejorasPasivas" type="Node2D" parent="Arbol" unique_id=295953300]
+
+[node name="tuberia" type="TextureButton" parent="Arbol/MejorasPasivas" unique_id=1786447665]
+clip_contents = true
+offset_left = 1284.0
+offset_top = 504.0
+offset_right = 1792.0
+offset_bottom = 1002.0
+scale = Vector2(0.2, 0.2)
+tooltip_text = "Tiempo + 2 minutod"
+texture_normal = SubResource("AtlasTexture_yeoly")
+script = ExtResource("1_3lm3h")
+id = &"tuberia"
+rec = ExtResource("12_vxlmh")
+texture_buy = SubResource("AtlasTexture_dicpy")
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=438117559]
 process_mode = 3
@@ -378,12 +534,4 @@ visible = false
 settings_menu = "res://ui/settings_menu.tscn"
 main_menu = "res://ui/main_menu.tscn"
 
-[node name="Button" type="TextureButton" parent="." unique_id=2023387297]
-offset_left = 1725.0
-offset_top = 98.0
-offset_right = 2261.0
-offset_bottom = 586.0
-scale = Vector2(0.2, 0.2)
-texture_normal = SubResource("AtlasTexture_wkwwj")
-
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer3/Button" to="." method="_on_button_pressed"]
