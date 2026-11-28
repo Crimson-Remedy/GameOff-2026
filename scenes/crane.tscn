@@ -11,7 +11,6 @@
 [ext_resource type="Script" uid="uid://dhswmc0307yig" path="res://scripts/test_shift_claw/hole2D.gd" id="5_nevy5"]
 [ext_resource type="Texture2D" uid="uid://x2gqqisdy3r0" path="res://assets/botones/base.png" id="5_pe2le"]
 [ext_resource type="Texture2D" uid="uid://dj8uywvnxlrrh" path="res://assets/ganchos/gancho abierto.png" id="6_j8i85"]
-[ext_resource type="PackedScene" uid="uid://1pij631c02q0" path="res://scenes/ui.tscn" id="7_gtaxq"]
 [ext_resource type="Script" uid="uid://cwj1fy2jy6jwu" path="res://shaders/button_shader.gd" id="9_2npy7"]
 [ext_resource type="Texture2D" uid="uid://c7altgrr63f0i" path="res://assets/fondo oficina.png" id="10_fpfwu"]
 [ext_resource type="Shader" uid="uid://m878dkh2mo08" path="res://shaders/squash.gdshader" id="10_x0lpy"]
@@ -27,6 +26,38 @@
 [ext_resource type="Script" uid="uid://cq84wcoc3eyvf" path="res://scripts/passive_food_pipe.gd" id="22_pe2le"]
 [ext_resource type="Script" uid="uid://b15vidjmfohm0" path="res://scripts/test_UI_shift.gd" id="23_dwgap"]
 [ext_resource type="Texture2D" uid="uid://vmlqjkhsgpi5" path="res://assests/fondoscorregidos/fondo1/Ilustración_sin_título-50.png" id="25_gtaxq"]
+[ext_resource type="Texture2D" uid="uid://by8t8i1pfqvr1" path="res://assets/numeros reloj/Ilustración_sin_título-65.png" id="25_oh8sc"]
+[ext_resource type="Texture2D" uid="uid://vluakbp236fe" path="res://assets/numeros calendario/Ilustración_sin_título-11.png" id="28_38hb8"]
+[ext_resource type="Script" uid="uid://c77cns06jqene" path="res://scripts/calendar_number_manager.gd" id="29_ii42r"]
+[ext_resource type="Texture2D" uid="uid://bpkesviyrf2nq" path="res://assets/numeros calendario/Ilustración_sin_título-12.png" id="30_yrssy"]
+[ext_resource type="Texture2D" uid="uid://crtka4mhypa8d" path="res://assets/numeros calendario/Ilustración_sin_título-13.png" id="31_hpes0"]
+[ext_resource type="Texture2D" uid="uid://dvc5aw42xprgk" path="res://assets/numeros calendario/Ilustración_sin_título-14.png" id="32_ypwtv"]
+[ext_resource type="Texture2D" uid="uid://b1njoig588tmr" path="res://assets/numeros calendario/Ilustración_sin_título-15.png" id="33_a7yxq"]
+[ext_resource type="Texture2D" uid="uid://dxy2bi27u37m5" path="res://assets/numeros calendario/Ilustración_sin_título-16.png" id="34_b8oge"]
+[ext_resource type="Texture2D" uid="uid://belmo6rf1bohl" path="res://assets/numeros calendario/Ilustración_sin_título-17.png" id="35_h3yjl"]
+[ext_resource type="Texture2D" uid="uid://we8e0ul5ew3n" path="res://assets/numeros calendario/Ilustración_sin_título-18.png" id="36_hy1h4"]
+[ext_resource type="Texture2D" uid="uid://cxlilj7rh1uo1" path="res://assets/numeros calendario/Ilustración_sin_título-19.png" id="37_gda4w"]
+[ext_resource type="Texture2D" uid="uid://b4xjvo2rrd16d" path="res://assets/numeros calendario/Ilustración_sin_título-20.png" id="38_to6fk"]
+[ext_resource type="Texture2D" uid="uid://8va0v6a82ar" path="res://assets/numeros calendario/Ilustración_sin_título-21.png" id="39_6ahe2"]
+[ext_resource type="Texture2D" uid="uid://crqb838sdlb2p" path="res://assets/numeros calendario/Ilustración_sin_título-22.png" id="40_7r53a"]
+[ext_resource type="Texture2D" uid="uid://cg0d81ehk65vi" path="res://assets/numeros calendario/Ilustración_sin_título-23.png" id="41_4reyx"]
+[ext_resource type="Texture2D" uid="uid://d0wxd5nr311ve" path="res://assets/numeros calendario/Ilustración_sin_título-24.png" id="42_t2wjw"]
+[ext_resource type="Texture2D" uid="uid://cd1m2cveglefr" path="res://assets/numeros calendario/Ilustración_sin_título-25.png" id="43_adcrx"]
+[ext_resource type="Texture2D" uid="uid://3een4jl4ylix" path="res://assets/numeros calendario/Ilustración_sin_título-26.png" id="44_8tbp0"]
+[ext_resource type="Texture2D" uid="uid://qtknkeqjhipr" path="res://assets/numeros calendario/Ilustración_sin_título-27.png" id="45_jm832"]
+[ext_resource type="Texture2D" uid="uid://bgvqqftvk48pg" path="res://assets/numeros calendario/Ilustración_sin_título-28.png" id="46_mdisq"]
+[ext_resource type="Texture2D" uid="uid://bnql7w6c8hx47" path="res://assets/numeros calendario/Ilustración_sin_título-29.png" id="47_xljc7"]
+[ext_resource type="Texture2D" uid="uid://drx4ntl71o3g6" path="res://assets/numeros calendario/Ilustración_sin_título-30.png" id="48_0hme6"]
+[ext_resource type="Texture2D" uid="uid://bxirs4c0ymjjp" path="res://assets/numeros calendario/Ilustración_sin_título-31.png" id="49_uyqf3"]
+[ext_resource type="Texture2D" uid="uid://dxf2mor5vab07" path="res://assets/numeros calendario/Ilustración_sin_título-32.png" id="50_86cii"]
+[ext_resource type="Texture2D" uid="uid://t63fkxl2kubs" path="res://assets/numeros calendario/Ilustración_sin_título-33.png" id="51_l5mjv"]
+[ext_resource type="Texture2D" uid="uid://bf3lcgbpg0oyd" path="res://assets/numeros calendario/Ilustración_sin_título-34.png" id="52_cygw5"]
+[ext_resource type="Texture2D" uid="uid://dfox1v4rcnvak" path="res://assets/numeros calendario/Ilustración_sin_título-35.png" id="53_f7pf3"]
+[ext_resource type="Texture2D" uid="uid://dlxh3jg3m1lc7" path="res://assets/numeros calendario/Ilustración_sin_título-36.png" id="54_qii5r"]
+[ext_resource type="Texture2D" uid="uid://cg0s0bi111ju1" path="res://assets/numeros calendario/Ilustración_sin_título-37.png" id="55_rfbdh"]
+[ext_resource type="Texture2D" uid="uid://d3pjvvcpxsxe8" path="res://assets/numeros calendario/Ilustración_sin_título-38.png" id="56_hnku8"]
+[ext_resource type="Texture2D" uid="uid://qifx3wa2taq8" path="res://assets/numeros calendario/Ilustración_sin_título-39.png" id="57_5nh76"]
+[ext_resource type="Texture2D" uid="uid://uf5cb1simm54" path="res://assets/numeros calendario/Ilustración_sin_título-40.png" id="58_forw5"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x0lpy"]
 
@@ -78,7 +109,7 @@ mano_container = NodePath("../OfficeUI/ManoContainer")
 food_container = NodePath("../FoodContainer")
 food_scene = ExtResource("4_amhki")
 food_spawn_start_x = 500
-food_spawn_ending_x = 1600
+food_spawn_ending_x = 1000
 
 [node name="Timer" type="Timer" parent="Crane" unique_id=786968350]
 wait_time = 3.0
@@ -129,8 +160,6 @@ texture = SubResource("AtlasTexture_dwgap")
 [node name="Shift lever" parent="Crane/UI" unique_id=1904921227 instance=ExtResource("5_j8i85")]
 position = Vector2(695, 892)
 scale = Vector2(0.25, 0.25)
-
-[node name="ui" parent="Crane/UI" unique_id=1180765626 instance=ExtResource("7_gtaxq")]
 
 [node name="Floor" type="ColorRect" parent="Crane" unique_id=911077778]
 visible = false
@@ -262,10 +291,12 @@ texture = ExtResource("16_ru0cv")
 
 [node name="FoodPipe" type="TextureRect" parent="OfficeUI" unique_id=1670739829]
 visible = false
-z_index = 1
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 858.0
+offset_top = 47.0
+offset_right = 2778.0
+offset_bottom = 1127.0
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("20_2erqv")
 
 [node name="PassiveFoodPipe" type="TextureRect" parent="OfficeUI" unique_id=163758506]
@@ -292,6 +323,16 @@ offset_right = 327.0
 offset_bottom = 171.0
 script = ExtResource("23_dwgap")
 
+[node name="ClockNumbers" type="TextureRect" parent="OfficeUI" unique_id=1488495109]
+z_index = 1
+layout_mode = 0
+offset_left = 178.00003
+offset_top = 489.99997
+offset_right = 2098.0
+offset_bottom = 1570.0
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("25_oh8sc")
+
 [node name="Background" type="TextureRect" parent="." unique_id=481289867]
 z_index = -5
 layout_mode = 0
@@ -307,6 +348,47 @@ layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 texture = ExtResource("14_83a8y")
+
+[node name="CalendarNumber" type="TextureRect" parent="." unique_id=2091977233]
+z_index = 7
+layout_mode = 0
+offset_top = 3.0
+offset_right = 1920.0
+offset_bottom = 1083.0
+texture = ExtResource("28_38hb8")
+script = ExtResource("29_ii42r")
+day_dic = Dictionary[int, Texture2D]({
+1: ExtResource("28_38hb8"),
+2: ExtResource("30_yrssy"),
+3: ExtResource("31_hpes0"),
+4: ExtResource("32_ypwtv"),
+5: ExtResource("33_a7yxq"),
+6: ExtResource("34_b8oge"),
+7: ExtResource("35_h3yjl"),
+8: ExtResource("36_hy1h4"),
+9: ExtResource("37_gda4w"),
+10: ExtResource("38_to6fk"),
+11: ExtResource("39_6ahe2"),
+12: ExtResource("40_7r53a"),
+13: ExtResource("41_4reyx"),
+14: ExtResource("42_t2wjw"),
+15: ExtResource("43_adcrx"),
+16: ExtResource("44_8tbp0"),
+17: ExtResource("45_jm832"),
+18: ExtResource("46_mdisq"),
+19: ExtResource("47_xljc7"),
+20: ExtResource("48_0hme6"),
+21: ExtResource("49_uyqf3"),
+22: ExtResource("50_86cii"),
+23: ExtResource("51_l5mjv"),
+24: ExtResource("52_cygw5"),
+25: ExtResource("53_f7pf3"),
+26: ExtResource("54_qii5r"),
+27: ExtResource("55_rfbdh"),
+28: ExtResource("56_hnku8"),
+29: ExtResource("57_5nh76"),
+30: ExtResource("58_forw5")
+})
 
 [editable path="Crane/RejaControl"]
 [editable path="Crane/UI/Shift lever"]

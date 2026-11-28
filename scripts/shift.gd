@@ -1,5 +1,7 @@
 extends Node
 
+#@onready var day_texture = $CalendarNumber
+@onready var calendar: CalendarNumberManager
 enum Phase { START, DAY, UPGRADES, NIGHT }
 
 signal phase_changed(new_phase: Phase)
@@ -44,6 +46,10 @@ func _start_day() -> void:
 	Quota.start(day)
 	time_left = Stats.get_stat(&"shift_duration") 
 	_set_phase(Phase.DAY)
+	if is_instance_valid(calendar):
+		calendar.show_day(day)
+	else:
+		push_warning("Shift: no tenemos día")
 	reja.animation_up()
 	await reja.animation_player.animation_finished
 	day_started.emit(day)
