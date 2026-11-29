@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://da4i7u7cc4xbr"]
+
+[ext_resource type="Script" uid="uid://dkb6c307ts3ri" path="res://scripts/upgradeEffect.gd" id="1_qn0o4"]
+[ext_resource type="Script" uid="uid://bq5ed6wj05522" path="res://scripts/upgradeData.gd" id="2_rmjti"]
+
+[sub_resource type="Resource" id="Resource_qn0o4"]
+script = ExtResource("1_qn0o4")
+stat = &"pipe_obtained"
+op = 0
+metadata/_custom_type_script = "uid://dkb6c307ts3ri"
+
+[resource]
+script = ExtResource("2_rmjti")
+id = &"pipe_obtained"
+display_name = "Pipe obtained"
+base_cost = 100.0
+effects = Array[ExtResource("1_qn0o4")]([SubResource("Resource_qn0o4")])
+metadata/_custom_type_script = "uid://bq5ed6wj05522"

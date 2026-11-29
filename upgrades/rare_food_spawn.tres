@@ -7,11 +7,13 @@
 script = ExtResource("1_pgakc")
 stat = &"tier_2_chance"
 op = 0
+value_per_level = 0.05
 metadata/_custom_type_script = "uid://dkb6c307ts3ri"
 
 [resource]
 script = ExtResource("2_qqbv5")
 id = &"rare_food_spawn_chance"
 display_name = "Rare food spawn"
+max_level = 5
 effects = Array[ExtResource("1_pgakc")]([SubResource("Resource_pgakc")])
 metadata/_custom_type_script = "uid://bq5ed6wj05522"

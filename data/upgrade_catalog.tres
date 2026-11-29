@@ -14,8 +14,10 @@
 [ext_resource type="Resource" uid="uid://ctsnldattdfdy" path="res://upgrades/more_food.tres" id="11_l6sle"]
 [ext_resource type="Resource" uid="uid://do46hpsrkv4p0" path="res://upgrades/rare_food_spawn.tres" id="12_u0xhn"]
 [ext_resource type="Resource" uid="uid://dgvn60x5s1w8k" path="res://upgrades/shift_duration.tres" id="13_l5j55"]
+[ext_resource type="Resource" uid="uid://da4i7u7cc4xbr" path="res://upgrades/pipe_obtained.tres" id="14_4yb4u"]
+[ext_resource type="Resource" uid="uid://bflaoqsorhxw1" path="res://upgrades/pipe_rate.tres" id="15_tnvii"]
 
 [resource]
 script = ExtResource("2_63or2")
-items = Array[ExtResource("1_0xcyu")]([ExtResource("2_p1hj7"), ExtResource("3_p1hj7"), ExtResource("4_0q6xu"), ExtResource("5_bduml"), ExtResource("6_4yb4u"), ExtResource("7_tnvii"), ExtResource("8_8poyu"), ExtResource("9_fluc0"), ExtResource("3_0d61a"), ExtResource("11_l6sle"), ExtResource("12_u0xhn"), ExtResource("13_l5j55")])
+items = Array[ExtResource("1_0xcyu")]([ExtResource("2_p1hj7"), ExtResource("3_p1hj7"), ExtResource("4_0q6xu"), ExtResource("5_bduml"), ExtResource("6_4yb4u"), ExtResource("7_tnvii"), ExtResource("8_8poyu"), ExtResource("9_fluc0"), ExtResource("3_0d61a"), ExtResource("11_l6sle"), ExtResource("12_u0xhn"), ExtResource("13_l5j55"), ExtResource("14_4yb4u"), ExtResource("15_tnvii")])
 metadata/_custom_type_script = "uid://spa3q20ph1fc"

@@ -1,4 +1,4 @@
-extends TextureRect
+class_name PassiveFoodPipe extends TextureRect
 
 signal emitted
 
@@ -6,7 +6,7 @@ signal emitted
 @export var throwingSpeed = 150.0
 @export var spread := 30.0
 @export var max_food := 40.0
-@export var enabled := true
+@export var enabled := false
 
 var acc := 0.0
 

@@ -27,17 +27,23 @@
 [ext_resource type="Texture2D" uid="uid://4nuhlfvlk1nv" path="res://assests/mejoras/comida/complete_comida.png" id="17_tfu5g"]
 [ext_resource type="Texture2D" uid="uid://didgdut207j2j" path="res://assests/mejoras/comida/comida_cantidad.png" id="18_u26vr"]
 [ext_resource type="Resource" uid="uid://ctsnldattdfdy" path="res://upgrades/more_food.tres" id="22_rh58b"]
+[ext_resource type="Resource" uid="uid://bpoe2abicev8o" path="res://upgrades/item_value_x2.tres" id="22_wkwwj"]
 [ext_resource type="Resource" uid="uid://dgvn60x5s1w8k" path="res://upgrades/shift_duration.tres" id="23_fp5tb"]
 [ext_resource type="Texture2D" uid="uid://cgd173hqxhhph" path="res://assests/mejoras/bujero/basebujero.png" id="25_cu1yt"]
 [ext_resource type="Texture2D" uid="uid://xsvartvqop54" path="res://assests/mejoras/pie mejora.png" id="26_4ismu"]
 [ext_resource type="Texture2D" uid="uid://i4jmo6ivh1ee" path="res://assests/mejoras/bujero/b_complete.png" id="27_4ismu"]
 [ext_resource type="Texture2D" uid="uid://cdrpo8tox37c8" path="res://assests/mejoras/chuleton mejora.png" id="27_5xoxe"]
+[ext_resource type="Resource" uid="uid://d1kxhwu56qfsq" path="res://upgrades/even_rarer_food_spawn.tres" id="27_ky0un"]
 [ext_resource type="Texture2D" uid="uid://c7u1tu5i6h8f5" path="res://assests/mejoras/comida/shiny.png" id="28_s6456"]
 [ext_resource type="Texture2D" uid="uid://5oqvy873qkws" path="res://assests/mejoras/food container.png" id="29_in8pk"]
+[ext_resource type="Resource" uid="uid://do46hpsrkv4p0" path="res://upgrades/rare_food_spawn.tres" id="29_oy3hq"]
 [ext_resource type="Resource" uid="uid://bf7j7rc5f1rdo" path="res://upgrades/add_food_container.tres" id="30_uavqh"]
 [ext_resource type="Texture2D" uid="uid://dqs057t7n30cj" path="res://assests/cruceta.png" id="31_fp5tb"]
 [ext_resource type="Texture2D" uid="uid://ch48pwxcuxcn8" path="res://assests/mejoras/pasiva/mejora pasiva.png" id="34_in8pk"]
 [ext_resource type="Texture2D" uid="uid://b2gwsxicg05lm" path="res://assests/mejoras/pasiva/tuberia_complete.png" id="35_uavqh"]
+[ext_resource type="Resource" uid="uid://bflaoqsorhxw1" path="res://upgrades/pipe_rate.tres" id="40_ky0un"]
+[ext_resource type="Texture2D" uid="uid://brmc3u087k0gj" path="res://assests/mejoras/pasiva/tuberia pasiva.png" id="42_vpu7u"]
+[ext_resource type="Resource" uid="uid://da4i7u7cc4xbr" path="res://upgrades/pipe_obtained.tres" id="43_plh2k"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rwceb"]
 atlas = ExtResource("2_txsq5")
@@ -207,6 +213,15 @@ atlas = ExtResource("34_in8pk")
 region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dicpy"]
+atlas = ExtResource("35_uavqh")
+region = Rect2(648, 216, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvpgi"]
+resource_local_to_scene = true
+atlas = ExtResource("42_vpu7u")
+region = Rect2(648.38446, 221.9808, 508.04327, 498.7903)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cnsow"]
 atlas = ExtResource("35_uavqh")
 region = Rect2(648, 216, 512, 512)
 
@@ -399,7 +414,7 @@ texture_normal = SubResource("AtlasTexture_4ismu")
 script = ExtResource("1_3lm3h")
 id = &"food_quality"
 oculto = false
-rec = ExtResource("12_vxlmh")
+rec = ExtResource("22_wkwwj")
 texture_buy = SubResource("AtlasTexture_5xoxe")
 
 [node name="food_quantity" type="TextureButton" parent="Arbol/MejorasFood" unique_id=250173377]
@@ -429,7 +444,7 @@ texture_normal = SubResource("AtlasTexture_trnp5")
 script = ExtResource("1_3lm3h")
 id = &"food_foot"
 requisitos = [NodePath("../food_chuleta")]
-rec = ExtResource("22_rh58b")
+rec = ExtResource("27_ky0un")
 texture_buy = SubResource("AtlasTexture_e0lab")
 
 [node name="food_chuleta" type="TextureButton" parent="Arbol/MejorasFood" unique_id=954000933 node_paths=PackedStringArray("requisitos")]
@@ -444,7 +459,7 @@ texture_normal = SubResource("AtlasTexture_gmqxs")
 script = ExtResource("1_3lm3h")
 id = &"food_chuleta"
 requisitos = [NodePath("../food_shiny")]
-rec = ExtResource("22_rh58b")
+rec = ExtResource("29_oy3hq")
 texture_buy = SubResource("AtlasTexture_d7y6a")
 
 [node name="food_shiny" type="TextureButton" parent="Arbol/MejorasFood" unique_id=1104142520 node_paths=PackedStringArray("requisitos")]
@@ -512,7 +527,7 @@ texture_buy = SubResource("AtlasTexture_r5f7u")
 
 [node name="MejorasPasivas" type="Node2D" parent="Arbol" unique_id=295953300]
 
-[node name="tuberia" type="TextureButton" parent="Arbol/MejorasPasivas" unique_id=1786447665]
+[node name="tuberia" type="TextureButton" parent="Arbol/MejorasPasivas" unique_id=1786447665 node_paths=PackedStringArray("requisitos")]
 clip_contents = true
 offset_left = 1284.0
 offset_top = 504.0
@@ -523,8 +538,24 @@ tooltip_text = "Tiempo + 2 minutod"
 texture_normal = SubResource("AtlasTexture_yeoly")
 script = ExtResource("1_3lm3h")
 id = &"tuberia"
-rec = ExtResource("12_vxlmh")
+requisitos = [NodePath("../tuberia2")]
+rec = ExtResource("40_ky0un")
 texture_buy = SubResource("AtlasTexture_dicpy")
+
+[node name="tuberia2" type="TextureButton" parent="Arbol/MejorasPasivas" unique_id=948657708]
+clip_contents = true
+offset_left = 1422.0
+offset_top = 760.0
+offset_right = 1930.0
+offset_bottom = 1258.0
+scale = Vector2(0.2, 0.2)
+tooltip_text = "Tiempo + 2 minutod"
+texture_normal = SubResource("AtlasTexture_uvpgi")
+script = ExtResource("1_3lm3h")
+id = &"tuberia"
+oculto = false
+rec = ExtResource("43_plh2k")
+texture_buy = SubResource("AtlasTexture_cnsow")
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=438117559]
 process_mode = 3

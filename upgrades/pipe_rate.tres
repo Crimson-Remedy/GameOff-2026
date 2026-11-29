@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://bflaoqsorhxw1"]
+
+[ext_resource type="Script" uid="uid://dkb6c307ts3ri" path="res://scripts/upgradeEffect.gd" id="1_f36lh"]
+[ext_resource type="Script" uid="uid://bq5ed6wj05522" path="res://scripts/upgradeData.gd" id="2_iwi88"]
+
+[sub_resource type="Resource" id="Resource_jiap4"]
+script = ExtResource("1_f36lh")
+stat = &"pipe_rate"
+op = 0
+metadata/_custom_type_script = "uid://dkb6c307ts3ri"
+
+[resource]
+script = ExtResource("2_iwi88")
+id = &"pipe_rate"
+display_name = "Pipe rate"
+base_cost = 50.0
+effects = Array[ExtResource("1_f36lh")]([SubResource("Resource_jiap4")])
+metadata/_custom_type_script = "uid://bq5ed6wj05522"

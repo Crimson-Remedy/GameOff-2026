@@ -5,6 +5,7 @@ const START_X_WITH_CONTAINER := 1300.0
 
 @export var mano_container: CanvasItem
 @export var food_container: CanvasItem
+@export var food_pipe: CanvasItem
 
 @export var food_scene: PackedScene
 @export var max_food := 12
@@ -54,9 +55,13 @@ func _spawn_food() -> void:
 
 func _apply_unlocks() -> void:
 	var has_container := Stats.get_stat(&"food_container") > 0.0
+	var has_pipe := Stats.get_stat(&"pipe_obtained") > 0.0
 	food_spawn_start_x = START_X_WITH_CONTAINER if has_container else START_X_DEFAULT
 	mano_container.visible = has_container
 	food_container.visible = has_container
+	food_pipe.visible = has_pipe
+	
+	
 
 
 func _on_stats_changed() -> void:

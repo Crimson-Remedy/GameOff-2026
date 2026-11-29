@@ -97,7 +97,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 metadata/_edit_vertical_guides_ = [-212.0]
 
-[node name="Crane" type="Control" parent="." unique_id=816351758 node_paths=PackedStringArray("mano_container", "food_container")]
+[node name="Crane" type="Control" parent="." unique_id=816351758 node_paths=PackedStringArray("mano_container", "food_container", "food_pipe")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -107,9 +107,11 @@ grow_vertical = 2
 script = ExtResource("1_004te")
 mano_container = NodePath("../OfficeUI/ManoContainer")
 food_container = NodePath("../FoodContainer")
+food_pipe = NodePath("../OfficeUI/PassiveFoodPipe")
 food_scene = ExtResource("4_amhki")
+max_food = 45
 food_spawn_start_x = 500
-food_spawn_ending_x = 1000
+food_spawn_ending_x = 1450
 
 [node name="Timer" type="Timer" parent="Crane" unique_id=786968350]
 wait_time = 3.0
@@ -300,6 +302,7 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("20_2erqv")
 
 [node name="PassiveFoodPipe" type="TextureRect" parent="OfficeUI" unique_id=163758506]
+visible = false
 z_index = -1
 layout_mode = 0
 offset_left = 576.0
@@ -326,10 +329,10 @@ script = ExtResource("23_dwgap")
 [node name="ClockNumbers" type="TextureRect" parent="OfficeUI" unique_id=1488495109]
 z_index = 1
 layout_mode = 0
-offset_left = 178.00003
-offset_top = 489.99997
-offset_right = 2098.0
-offset_bottom = 1570.0
+offset_left = 37.999817
+offset_top = 534.00006
+offset_right = 1957.9998
+offset_bottom = 1614.0
 scale = Vector2(0.18, 0.18)
 texture = ExtResource("25_oh8sc")
 

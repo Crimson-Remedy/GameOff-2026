@@ -8,7 +8,7 @@ const BASE := {
 	&"hole_scale": 1.0, 
 	&"pipe_rate": 0.1, 
 	&"food_container": 0.0,
-	&"spawn_rate": 0.2,
+	&"spawn_rate": 1,
 	&"crane_capacity": 1.0,
 	&"crane_speed_x": 250.0,
 	&"crane_speed_y": 200.0,
@@ -17,6 +17,8 @@ const BASE := {
 	&"tier_2_chance": 0.0,
 	&"tier_3_chance": 0.0,
 	&"shift_duration": 60.0,
+	&"pipe_obtained": 0.0
+	
 	 }
 
 var levels: Dictionary = {}
