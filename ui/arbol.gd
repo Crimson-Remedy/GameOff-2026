@@ -5,7 +5,6 @@ extends Node2D
 @onready var button: TextureButton = $CanvasLayer3/Button
 
 func _ready() -> void:
-	Currency.money = 1180 # Pruebas
 	label.text = str(Currency.money)
 	await get_tree().process_frame
 	_recoger_nodos(self)
