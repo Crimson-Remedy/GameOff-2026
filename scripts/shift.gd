@@ -45,6 +45,7 @@ func _start_day() -> void:
 	day += 1
 	Quota.start(day)
 	time_left = Stats.get_stat(&"shift_duration") 
+	time_changed.emit(time_left)
 	_set_phase(Phase.DAY)
 	if is_instance_valid(calendar):
 		calendar.show_day(day)

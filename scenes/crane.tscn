@@ -26,7 +26,7 @@
 [ext_resource type="Script" uid="uid://cq84wcoc3eyvf" path="res://scripts/passive_food_pipe.gd" id="22_pe2le"]
 [ext_resource type="Script" uid="uid://b15vidjmfohm0" path="res://scripts/test_UI_shift.gd" id="23_dwgap"]
 [ext_resource type="Texture2D" uid="uid://vmlqjkhsgpi5" path="res://assests/fondoscorregidos/fondo1/Ilustración_sin_título-50.png" id="25_gtaxq"]
-[ext_resource type="Texture2D" uid="uid://by8t8i1pfqvr1" path="res://assets/numeros reloj/Ilustración_sin_título-65.png" id="25_oh8sc"]
+[ext_resource type="Texture2D" uid="uid://xhoua2t7ikj5" path="res://assests/reloj modificao/n1.png" id="26_hy1h4"]
 [ext_resource type="Texture2D" uid="uid://vluakbp236fe" path="res://assets/numeros calendario/Ilustración_sin_título-11.png" id="28_38hb8"]
 [ext_resource type="Script" uid="uid://c77cns06jqene" path="res://scripts/calendar_number_manager.gd" id="29_ii42r"]
 [ext_resource type="Texture2D" uid="uid://bpkesviyrf2nq" path="res://assets/numeros calendario/Ilustración_sin_título-12.png" id="30_yrssy"]
@@ -58,6 +58,17 @@
 [ext_resource type="Texture2D" uid="uid://d3pjvvcpxsxe8" path="res://assets/numeros calendario/Ilustración_sin_título-38.png" id="56_hnku8"]
 [ext_resource type="Texture2D" uid="uid://qifx3wa2taq8" path="res://assets/numeros calendario/Ilustración_sin_título-39.png" id="57_5nh76"]
 [ext_resource type="Texture2D" uid="uid://uf5cb1simm54" path="res://assets/numeros calendario/Ilustración_sin_título-40.png" id="58_forw5"]
+[ext_resource type="Script" uid="uid://bns4y038hto0v" path="res://scripts/display_clock.gd" id="58_xljc7"]
+[ext_resource type="Texture2D" uid="uid://dckx4trehsgi2" path="res://assests/reloj modificao/n0.png" id="59_0hme6"]
+[ext_resource type="Texture2D" uid="uid://j8ntxfrr1t4m" path="res://assests/reloj modificao/n2.png" id="61_uyqf3"]
+[ext_resource type="Texture2D" uid="uid://653uykahow75" path="res://assests/reloj modificao/n3.png" id="62_86cii"]
+[ext_resource type="Texture2D" uid="uid://n4mfmia0nh3m" path="res://assests/reloj modificao/n4.png" id="63_l5mjv"]
+[ext_resource type="Texture2D" uid="uid://byiw4u83lqedh" path="res://assests/reloj modificao/n5.png" id="64_cygw5"]
+[ext_resource type="Texture2D" uid="uid://78pl5jtk1i5g" path="res://assests/reloj modificao/n6.png" id="65_f7pf3"]
+[ext_resource type="Texture2D" uid="uid://blcwfcff8f14e" path="res://assests/reloj modificao/n7.png" id="66_qii5r"]
+[ext_resource type="Texture2D" uid="uid://c6g7yojwxt5y7" path="res://assests/reloj modificao/n8.png" id="67_rfbdh"]
+[ext_resource type="Texture2D" uid="uid://dqd0x641jdiyb" path="res://assests/reloj modificao/n9.png" id="68_hnku8"]
+[ext_resource type="Texture2D" uid="uid://ff8kuefv21ir" path="res://assests/reloj modificao/dospuntos.png" id="69_5nh76"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x0lpy"]
 
@@ -89,6 +100,50 @@ region = Rect2(792, 712, 392, 120)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w8667"]
 size = Vector2(80, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_forw5"]
+atlas = ExtResource("59_0hme6")
+region = Rect2(56, 424, 88, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0nm6n"]
+atlas = ExtResource("26_hy1h4")
+region = Rect2(56, 424, 112, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rn271"]
+atlas = ExtResource("61_uyqf3")
+region = Rect2(56, 424, 88, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l6yf3"]
+atlas = ExtResource("62_86cii")
+region = Rect2(56, 424, 88, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mg63c"]
+atlas = ExtResource("63_l5mjv")
+region = Rect2(56, 424, 88, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v5gih"]
+atlas = ExtResource("64_cygw5")
+region = Rect2(56, 424, 88, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fb2cn"]
+atlas = ExtResource("65_f7pf3")
+region = Rect2(56, 416, 88, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cpohb"]
+atlas = ExtResource("66_qii5r")
+region = Rect2(56, 416, 88, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ktix7"]
+atlas = ExtResource("67_rfbdh")
+region = Rect2(56, 424, 88, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8vr0d"]
+atlas = ExtResource("68_hnku8")
+region = Rect2(56, 424, 88, 112)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_33sbn"]
+atlas = ExtResource("69_5nh76")
+region = Rect2(208, 408, 32, 72)
 
 [node name="Main" type="Control" unique_id=1283446616]
 layout_mode = 3
@@ -326,16 +381,6 @@ offset_right = 327.0
 offset_bottom = 171.0
 script = ExtResource("23_dwgap")
 
-[node name="ClockNumbers" type="TextureRect" parent="OfficeUI" unique_id=1488495109]
-z_index = 1
-layout_mode = 0
-offset_left = 37.999817
-offset_top = 534.00006
-offset_right = 1957.9998
-offset_bottom = 1614.0
-scale = Vector2(0.18, 0.18)
-texture = ExtResource("25_oh8sc")
-
 [node name="Background" type="TextureRect" parent="." unique_id=481289867]
 z_index = -5
 layout_mode = 0
@@ -392,6 +437,42 @@ day_dic = Dictionary[int, Texture2D]({
 29: ExtResource("57_5nh76"),
 30: ExtResource("58_forw5")
 })
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=794733655]
+layout_mode = 0
+offset_left = 48.99999
+offset_top = 567.99994
+offset_right = 224.99998
+offset_bottom = 639.99994
+rotation = -0.26907843
+scale = Vector2(0.5, 0.5)
+script = ExtResource("58_xljc7")
+digit_textures = Array[Texture2D]([SubResource("AtlasTexture_forw5"), SubResource("AtlasTexture_0nm6n"), SubResource("AtlasTexture_rn271"), SubResource("AtlasTexture_l6yf3"), SubResource("AtlasTexture_mg63c"), SubResource("AtlasTexture_v5gih"), SubResource("AtlasTexture_fb2cn"), SubResource("AtlasTexture_cpohb"), SubResource("AtlasTexture_ktix7"), SubResource("AtlasTexture_8vr0d")])
+
+[node name="TextureRect3" type="TextureRect" parent="HBoxContainer" unique_id=682332538]
+z_index = 10
+layout_mode = 2
+texture = SubResource("AtlasTexture_33sbn")
+
+[node name="TextureRect4" type="TextureRect" parent="HBoxContainer" unique_id=821186444]
+z_index = 10
+layout_mode = 2
+texture = SubResource("AtlasTexture_33sbn")
+
+[node name="TextureRect5" type="TextureRect" parent="HBoxContainer" unique_id=1300944982]
+z_index = 10
+layout_mode = 2
+texture = SubResource("AtlasTexture_33sbn")
+
+[node name="TextureRect6" type="TextureRect" parent="HBoxContainer" unique_id=1281651992]
+z_index = 10
+layout_mode = 2
+texture = SubResource("AtlasTexture_33sbn")
+
+[node name="TextureRect7" type="TextureRect" parent="HBoxContainer" unique_id=827855614]
+z_index = 10
+layout_mode = 2
+texture = SubResource("AtlasTexture_33sbn")
 
 [editable path="Crane/RejaControl"]
 [editable path="Crane/UI/Shift lever"]
