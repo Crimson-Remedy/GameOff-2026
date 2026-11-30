@@ -8,7 +8,7 @@ const BASE := {
 	&"hole_scale": 1.0, 
 	&"pipe_rate": 0.1, 
 	&"food_container": 0.0,
-	&"spawn_rate": 1,
+	&"spawn_rate": 0.5,
 	&"crane_capacity": 1.0,
 	&"crane_speed_x": 250.0,
 	&"crane_speed_y": 200.0,

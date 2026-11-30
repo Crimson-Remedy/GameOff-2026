@@ -3,8 +3,8 @@ extends Node
 signal changed(delivered: int, required: int)
 signal met
 
-const BASE_QUOTA := 10
-const QUOTA_GROWTH := 3
+const BASE_QUOTA := 20
+const QUOTA_GROWTH := 5
 
 var required := BASE_QUOTA
 var delivered := 0
