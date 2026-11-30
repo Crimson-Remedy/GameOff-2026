@@ -53,9 +53,9 @@ func _process(delta: float) -> void:
 	rotation_degrees = sin(time * sway_speed) * maxf(Stats.get_stat(&"crane_sway"), 0.0)
 	cable.points = PackedVector2Array([Vector2.ZERO, claw.position])
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"grab"):
-		toggle_grab()
+#func _unhandled_input(event: InputEvent) -> void:
+	#if event.is_action_pressed(&"grab"):
+		#toggle_grab()
 
 func toggle_grab() -> void:
 	if not Shift.minigame_active:

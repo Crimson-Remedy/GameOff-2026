@@ -170,7 +170,6 @@ food_spawn_ending_x = 1450
 
 [node name="Timer" type="Timer" parent="Crane" unique_id=786968350]
 wait_time = 3.0
-autostart = true
 
 [node name="RejaControl" parent="Crane" unique_id=455613879 instance=ExtResource("3_vj4oc")]
 z_index = 4

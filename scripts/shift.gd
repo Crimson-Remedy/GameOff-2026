@@ -1,8 +1,10 @@
 extends Node
 
+const WAIT_FOR_BUTTON := false # por si queremos dejar pausa (?)
+
 #@onready var day_texture = $CalendarNumber
-@onready var calendar: CalendarNumberManager
-enum Phase { START, DAY, UPGRADES, NIGHT }
+var calendar: CalendarNumberManager
+enum Phase { IDLE, START, OPENING, DAY, UPGRADES, NIGHT }
 
 signal phase_changed(new_phase: Phase)
 signal day_started(d: int)
@@ -27,6 +29,18 @@ func _process(delta: float) -> void:
 	if time_left <= 0.0:
 		_end_day()
 
+func start_new_game() -> void:
+	day = 0
+	prepare_day()
+
+func reset() -> void:
+	phase = Phase.START
+	day = 0
+	time_left = 0.0
+	minigame_active = false
+	
+
+
 
 func register_delivery(food: Food) -> void:
 	if not minigame_active:
@@ -37,23 +51,34 @@ func register_delivery(food: Food) -> void:
 func _set_phase(p: Phase) -> void:
 	phase = p
 	minigame_active = (p == Phase.DAY or p == Phase.NIGHT)
-	phase_changed.emit(minigame_active)
+	phase_changed.emit(p)
 
 # --- Día --- 
 
-func _start_day() -> void:
+func prepare_day() -> void:
 	day += 1
 	Quota.start(day)
 	time_left = Stats.get_stat(&"shift_duration") 
 	time_changed.emit(time_left)
-	_set_phase(Phase.DAY)
+	_set_phase(Phase.IDLE)
 	if is_instance_valid(calendar):
 		calendar.show_day(day)
-	else:
-		push_warning("Shift: no tenemos día")
+
+
+func begin_day() -> void:
+	if phase != Phase.IDLE:
+		return
+	_set_phase(Phase.OPENING)
 	reja.animation_up()
 	await reja.animation_player.animation_finished
+	_set_phase(Phase.DAY)
 	day_started.emit(day)
+
+func _next_day() -> void:
+	prepare_day()
+	if not WAIT_FOR_BUTTON:
+		begin_day()
+
 
 func _end_day() -> void:
 	_set_phase(Phase.UPGRADES)
@@ -69,7 +94,7 @@ func go_to_upgrades() -> void: # ------> CONECTAR CON LARA
 
 func upgrades_closed() -> void:
 	if Quota.is_met():
-		_start_day()
+		_next_day()
 	else:
 		_start_night()
 
@@ -83,4 +108,4 @@ func _on_night_started() -> void:
 	pass
 
 func finish_night() -> void:
-	_start_day()
+	_next_day()

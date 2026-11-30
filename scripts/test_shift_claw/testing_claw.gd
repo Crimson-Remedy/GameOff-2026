@@ -3,6 +3,8 @@ extends Control
 const START_X_DEFAULT := 500.0
 const START_X_WITH_CONTAINER := 1300.0
 
+var _held_n := 0
+
 @export var mano_container: CanvasItem
 @export var food_container: CanvasItem
 @export var food_pipe: CanvasItem
@@ -21,27 +23,59 @@ const START_X_WITH_CONTAINER := 1300.0
 
 func _ready() -> void:
 	Stats.stats_changed.connect(_on_stats_changed)
-	grab_button.pressed.connect(crane.toggle_grab)
+	Shift.phase_changed.connect(func(_p: int) -> void: _update_spawn_timer())
+	#grab_button.pressed.connect(crane.toggle_grab)
+	grab_button.pressed.connect(_on_grab_pressed)
 	crane.held_changed.connect(_on_held_changed)
+	Shift.phase_changed.connect(func(_p: int) -> void: _refresh_grab_button())
 	spawn_timer.timeout.connect(_spawn_food)
 	_apply_unlocks()
 	_on_held_changed(0)
 	Shift_lever_panel.bind(crane.h_lever, crane.v_lever)
-	Shift._start_day()
+	_refresh_grab_button()
+	match Shift.phase:
+		Shift.Phase.START: Shift.start_new_game()
+		Shift.Phase.UPGRADES: Shift.upgrades_closed()
+
+func _update_spawn_timer() -> void:
+	var rate := Stats.get_stat(&"spawn_rate")
+	if not Shift.minigame_active or rate <= 0.0:
+		spawn_timer.stop()
+		return
+	var interval := 1.0 / rate
+	if spawn_timer.is_stopped() or absf(spawn_timer.wait_time - interval) > 0.001:
+		spawn_timer.start(interval)
 
 # PRUEBA  
 func _unhandled_input(event: InputEvent) -> void:
-	if not OS.is_debug_build(): return
-	if event is InputEventKey and event.pressed and not event.echo:
-		match event.keycode:
-			KEY_F1: Currency.add(10)
-			KEY_F2: Currency.add(100)
+	if event.is_action_pressed(&"grab"):
+		grab_button.play()                            
+		_on_grab_pressed()
+
+func _on_grab_pressed() -> void:
+	match Shift.phase:
+		Shift.Phase.IDLE:
+			Shift.begin_day()
+		Shift.Phase.DAY, Shift.Phase.NIGHT:
+			crane.toggle_grab()
+
 
 func _on_held_changed(n: int) -> void:
+	_held_n = n
 	food_n_label.text = "Carga: %d" % n
-	grab_button.text = "Soltar" if n > 0 else "Agarrar"
+	_refresh_grab_button()
+
+func _refresh_grab_button() -> void:
+	if Shift.phase == Shift.Phase.IDLE:
+		grab_button.text = "Empezar"
+	else:
+		grab_button.text = "Soltar" if _held_n > 0 else "Agarrar"
+	grab_button.disabled = not (Shift.phase == Shift.Phase.IDLE or Shift.minigame_active)
+
 
 func _spawn_food() -> void:
+	if not Shift.minigame_active:               
+		return
 	if food_scene == null:
 		return
 	if get_tree().get_nodes_in_group(&"food").size() >= max_food:
