@@ -3,12 +3,29 @@
 [ext_resource type="Script" uid="uid://8twxmhh7uxhh" path="res://ui/main_menu.gd" id="1_t7e0r"]
 [ext_resource type="Texture2D" uid="uid://diummvqkwh72v" path="res://assets/titulo/puertaizq1.png" id="2_wk0pr"]
 [ext_resource type="Texture2D" uid="uid://douhlea0m8vki" path="res://assets/titulo/puertader1.png" id="3_rmr83"]
+[ext_resource type="Shader" uid="uid://7r8707mdn66" path="res://shaders/wobble.gdshader" id="4_5klac"]
 [ext_resource type="Texture2D" uid="uid://x2gqqisdy3r0" path="res://assets/botones/base.png" id="4_8uxxo"]
 [ext_resource type="Texture2D" uid="uid://brhuvqco2ibqo" path="res://assests/menú pausa/ajustes.png" id="4_ei257"]
+[ext_resource type="Texture2D" uid="uid://du0oa2vlcpuev" path="res://assets/titulo/titulo-frame-1.png" id="5_jiymt"]
+[ext_resource type="Texture2D" uid="uid://dmi0in4pq6al4" path="res://assets/titulo/titulo-frame-2.png" id="6_bgtsx"]
 [ext_resource type="Shader" uid="uid://m878dkh2mo08" path="res://shaders/squash.gdshader" id="6_ubpvv"]
+[ext_resource type="Texture2D" uid="uid://nddii8ugjjer" path="res://assets/titulo/titulo-frame-3.png" id="7_kaxbk"]
 [ext_resource type="Texture2D" uid="uid://cnw064vb6i75m" path="res://assets/itch-io-s0idok7g1o42koboo9irb.webp" id="7_p8ri8"]
 [ext_resource type="Script" uid="uid://cwj1fy2jy6jwu" path="res://shaders/button_shader.gd" id="7_ubpvv"]
-[ext_resource type="Texture2D" uid="uid://dox7e8x6xxi65" path="res://assests/ultimas modificaciones/titulo.png" id="9_arv2f"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lsdqh"]
+shader = ExtResource("4_5klac")
+shader_parameter/amplitude = 0.010000000475
+shader_parameter/speed = 2.0
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_0nobx"]
+frames = 3
+frame_0/texture = ExtResource("5_jiymt")
+frame_0/duration = 0.1
+frame_1/texture = ExtResource("6_bgtsx")
+frame_1/duration = 0.1
+frame_2/texture = ExtResource("7_kaxbk")
+frame_2/duration = 0.1
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ei257"]
 atlas = ExtResource("4_ei257")
@@ -64,13 +81,14 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.38039216)
 
 [node name="TextureRect3" type="TextureRect" parent="." unique_id=24444130]
+material = SubResource("ShaderMaterial_lsdqh")
 layout_mode = 0
 offset_left = -55.0
 offset_top = -46.0
 offset_right = 1865.0
 offset_bottom = 1034.0
 scale = Vector2(0.8, 0.8)
-texture = ExtResource("9_arv2f")
+texture = SubResource("AnimatedTexture_0nobx")
 
 [node name="OptionsButton" type="TextureButton" parent="." unique_id=699595779]
 layout_mode = 1
