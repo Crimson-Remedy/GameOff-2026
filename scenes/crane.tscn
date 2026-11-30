@@ -19,7 +19,10 @@
 [ext_resource type="Texture2D" uid="uid://c2athp11qt36q" path="res://assets/reloj.png" id="13_n1y0y"]
 [ext_resource type="Texture2D" uid="uid://b3p3ty7e8vesi" path="res://assests/fondos/estatua normal.png" id="14_83a8y"]
 [ext_resource type="Texture2D" uid="uid://lw0ea2i8048k" path="res://assests/oficina/calendario.png" id="15_2d5fb"]
+[ext_resource type="Texture2D" uid="uid://dvupa7j1ly2fd" path="res://assets/instrucciones pc/correo.png" id="16_l5mjv"]
 [ext_resource type="Texture2D" uid="uid://b52quyoe1wl54" path="res://assets/papeles.png" id="16_ru0cv"]
+[ext_resource type="Script" uid="uid://cpa8qre25gxod" path="res://scripts/pc_button.gd" id="16_uyqf3"]
+[ext_resource type="Script" uid="uid://bima5fg3m8rr1" path="res://scripts/pc_bubble.gd" id="17_86cii"]
 [ext_resource type="Texture2D" uid="uid://dds5ap10tdet0" path="res://assests/fondoscorregidos/mano_estatua.png" id="18_nk0st"]
 [ext_resource type="Texture2D" uid="uid://beq5eivdk6fpu" path="res://assests/tubo comida.png" id="20_2erqv"]
 [ext_resource type="Texture2D" uid="uid://d4gv7yt32lv4m" path="res://assests/pasiva.png" id="21_yilsj"]
@@ -27,6 +30,7 @@
 [ext_resource type="Script" uid="uid://b15vidjmfohm0" path="res://scripts/test_UI_shift.gd" id="23_dwgap"]
 [ext_resource type="Texture2D" uid="uid://vmlqjkhsgpi5" path="res://assests/fondoscorregidos/fondo1/Ilustración_sin_título-50.png" id="25_gtaxq"]
 [ext_resource type="Texture2D" uid="uid://xhoua2t7ikj5" path="res://assests/reloj modificao/n1.png" id="26_hy1h4"]
+[ext_resource type="Texture2D" uid="uid://clrhpbfcjlfto" path="res://assets/instrucciones pc/bocadillo.png" id="27_cygw5"]
 [ext_resource type="Texture2D" uid="uid://vluakbp236fe" path="res://assets/numeros calendario/Ilustración_sin_título-11.png" id="28_38hb8"]
 [ext_resource type="Script" uid="uid://c77cns06jqene" path="res://scripts/calendar_number_manager.gd" id="29_ii42r"]
 [ext_resource type="Texture2D" uid="uid://bpkesviyrf2nq" path="res://assets/numeros calendario/Ilustración_sin_título-12.png" id="30_yrssy"]
@@ -309,11 +313,68 @@ offset_bottom = 1313.0
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("11_w33df")
 
+[node name="PcButton1" type="TextureButton" parent="OfficeUI/Pc" unique_id=834106363]
+z_index = 4
+custom_minimum_size = Vector2(624, 324)
+layout_mode = 0
+offset_left = 82.66667
+offset_top = 466.66666
+offset_right = 706.6667
+offset_bottom = 790.6666
+texture_normal = ExtResource("16_l5mjv")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("16_uyqf3")
+bubble_text = "Hola holita vecinillos"
+
+[node name="PcButton2" type="TextureButton" parent="OfficeUI/Pc" unique_id=2069802819]
+visible = false
+z_index = 4
+custom_minimum_size = Vector2(624, 324)
+layout_mode = 0
+offset_left = 82.66667
+offset_top = 466.66666
+offset_right = 706.6667
+offset_bottom = 790.6666
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("16_uyqf3")
+bubble_text = "Qué acontece en este oscuro lugar"
+
+[node name="PcButton3" type="TextureButton" parent="OfficeUI/Pc" unique_id=1206348173]
+visible = false
+z_index = 4
+custom_minimum_size = Vector2(624, 324)
+layout_mode = 0
+offset_left = 82.66667
+offset_top = 466.66666
+offset_right = 706.6667
+offset_bottom = 790.6666
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("16_uyqf3")
+bubble_text = "pilimipmimpa"
+
+[node name="PcButton4" type="TextureButton" parent="OfficeUI/Pc" unique_id=2072684370]
+z_index = 4
+custom_minimum_size = Vector2(624, 324)
+layout_mode = 0
+offset_left = 82.66667
+offset_top = 466.66666
+offset_right = 706.6667
+offset_bottom = 790.6666
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("16_uyqf3")
+bubble_text = "Welcome to your [shake]Shift[/shake], this is your TO-DO list: [br] 1. feed [b]THE HOLE [/b] [br] 2. keep feeding IT
+"
+
 [node name="Monitor" type="TextureRect" parent="OfficeUI" unique_id=259579574]
 z_index = 1
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 texture = ExtResource("12_e3dnq")
 
 [node name="Clock" type="TextureRect" parent="OfficeUI" unique_id=337251712]
@@ -323,6 +384,7 @@ offset_top = 233.0
 offset_right = 1920.0
 offset_bottom = 1313.0
 scale = Vector2(0.75, 0.75)
+mouse_filter = 2
 texture = ExtResource("13_n1y0y")
 
 [node name="ManoContainer" type="TextureRect" parent="OfficeUI" unique_id=288725817]
@@ -336,6 +398,7 @@ z_index = 1
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 texture = ExtResource("15_2d5fb")
 
 [node name="Papers" type="TextureRect" parent="OfficeUI" unique_id=1469306019]
@@ -343,6 +406,7 @@ z_index = 1
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 texture = ExtResource("16_ru0cv")
 
 [node name="FoodPipe" type="TextureRect" parent="OfficeUI" unique_id=1670739829]
@@ -380,6 +444,27 @@ offset_right = 327.0
 offset_bottom = 171.0
 script = ExtResource("23_dwgap")
 
+[node name="PcBubble" type="TextureRect" parent="OfficeUI" unique_id=2076985913]
+z_index = 1
+layout_mode = 0
+offset_left = -174.0
+offset_top = -39.0
+offset_right = 1746.0
+offset_bottom = 1041.0
+texture = ExtResource("27_cygw5")
+script = ExtResource("17_86cii")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="OfficeUI/PcBubble" unique_id=843706131]
+layout_mode = 0
+offset_left = 734.0
+offset_top = 273.0
+offset_right = 1422.0
+offset_bottom = 568.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+bbcode_enabled = true
+
 [node name="Background" type="TextureRect" parent="." unique_id=481289867]
 z_index = -5
 layout_mode = 0
@@ -387,6 +472,7 @@ offset_left = -55.0
 offset_right = 1865.0
 offset_bottom = 1080.0
 scale = Vector2(1.03, 1.03)
+mouse_filter = 2
 texture = ExtResource("25_gtaxq")
 
 [node name="FoodContainer" type="TextureRect" parent="." unique_id=1181943968]
@@ -402,6 +488,7 @@ layout_mode = 0
 offset_top = 3.0
 offset_right = 1920.0
 offset_bottom = 1083.0
+mouse_filter = 2
 texture = ExtResource("28_38hb8")
 script = ExtResource("29_ii42r")
 day_dic = Dictionary[int, Texture2D]({

@@ -37,6 +37,7 @@ func _ready() -> void:
 		Shift.Phase.START: Shift.start_new_game()
 		Shift.Phase.UPGRADES: Shift.upgrades_closed()
 
+
 func _update_spawn_timer() -> void:
 	var rate := Stats.get_stat(&"spawn_rate")
 	if not Shift.minigame_active or rate <= 0.0:
@@ -47,10 +48,10 @@ func _update_spawn_timer() -> void:
 		spawn_timer.start(interval)
 
 # PRUEBA  
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"grab"):
-		grab_button.play()                            
-		_on_grab_pressed()
+#func _unhandled_input(event: InputEvent) -> void:
+	#if event.is_action_pressed(&"grab"):
+		#grab_button.play()                            
+		#_on_grab_pressed()
 
 func _on_grab_pressed() -> void:
 	match Shift.phase:
