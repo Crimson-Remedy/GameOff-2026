@@ -70,3 +70,13 @@ func _create_click_mask() -> void:
 	var mascara := BitMap.new()
 	mascara.create_from_image_alpha(imagen, 0.1)
 	texture_click_mask = mascara
+	
+func _get_tooltip(_at_position: Vector2) -> String:
+	if rec == null:
+		return ""
+	var texto := "%s\nNivel: %d/%d" % [rec.display_name, current_nivel, rec.max_level]
+	if comprado:
+		texto += "\n(Completada)"
+	else:
+		texto += "\nCoste: %d" % rec.base_cost
+	return texto
