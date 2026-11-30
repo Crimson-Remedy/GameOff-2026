@@ -11,12 +11,19 @@
 [ext_resource type="Script" uid="uid://dhswmc0307yig" path="res://scripts/test_shift_claw/hole2D.gd" id="5_nevy5"]
 [ext_resource type="Texture2D" uid="uid://x2gqqisdy3r0" path="res://assets/botones/base.png" id="5_pe2le"]
 [ext_resource type="Texture2D" uid="uid://dj8uywvnxlrrh" path="res://assets/ganchos/gancho abierto.png" id="6_j8i85"]
+[ext_resource type="Texture2D" uid="uid://lwcfwaj1oini" path="res://assests/ultimas modificaciones/panel movimiento/base palancas.png" id="8_forw5"]
+[ext_resource type="Texture2D" uid="uid://c6c1qawk5rcnw" path="res://assests/ultimas modificaciones/panel movimiento/izquierda.png" id="9_0nm6n"]
 [ext_resource type="Script" uid="uid://cwj1fy2jy6jwu" path="res://shaders/button_shader.gd" id="9_2npy7"]
 [ext_resource type="Texture2D" uid="uid://c7altgrr63f0i" path="res://assets/fondo oficina.png" id="10_fpfwu"]
+[ext_resource type="Texture2D" uid="uid://blsq8rjriwl3v" path="res://assests/ultimas modificaciones/panel movimiento/idle.png" id="10_rn271"]
 [ext_resource type="Shader" uid="uid://m878dkh2mo08" path="res://shaders/squash.gdshader" id="10_x0lpy"]
+[ext_resource type="Texture2D" uid="uid://b54wnsotuielt" path="res://assests/ultimas modificaciones/panel movimiento/derecha.png" id="11_l6yf3"]
 [ext_resource type="Texture2D" uid="uid://xdut4mqecvca" path="res://assets/pc.png" id="11_w33df"]
 [ext_resource type="Texture2D" uid="uid://ixofp5mybrxx" path="res://assets/tele apagada.png" id="12_e3dnq"]
+[ext_resource type="Texture2D" uid="uid://dds5yxd2l20ob" path="res://assests/ultimas modificaciones/panel movimiento/abajo (2).png" id="12_l6yf3"]
+[ext_resource type="Texture2D" uid="uid://dc2x0mqcdnuub" path="res://assests/ultimas modificaciones/panel movimiento/normal.png" id="13_mg63c"]
 [ext_resource type="Texture2D" uid="uid://b3p3ty7e8vesi" path="res://assests/fondos/estatua normal.png" id="14_83a8y"]
+[ext_resource type="Texture2D" uid="uid://cisxr5g5ox2x8" path="res://assests/ultimas modificaciones/panel movimiento/arribaa.png" id="14_v5gih"]
 [ext_resource type="Texture2D" uid="uid://lw0ea2i8048k" path="res://assests/oficina/calendario.png" id="15_2d5fb"]
 [ext_resource type="Script" uid="uid://83fdipxx6jmi" path="res://scripts/PcScreenStats.gd" id="15_cygw5"]
 [ext_resource type="FontFile" uid="uid://ci1aimuoo8irm" path="res://assets/fonts/GeistPixel-Regular-VariableFont_ELSH.ttf" id="16_f7pf3"]
@@ -225,8 +232,38 @@ scale = Vector2(0.3, 0.3)
 texture = SubResource("AtlasTexture_dwgap")
 
 [node name="Shift lever" parent="Crane/UI" unique_id=1904921227 instance=ExtResource("5_j8i85")]
-position = Vector2(695, 892)
+position = Vector2(635, 892)
 scale = Vector2(0.25, 0.25)
+
+[node name="Base" parent="Crane/UI/Shift lever" index="0" unique_id=543053677]
+texture = ExtResource("8_forw5")
+
+[node name="Negative" parent="Crane/UI/Shift lever/HLeverView" parent_id_path=PackedInt32Array(1904921227, 99111740) index="0" unique_id=1783983221]
+texture = ExtResource("9_0nm6n")
+
+[node name="Neutral" parent="Crane/UI/Shift lever/HLeverView" parent_id_path=PackedInt32Array(1904921227, 99111740) index="1" unique_id=1019186632]
+texture = ExtResource("10_rn271")
+
+[node name="Positive" parent="Crane/UI/Shift lever/HLeverView" parent_id_path=PackedInt32Array(1904921227, 99111740) index="2" unique_id=227792898]
+texture = ExtResource("11_l6yf3")
+
+[node name="VLeverView" parent="Crane/UI/Shift lever" index="2" unique_id=2083971857]
+position = Vector2(8, 0)
+
+[node name="Negative" parent="Crane/UI/Shift lever/VLeverView" index="0" unique_id=1164993405]
+position = Vector2(4, -54)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("12_l6yf3")
+
+[node name="Neutral" parent="Crane/UI/Shift lever/VLeverView" index="1" unique_id=235366480]
+position = Vector2(4, -54)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("13_mg63c")
+
+[node name="Positive" parent="Crane/UI/Shift lever/VLeverView" index="2" unique_id=624055300]
+position = Vector2(4, -54)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("14_v5gih")
 
 [node name="Floor" type="ColorRect" parent="Crane" unique_id=911077778]
 visible = false
@@ -366,7 +403,7 @@ texture_normal = SubResource("AtlasTexture_l5mjv")
 script = ExtResource("16_uyqf3")
 bubble_text = "Welcome to your [shake]Shift[/shake], this is your TO-DO list: [br] 1. feed [b]THE HOLE [/b] [br] 2. keep feeding IT
 "
-bubble_pages = Array[String](["Welcome to your [shake]Shift[/shake], this is your TO-DO list: [br] 1. feed [b]THE HOLE [/b] [br] 2. keep feeding IT", "Move left and right with [b]A[/b] and [b]D[/b], and up and down with [b]↑[/b] and [b]↓[/b].", "Press [b]SPACE[/b] to grab and drop. It's the big red button on the desk"])
+bubble_pages = Array[String](["Welcome to your [shake]Shift[/shake], this is your TO-DO list: [br] 1. feed [b]THE HOLE [/b] [br] 2. keep feeding IT", "Move left and right with [b]A[/b] and [b]D[/b], and up and down with [b]↑[/b] and [b]↓[/b], which moves the [shake]Shift[/shake].", "Press [b]SPACE[/b] to grab and drop. It's the big red button on the desk."])
 pulse_until_pressed = true
 pulse_target = NodePath(".")
 
