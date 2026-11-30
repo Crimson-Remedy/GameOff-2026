@@ -21,11 +21,11 @@ shader_parameter/speed = 2.0
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_0nobx"]
 frames = 3
 frame_0/texture = ExtResource("5_jiymt")
-frame_0/duration = 0.1
+frame_0/duration = 0.2
 frame_1/texture = ExtResource("6_bgtsx")
-frame_1/duration = 0.1
+frame_1/duration = 0.2
 frame_2/texture = ExtResource("7_kaxbk")
-frame_2/duration = 0.1
+frame_2/duration = 0.2
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ei257"]
 atlas = ExtResource("4_ei257")
