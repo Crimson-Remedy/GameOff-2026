@@ -28,8 +28,6 @@ func _ready() -> void:
 
 func _refresh() -> void:
 	disabled = (Shift.phase != Shift.Phase.IDLE)
-	print("[", name, "] refresh | phase=", Shift.phase, " disabled=", disabled,
-		" pulse=", pulse_until_pressed, " pressed_once=", _pressed_once)
 	if disabled or _pressed_once:
 		_stop_pulse()
 	elif pulse_until_pressed:
@@ -58,7 +56,6 @@ func _start_pulse() -> void:
 	if _pulse_tween != null and _pulse_tween.is_valid():
 		return
 	var target := pulse_target if pulse_target != null else self
-	print("[", name, "] START pulse sobre: ", target.name)
 	_pulse_tween = create_tween().set_loops()
 	_pulse_tween.tween_property(target, "modulate:a", pulse_min_alpha, pulse_time) \
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -73,7 +70,6 @@ func _stop_pulse() -> void:
 	target.modulate.a = 1.0
 
 func _on_tutorial_finished() -> void:
-	print("[PcButton] tutorial finished")
 	Shift.finish_tutorial()
 	_dismiss(true)
 

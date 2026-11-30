@@ -567,6 +567,8 @@ layer = 21
 
 [node name="PauseMenu" parent="CanvasLayer" unique_id=1869938602 instance=ExtResource("76_qii5r")]
 z_index = 8
+settings_menu = "res://ui/settings_menu.tscn"
+main_menu = "res://ui/main_menu.tscn"
 
 [editable path="Crane/RejaControl"]
 [editable path="Crane/UI/Shift lever"]

@@ -16,7 +16,6 @@ func _ready() -> void:
 
 
 func _reveal() -> void:
-	print("[PcScreenStats] REVEAL | pos=", global_position, " size=", size)
 	modulate.a = 0.0
 	scale = Vector2(0.6, 0.6)
 	pivot_offset = size * 0.5

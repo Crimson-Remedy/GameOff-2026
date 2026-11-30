@@ -71,7 +71,6 @@ func close_shrink() -> void:
 	_tween.tween_callback(hide_bubble)
 
 func _advance() -> void:
-	# Si todavía está escribiendo, el primer clic completa la página
 	if _type_tween != null and _type_tween.is_valid() and _type_tween.is_running():
 		_type_tween.kill()
 		label.visible_ratio = 1.0

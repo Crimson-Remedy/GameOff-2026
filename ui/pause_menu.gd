@@ -15,8 +15,6 @@ func set_paused():
 	self.visible = true
 
 func _unhandled_input(event):
-	if event is InputEventKey and event.pressed:
-		print("[Pause] tecla: ", event.as_text(), " | es pause: ", event.is_action_pressed("pause"))
 	if not event.is_action_pressed("pause"):
 		return
 	if get_tree().paused:

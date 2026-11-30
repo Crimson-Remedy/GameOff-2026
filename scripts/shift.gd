@@ -120,7 +120,6 @@ func finish_night() -> void:
 	
 # --- TUTORIAL ---
 func finish_tutorial() -> void:
-	print("[Shift] finish_tutorial | done=", tutorial_done)
 	if tutorial_done:
 		return
 	tutorial_done = true
