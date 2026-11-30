@@ -24,8 +24,8 @@ var _held_n := 0
 func _ready() -> void:
 	Stats.stats_changed.connect(_on_stats_changed)
 	Shift.phase_changed.connect(func(_p: int) -> void: _update_spawn_timer())
-	#grab_button.pressed.connect(crane.toggle_grab)
-	grab_button.pressed.connect(_on_grab_pressed)
+	grab_button.pressed.connect(crane.toggle_grab)
+	#grab_button.pressed.connect(_on_grab_pressed)
 	crane.held_changed.connect(_on_held_changed)
 	Shift.phase_changed.connect(func(_p: int) -> void: _refresh_grab_button())
 	spawn_timer.timeout.connect(_spawn_food)
@@ -48,12 +48,14 @@ func _update_spawn_timer() -> void:
 		spawn_timer.start(interval)
 
 # PRUEBA  
-#func _unhandled_input(event: InputEvent) -> void:
-	#if event.is_action_pressed(&"grab"):
-		#grab_button.play()                            
-		#_on_grab_pressed()
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"grab"):
+		grab_button.play()
+		crane.toggle_grab()
+						
 
 func _on_grab_pressed() -> void:
+	print("[Grab] pulsado | phase=", Shift.phase)
 	match Shift.phase:
 		Shift.Phase.IDLE:
 			Shift.begin_day()

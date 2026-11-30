@@ -8,6 +8,7 @@
 [ext_resource type="Shader" uid="uid://m878dkh2mo08" path="res://shaders/squash.gdshader" id="6_ubpvv"]
 [ext_resource type="Texture2D" uid="uid://cnw064vb6i75m" path="res://assets/itch-io-s0idok7g1o42koboo9irb.webp" id="7_p8ri8"]
 [ext_resource type="Script" uid="uid://cwj1fy2jy6jwu" path="res://shaders/button_shader.gd" id="7_ubpvv"]
+[ext_resource type="Texture2D" uid="uid://dox7e8x6xxi65" path="res://assests/ultimas modificaciones/titulo.png" id="9_arv2f"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ei257"]
 atlas = ExtResource("4_ei257")
@@ -62,6 +63,15 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.38039216)
 
+[node name="TextureRect3" type="TextureRect" parent="." unique_id=24444130]
+layout_mode = 0
+offset_left = -55.0
+offset_top = -46.0
+offset_right = 1865.0
+offset_bottom = 1034.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("9_arv2f")
+
 [node name="OptionsButton" type="TextureButton" parent="." unique_id=699595779]
 layout_mode = 1
 anchors_preset = 1
@@ -111,20 +121,6 @@ offset_bottom = 528.0
 grow_horizontal = 0
 scale = Vector2(0.4, 0.4)
 texture_normal = ExtResource("7_p8ri8")
-
-[node name="Label" type="Label" parent="." unique_id=1846544082]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -20.0
-offset_right = 20.0
-offset_bottom = 23.0
-grow_horizontal = 2
-theme_override_font_sizes/font_size = 185
-text = "The Hole"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="StartButton" type="Button" parent="." unique_id=1932785526 node_paths=PackedStringArray("target")]
 layout_mode = 0

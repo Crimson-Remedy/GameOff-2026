@@ -34,4 +34,4 @@ func _on_button_pressed() -> void:
 	var tween2 = create_tween()
 	tween2.tween_property(button, "scale", Vector2(0.2, 0.2), 0.03)
 	await tween2.finished
-	SceneManager.back_scene()
+	SceneManager.change_scene("res://scenes/crane.tscn")

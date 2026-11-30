@@ -5,6 +5,10 @@ extends Control
 
 func _ready() -> void:
 	Shift.reja = self
+	
+func _exit_tree() -> void:
+	if Shift.reja == self:
+		Shift.reja = null
 
 func animation_up() -> void:
 	animation_player.play("reja_up")

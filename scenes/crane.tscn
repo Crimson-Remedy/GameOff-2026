@@ -16,14 +16,16 @@
 [ext_resource type="Shader" uid="uid://m878dkh2mo08" path="res://shaders/squash.gdshader" id="10_x0lpy"]
 [ext_resource type="Texture2D" uid="uid://xdut4mqecvca" path="res://assets/pc.png" id="11_w33df"]
 [ext_resource type="Texture2D" uid="uid://ixofp5mybrxx" path="res://assets/tele apagada.png" id="12_e3dnq"]
-[ext_resource type="Texture2D" uid="uid://c2athp11qt36q" path="res://assets/reloj.png" id="13_n1y0y"]
 [ext_resource type="Texture2D" uid="uid://b3p3ty7e8vesi" path="res://assests/fondos/estatua normal.png" id="14_83a8y"]
 [ext_resource type="Texture2D" uid="uid://lw0ea2i8048k" path="res://assests/oficina/calendario.png" id="15_2d5fb"]
+[ext_resource type="Script" uid="uid://83fdipxx6jmi" path="res://scripts/PcScreenStats.gd" id="15_cygw5"]
+[ext_resource type="FontFile" uid="uid://ci1aimuoo8irm" path="res://assets/fonts/GeistPixel-Regular-VariableFont_ELSH.ttf" id="16_f7pf3"]
 [ext_resource type="Texture2D" uid="uid://dvupa7j1ly2fd" path="res://assets/instrucciones pc/correo.png" id="16_l5mjv"]
 [ext_resource type="Texture2D" uid="uid://b52quyoe1wl54" path="res://assets/papeles.png" id="16_ru0cv"]
 [ext_resource type="Script" uid="uid://cpa8qre25gxod" path="res://scripts/pc_button.gd" id="16_uyqf3"]
 [ext_resource type="Script" uid="uid://bima5fg3m8rr1" path="res://scripts/pc_bubble.gd" id="17_86cii"]
 [ext_resource type="Texture2D" uid="uid://dds5ap10tdet0" path="res://assests/fondoscorregidos/mano_estatua.png" id="18_nk0st"]
+[ext_resource type="Texture2D" uid="uid://brwxhuiav5t5t" path="res://assests/ultimas modificaciones/reloj con fondo.png" id="19_l5mjv"]
 [ext_resource type="Texture2D" uid="uid://beq5eivdk6fpu" path="res://assests/tubo comida.png" id="20_2erqv"]
 [ext_resource type="Texture2D" uid="uid://d4gv7yt32lv4m" path="res://assests/pasiva.png" id="21_yilsj"]
 [ext_resource type="Script" uid="uid://cq84wcoc3eyvf" path="res://scripts/passive_food_pipe.gd" id="22_pe2le"]
@@ -73,6 +75,7 @@
 [ext_resource type="Texture2D" uid="uid://c6g7yojwxt5y7" path="res://assests/reloj modificao/n8.png" id="67_rfbdh"]
 [ext_resource type="Texture2D" uid="uid://dqd0x641jdiyb" path="res://assests/reloj modificao/n9.png" id="68_hnku8"]
 [ext_resource type="Texture2D" uid="uid://ff8kuefv21ir" path="res://assests/reloj modificao/dospuntos.png" id="69_5nh76"]
+[ext_resource type="PackedScene" uid="uid://crdn6go0aa0db" path="res://ui/pause_menu.tscn" id="76_qii5r"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x0lpy"]
 
@@ -104,6 +107,10 @@ region = Rect2(792, 712, 392, 120)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w8667"]
 size = Vector2(80, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l5mjv"]
+atlas = ExtResource("16_l5mjv")
+region = Rect2(104, 576, 360, 376)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_forw5"]
 atlas = ExtResource("59_0hme6")
@@ -304,6 +311,41 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 texture = ExtResource("10_fpfwu")
 
+[node name="Control" type="Control" parent="OfficeUI" unique_id=1983428463]
+z_index = 4
+anchors_preset = 0
+offset_left = 72.0
+offset_top = 751.0
+offset_right = 112.0
+offset_bottom = 791.0
+script = ExtResource("15_cygw5")
+
+[node name="QLabel" type="Label" parent="OfficeUI/Control" unique_id=264755400]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+rotation = -0.26241747
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("16_f7pf3")
+theme_override_font_sizes/font_size = 43
+text = "fdgdfgdf"
+
+[node name="MLabel" type="Label" parent="OfficeUI/Control" unique_id=694090597]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 105.0
+offset_right = 73.0
+offset_bottom = 164.0
+rotation = -0.26241747
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("16_f7pf3")
+theme_override_font_sizes/font_size = 43
+text = "fdgdfgdf"
+
 [node name="Pc" type="TextureRect" parent="OfficeUI" unique_id=599804340]
 z_index = 1
 layout_mode = 0
@@ -313,61 +355,20 @@ offset_bottom = 1313.0
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("11_w33df")
 
-[node name="PcButton1" type="TextureButton" parent="OfficeUI/Pc" unique_id=834106363]
+[node name="PcButton4" type="TextureButton" parent="OfficeUI/Pc" unique_id=2072684370 node_paths=PackedStringArray("pulse_target")]
 z_index = 4
-custom_minimum_size = Vector2(624, 324)
 layout_mode = 0
-offset_left = 82.66667
-offset_top = 466.66666
-offset_right = 706.6667
-offset_bottom = 790.6666
-texture_normal = ExtResource("16_l5mjv")
-ignore_texture_size = true
-stretch_mode = 0
-script = ExtResource("16_uyqf3")
-bubble_text = "Hola holita vecinillos"
-
-[node name="PcButton2" type="TextureButton" parent="OfficeUI/Pc" unique_id=2069802819]
-visible = false
-z_index = 4
-custom_minimum_size = Vector2(624, 324)
-layout_mode = 0
-offset_left = 82.66667
-offset_top = 466.66666
-offset_right = 706.6667
-offset_bottom = 790.6666
-ignore_texture_size = true
-stretch_mode = 0
-script = ExtResource("16_uyqf3")
-bubble_text = "Qué acontece en este oscuro lugar"
-
-[node name="PcButton3" type="TextureButton" parent="OfficeUI/Pc" unique_id=1206348173]
-visible = false
-z_index = 4
-custom_minimum_size = Vector2(624, 324)
-layout_mode = 0
-offset_left = 82.66667
-offset_top = 466.66666
-offset_right = 706.6667
-offset_bottom = 790.6666
-ignore_texture_size = true
-stretch_mode = 0
-script = ExtResource("16_uyqf3")
-bubble_text = "pilimipmimpa"
-
-[node name="PcButton4" type="TextureButton" parent="OfficeUI/Pc" unique_id=2072684370]
-z_index = 4
-custom_minimum_size = Vector2(624, 324)
-layout_mode = 0
-offset_left = 82.66667
-offset_top = 466.66666
-offset_right = 706.6667
-offset_bottom = 790.6666
-ignore_texture_size = true
-stretch_mode = 0
+offset_left = 105.333336
+offset_top = 550.6666
+offset_right = 465.33334
+offset_bottom = 926.6666
+texture_normal = SubResource("AtlasTexture_l5mjv")
 script = ExtResource("16_uyqf3")
 bubble_text = "Welcome to your [shake]Shift[/shake], this is your TO-DO list: [br] 1. feed [b]THE HOLE [/b] [br] 2. keep feeding IT
 "
+bubble_pages = Array[String](["Welcome to your [shake]Shift[/shake], this is your TO-DO list: [br] 1. feed [b]THE HOLE [/b] [br] 2. keep feeding IT", "Move left and right with [b]A[/b] and [b]D[/b], and up and down with [b]↑[/b] and [b]↓[/b].", "Press [b]SPACE[/b] to grab and drop. It's the big red button on the desk"])
+pulse_until_pressed = true
+pulse_target = NodePath(".")
 
 [node name="Monitor" type="TextureRect" parent="OfficeUI" unique_id=259579574]
 z_index = 1
@@ -385,7 +386,7 @@ offset_right = 1920.0
 offset_bottom = 1313.0
 scale = Vector2(0.75, 0.75)
 mouse_filter = 2
-texture = ExtResource("13_n1y0y")
+texture = ExtResource("19_l5mjv")
 
 [node name="ManoContainer" type="TextureRect" parent="OfficeUI" unique_id=288725817]
 layout_mode = 0
@@ -559,6 +560,13 @@ texture = SubResource("AtlasTexture_33sbn")
 z_index = 10
 layout_mode = 2
 texture = SubResource("AtlasTexture_33sbn")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=149264568]
+process_mode = 3
+layer = 21
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=1869938602 instance=ExtResource("76_qii5r")]
+z_index = 8
 
 [editable path="Crane/RejaControl"]
 [editable path="Crane/UI/Shift lever"]

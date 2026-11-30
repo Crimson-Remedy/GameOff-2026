@@ -1,9 +1,10 @@
 extends Node
 
+signal tutorial_finished
+
 const WAIT_FOR_BUTTON := false # por si queremos dejar pausa (?)
 
 #@onready var day_texture = $CalendarNumber
-var calendar: CalendarNumberManager
 enum Phase { IDLE, START, OPENING, DAY, UPGRADES, NIGHT }
 
 signal phase_changed(new_phase: Phase)
@@ -17,7 +18,11 @@ var phase: Phase = Phase.START
 var day := 0
 var time_left := 0.0
 var minigame_active := false
+var tutorial_done := false
+
+
 var reja: RejaAnimation
+var calendar: CalendarNumberManager
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -38,9 +43,8 @@ func reset() -> void:
 	day = 0
 	time_left = 0.0
 	minigame_active = false
+	tutorial_done = false
 	
-
-
 
 func register_delivery(food: Food) -> void:
 	if not minigame_active:
@@ -58,16 +62,20 @@ func _set_phase(p: Phase) -> void:
 func prepare_day() -> void:
 	day += 1
 	Quota.start(day)
-	time_left = Stats.get_stat(&"shift_duration") 
-	time_changed.emit(time_left)
+	time_left = Stats.get_stat(&"shift_duration")
 	_set_phase(Phase.IDLE)
+	time_changed.emit(time_left)
 	if is_instance_valid(calendar):
 		calendar.show_day(day)
 
 
 func begin_day() -> void:
+	tutorial_done = true
 	if phase != Phase.IDLE:
 		return
+	# Tras volver de mejoras la escena nueva puede no estar lista todavía
+	while not _reja_ready():
+		await get_tree().process_frame
 	_set_phase(Phase.OPENING)
 	reja.animation_up()
 	await reja.animation_player.animation_finished
@@ -76,14 +84,14 @@ func begin_day() -> void:
 
 func _next_day() -> void:
 	prepare_day()
-	if not WAIT_FOR_BUTTON:
-		begin_day()
+	begin_day()
 
 
 func _end_day() -> void:
 	_set_phase(Phase.UPGRADES)
-	reja.animation_down()
-	await reja.animation_player.animation_finished
+	if _reja_ready():
+		reja.animation_down()
+		await reja.animation_player.animation_finished
 	day_ended.emit(day, Quota.is_met())
 	go_to_upgrades()
 
@@ -109,3 +117,17 @@ func _on_night_started() -> void:
 
 func finish_night() -> void:
 	_next_day()
+	
+# --- TUTORIAL ---
+func finish_tutorial() -> void:
+	print("[Shift] finish_tutorial | done=", tutorial_done)
+	if tutorial_done:
+		return
+	tutorial_done = true
+	tutorial_finished.emit()
+	await get_tree().create_timer(0.6).timeout
+	begin_day()
+
+
+func _reja_ready() -> bool:
+	return is_instance_valid(reja) and reja.is_inside_tree()
