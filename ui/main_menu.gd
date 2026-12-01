@@ -6,6 +6,7 @@ extends Control
 
 func _on_start_button_pressed() -> void:
 	$StartButton.disabled = true
+	Shift.new_game()
 	SceneManager.change_scene_with_doors(game_scene)
 
 func _on_options_button_pressed() -> void:

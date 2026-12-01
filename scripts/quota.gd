@@ -16,7 +16,12 @@ func start(day: int) -> void:
 	_met_emitted = false
 	changed.emit(delivered, required)
 	
-	
+
+func reset() -> void:
+	required = BASE_QUOTA
+	delivered = 0
+	_met_emitted = false
+	changed.emit(delivered, required)
 
 func add_delivery(n := 1) -> void:
 	delivered += n

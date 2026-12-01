@@ -14,3 +14,6 @@ func spend(n: float) -> bool:
 	money -= n
 	changed.emit(money)
 	return true
+
+func reset() -> void:
+	money = 0

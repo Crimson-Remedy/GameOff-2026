@@ -27,6 +27,9 @@ var _final: Dictionary = BASE.duplicate()
 func _ready() -> void:
 	_recalculate()
 
+func reset_levels() -> void:
+	levels.clear()
+	_recalculate()
 
 func get_stat(s: StringName) -> float:
 	return _final[s]

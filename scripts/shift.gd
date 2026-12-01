@@ -2,7 +2,7 @@ extends Node
 
 signal tutorial_finished
 
-const WAIT_FOR_BUTTON := false # por si queremos dejar pausa (?)
+const WAIT_FOR_BUTTON := false
 
 #@onready var day_texture = $CalendarNumber
 enum Phase { IDLE, START, OPENING, DAY, UPGRADES, NIGHT }
@@ -19,11 +19,29 @@ var day := 0
 var time_left := 0.0
 var minigame_active := false
 var tutorial_done := false
+var is_game_over: bool = false
 
-
+var game_over: GameOver = null
 var reja: RejaAnimation
 var calendar: CalendarNumberManager
 
+func new_game() -> void:
+	get_tree().paused = false
+	Shift.reset()
+	Quota.reset()
+	Currency.reset()
+	Stats.reset_levels()
+	Upgrades.reset()
+
+func reset() -> void:
+	phase = Phase.START
+	day = 0
+	time_left = 0.0
+	minigame_active = false
+	tutorial_done = false
+	game_over = null
+	reja = null
+	calendar = null
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -38,13 +56,13 @@ func start_new_game() -> void:
 	day = 0
 	prepare_day()
 
-func reset() -> void:
-	phase = Phase.START
-	day = 0
-	time_left = 0.0
-	minigame_active = false
-	tutorial_done = false
-	
+#func reset() -> void:
+	#phase = Phase.START
+	#day = 0
+	#time_left = 0.0
+	#minigame_active = false
+	#tutorial_done = false
+
 
 func register_delivery(food: Food) -> void:
 	if not minigame_active:
@@ -101,10 +119,16 @@ func go_to_upgrades() -> void: # ------> CONECTAR CON LARA
 	SceneManager.change_scene("res://ui/skill_tree.tscn")
 
 func upgrades_closed() -> void:
+	if is_game_over:
+		return
 	if Quota.is_met():
 		_next_day()
 	else:
-		_next_day()
+		is_game_over = true
+		if is_instance_valid(game_over):
+			game_over.start_fade_out()
+		else:
+			push_warning("Game_over no está disponible aún.")
 
 # --- Noche / Turno extra ---
 

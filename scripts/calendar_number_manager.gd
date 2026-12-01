@@ -3,7 +3,6 @@ class_name CalendarNumberManager extends TextureRect
 @export var day_dic: Dictionary[int, Texture2D] = {}   
 
 func _ready() -> void:
-	print("calendario: ", name)
 	Shift.calendar = self
 	if Shift.day > 0:
 		show_day(Shift.day)
