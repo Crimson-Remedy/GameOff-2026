@@ -13,7 +13,11 @@ config_version=5
 config/name="TheHole"
 run/main_scene="uid://bm1c6gorx3v26"
 config/features=PackedStringArray("4.6", "GL Compatibility")
+boot_splash/bg_color=Color(0.06469653, 0.064696535, 0.0646965, 1)
+boot_splash/stretch_mode=0
+boot_splash/image="uid://dm2sgqdg2tckj"
 config/icon="res://icon.svg"
+boot_splash/minimum_display_time=30
 
 [autoload]
 
