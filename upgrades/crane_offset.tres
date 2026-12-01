@@ -14,5 +14,6 @@ id = &"crane_offset"
 display_name = "Crane balances less"
 base_cost = 5.0
 cost_growth = 1.2
+max_level = 3
 effects = Array[ExtResource("1_xt14l")]([SubResource("Resource_xt14l")])
 metadata/_custom_type_script = "uid://bq5ed6wj05522"

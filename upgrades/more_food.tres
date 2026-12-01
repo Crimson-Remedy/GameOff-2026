@@ -12,6 +12,7 @@ metadata/_custom_type_script = "uid://dkb6c307ts3ri"
 script = ExtResource("2_fyfmt")
 id = &"tier_2_chance"
 display_name = "More food!!!"
+base_cost = 35.0
 cost_growth = 1.5
 max_level = 3
 effects = Array[ExtResource("1_ifjyf")]([SubResource("Resource_ifjyf")])

@@ -14,6 +14,6 @@ id = &"crane_speed_y"
 display_name = "Crane speed vertically"
 base_cost = 60.0
 cost_growth = 2.0
-max_level = 3
+max_level = 2
 effects = Array[ExtResource("1_kwe4y")]([SubResource("Resource_kwe4y")])
 metadata/_custom_type_script = "uid://bq5ed6wj05522"
