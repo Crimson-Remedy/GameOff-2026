@@ -53,6 +53,7 @@
 [ext_resource type="Texture2D" uid="uid://cxlilj7rh1uo1" path="res://assets/numeros calendario/Ilustración_sin_título-19.png" id="37_gda4w"]
 [ext_resource type="Texture2D" uid="uid://b4xjvo2rrd16d" path="res://assets/numeros calendario/Ilustración_sin_título-20.png" id="38_to6fk"]
 [ext_resource type="Texture2D" uid="uid://8va0v6a82ar" path="res://assets/numeros calendario/Ilustración_sin_título-21.png" id="39_6ahe2"]
+[ext_resource type="FontFile" uid="uid://dfybxgo24jvtk" path="res://fonts/NotoSans-Regular.ttf" id="39_fb2cn"]
 [ext_resource type="Texture2D" uid="uid://crqb838sdlb2p" path="res://assets/numeros calendario/Ilustración_sin_título-22.png" id="40_7r53a"]
 [ext_resource type="Texture2D" uid="uid://cg0d81ehk65vi" path="res://assets/numeros calendario/Ilustración_sin_título-23.png" id="41_4reyx"]
 [ext_resource type="Texture2D" uid="uid://d0wxd5nr311ve" path="res://assets/numeros calendario/Ilustración_sin_título-24.png" id="42_t2wjw"]
@@ -415,7 +416,7 @@ texture_normal = SubResource("AtlasTexture_l5mjv")
 script = ExtResource("16_uyqf3")
 bubble_text = "Welcome to your [shake]Shift[/shake], this is your TO-DO list: [br] 1. feed [b]THE HOLE [/b] [br] 2. keep feeding IT
 "
-bubble_pages = Array[String](["Welcome to your [shake]Shift[/shake], this is your TO-DO list: [br] 1. feed [b]THE HOLE [/b] [br] 2. keep feeding IT", "Move left and right with [b]A[/b] and [b]D[/b], and up and down with [b][char=2191][/b] and [b][char=2193][/b], which moves the [shake]Shift[/shake].", "Press [b]SPACE[/b] to grab and drop. It's the big red button on the desk."])
+bubble_pages = Array[String](["Welcome to your [shake]Shift[/shake], this is your TO-DO list: [br] 1. feed [b]THE HOLE [/b] [br] 2. keep feeding IT", "Move left and right with [b]A[/b] and [b]D[/b], and up and down with [b]Up[/b] and [b]Down[/b], which moves the [shake]Shift[/shake] to move the crane.", "Press [b]SPACE[/b] to grab and drop. It's the big red button on the desk."])
 pulse_until_pressed = true
 pulse_target = NodePath(".")
 
@@ -474,9 +475,9 @@ visible = false
 z_index = -1
 layout_mode = 0
 offset_left = 576.0
-offset_top = -2.0
+offset_top = 27.0
 offset_right = 2496.0
-offset_bottom = 1078.0
+offset_bottom = 1107.0
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("21_yilsj")
 flip_h = true
@@ -495,6 +496,7 @@ offset_bottom = 171.0
 script = ExtResource("23_dwgap")
 
 [node name="PcBubble" type="TextureRect" parent="OfficeUI" unique_id=2076985913]
+visible = false
 z_index = 1
 layout_mode = 0
 offset_left = -174.0
@@ -511,6 +513,7 @@ offset_top = 262.0
 offset_right = 1416.0
 offset_bottom = 563.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("39_fb2cn")
 theme_override_font_sizes/normal_font_size = 42
 theme_override_font_sizes/bold_font_size = 42
 
@@ -628,7 +631,6 @@ texture = SubResource("AtlasTexture_33sbn")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=149264568]
 process_mode = 3
 layer = 21
-visible = false
 
 [node name="PauseMenu" parent="CanvasLayer" unique_id=1869938602 instance=ExtResource("76_qii5r")]
 z_index = 8
@@ -636,7 +638,6 @@ settings_menu = "res://ui/settings_menu.tscn"
 main_menu = "res://ui/main_menu.tscn"
 
 [node name="Game_over" parent="." unique_id=409395195 instance=ExtResource("85_v5gih")]
-visible = false
 
 [editable path="Crane/RejaControl"]
 [editable path="Crane/UI/Shift lever"]
