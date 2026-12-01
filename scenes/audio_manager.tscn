@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://d1e8b4ppystx"]
+
+[ext_resource type="Script" uid="uid://dq0wmkf0tr3jx" path="res://scripts/audio_manager.gd" id="1_3asnw"]
+[ext_resource type="AudioStream" uid="uid://cbeakupxq2p6f" path="res://music/Cellar.mp3" id="2_m6ggh"]
+[ext_resource type="AudioStream" uid="uid://cnmytym8mho33" path="res://music/portal_sound.ogg" id="3_aoitu"]
+
+[node name="AudioManager" type="Node2D" unique_id=1910054995]
+script = ExtResource("1_3asnw")
+
+[node name="Ambient" type="AudioStreamPlayer2D" parent="." unique_id=257104477]
+stream = ExtResource("2_m6ggh")
+autoplay = true
+
+[node name="Portal" type="AudioStreamPlayer2D" parent="." unique_id=1127986415]
+stream = ExtResource("3_aoitu")

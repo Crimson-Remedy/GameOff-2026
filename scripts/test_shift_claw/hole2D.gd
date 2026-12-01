@@ -16,6 +16,7 @@ func _process(delta: float) -> void:
 			continue
 		food.falling = false                
 		Shift.register_delivery(food)
+		AudioManager.play_portal()
 		food.queue_free()
 
 # PRUEBA SIZE

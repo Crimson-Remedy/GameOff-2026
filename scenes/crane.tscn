@@ -34,6 +34,7 @@
 [ext_resource type="Texture2D" uid="uid://dds5ap10tdet0" path="res://assests/fondoscorregidos/mano_estatua.png" id="18_nk0st"]
 [ext_resource type="Texture2D" uid="uid://brwxhuiav5t5t" path="res://assests/ultimas modificaciones/reloj con fondo.png" id="19_l5mjv"]
 [ext_resource type="Texture2D" uid="uid://beq5eivdk6fpu" path="res://assests/tubo comida.png" id="20_2erqv"]
+[ext_resource type="AudioStream" uid="uid://c0pl605e743el" path="res://music/freesound_community-chains-6909.ogg" id="21_mg63c"]
 [ext_resource type="Texture2D" uid="uid://d4gv7yt32lv4m" path="res://assests/pasiva.png" id="21_yilsj"]
 [ext_resource type="Script" uid="uid://cq84wcoc3eyvf" path="res://scripts/passive_food_pipe.gd" id="22_pe2le"]
 [ext_resource type="Script" uid="uid://b15vidjmfohm0" path="res://scripts/test_UI_shift.gd" id="23_dwgap"]
@@ -334,6 +335,9 @@ position = Vector2(0, 36)
 [node name="Sprite2D" type="Sprite2D" parent="Crane/Crane" unique_id=1303232201]
 visible = false
 texture = ExtResource("1_w5fhp")
+
+[node name="ChainSfx" type="AudioStreamPlayer2D" parent="Crane/Crane" unique_id=1199725538]
+stream = ExtResource("21_mg63c")
 
 [node name="OfficeUI" type="Control" parent="." unique_id=1905673408]
 z_index = 3

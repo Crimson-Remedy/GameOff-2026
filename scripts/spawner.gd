@@ -5,6 +5,12 @@ signal held_changed(n: int)
 var speed_x := 250.0
 var speed_y := 200.0
 
+
+@export var chain_volume_db := -8.0
+@export var chain_fade_speed := 300.0
+
+@onready var chain_sfx: AudioStreamPlayer2D = $ChainSfx
+
 @export var min_x := 80.0   # Cap de movimiento horizontal (WIP)
 @export var max_x := 1072.0
 
@@ -41,17 +47,27 @@ var is_held: bool = false
 
 func _ready() -> void:
 	position = Vector2(get_viewport_rect().size.x / 2.0, 50.0)
+	chain_sfx.volume_db = -60.0
+	chain_sfx.play()
 
 
 func _process(delta: float) -> void:
 	time += delta
+	var moved := false
 	if Shift.minigame_active:
+		var before := Vector2(position.x, claw.position.y)
 		var speed_x := Stats.get_stat(&"crane_speed_x")
 		var speed_y := Stats.get_stat(&"crane_speed_y")
 		position.x = clampf(position.x + h_lever.value * speed_x * delta, min_x, max_x)
 		claw.position.y = clampf(claw.position.y + v_lever.value * speed_y * delta, min_cable, max_cable)
+		moved = not before.is_equal_approx(Vector2(position.x, claw.position.y))
 	rotation_degrees = sin(time * sway_speed) * maxf(Stats.get_stat(&"crane_sway"), 0.0)
 	cable.points = PackedVector2Array([Vector2.ZERO, claw.position])
+	_update_chain_sound(moved, delta)
+
+func _update_chain_sound(moved: bool, delta: float) -> void:
+	var target := chain_volume_db if moved else -60.0
+	chain_sfx.volume_db = move_toward(chain_sfx.volume_db, target, chain_fade_speed * delta)
 
 #func _unhandled_input(event: InputEvent) -> void:
 	#if event.is_action_pressed(&"grab"):
