@@ -104,7 +104,7 @@ func upgrades_closed() -> void:
 	if Quota.is_met():
 		_next_day()
 	else:
-		_start_night()
+		_next_day()
 
 # --- Noche / Turno extra ---
 
