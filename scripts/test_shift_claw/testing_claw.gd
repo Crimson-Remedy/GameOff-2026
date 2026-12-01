@@ -47,7 +47,7 @@ func _update_spawn_timer() -> void:
 	if spawn_timer.is_stopped() or absf(spawn_timer.wait_time - interval) > 0.001:
 		spawn_timer.start(interval)
 
-# PRUEBA  
+## PRUEBA  
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"grab"):
 		grab_button.play()

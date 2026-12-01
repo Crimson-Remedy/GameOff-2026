@@ -414,7 +414,7 @@ texture_normal = SubResource("AtlasTexture_l5mjv")
 script = ExtResource("16_uyqf3")
 bubble_text = "Welcome to your [shake]Shift[/shake], this is your TO-DO list: [br] 1. feed [b]THE HOLE [/b] [br] 2. keep feeding IT
 "
-bubble_pages = Array[String](["Welcome to your [shake]Shift[/shake], this is your TO-DO list: [br] 1. feed [b]THE HOLE [/b] [br] 2. keep feeding IT", "Move left and right with [b]A[/b] and [b]D[/b], and up and down with [b]↑[/b] and [b]↓[/b], which moves the [shake]Shift[/shake].", "Press [b]SPACE[/b] to grab and drop. It's the big red button on the desk."])
+bubble_pages = Array[String](["Welcome to your [shake]Shift[/shake], this is your TO-DO list: [br] 1. feed [b]THE HOLE [/b] [br] 2. keep feeding IT", "Move left and right with [b]A[/b] and [b]D[/b], and up and down with [b][char=2191][/b] and [b][char=2193][/b], which moves the [shake]Shift[/shake].", "Press [b]SPACE[/b] to grab and drop. It's the big red button on the desk."])
 pulse_until_pressed = true
 pulse_target = NodePath(".")
 
